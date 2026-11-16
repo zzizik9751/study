@@ -110,7 +110,24 @@ body{font-family:'Nanum Gothic','NanumGothic','나눔고딕','맑은 고딕','Ap
 
 .info-box{background:#e6f7f5;border:1px solid #3a8a8a;border-radius:8px;padding:12px;margin-top:12px;font-size:12px;color:#0a6e2e}
 
-.setup-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:28px}
+.setup-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:28px;flex-wrap:wrap}
+/* ─ 기출문제학습 ─ */
+.btn-past{background:#2a5298;color:#fff;border:none;border-radius:8px;padding:11px 28px;font-size:14px;cursor:pointer;font-family:inherit;font-weight:bold;transition:.15s}
+.btn-past:hover{background:#1a3263}
+#screen-past{background:#f0f2f5;padding:28px}
+.past-wrap{max-width:740px;margin:0 auto;background:#fff;border-radius:14px;padding:36px;box-shadow:0 2px 16px rgba(0,0,0,.1)}
+.past-sortbar{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+.past-sortbar .lbl{font-size:12px;font-weight:600;color:#333;margin-right:4px}
+.past-year{font-size:14px;font-weight:900;color:#1a3263;margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #eee}
+.past-year:first-child{margin-top:0}
+.past-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.past-round{text-align:left;background:#f7f9ff;border:1.5px solid #dde1ea;border-radius:10px;padding:12px 14px;cursor:pointer;font-family:inherit;transition:.15s}
+.past-round:hover{border-color:#3a8a8a;background:#f0faf9;transform:translateY(-1px)}
+.past-round .pr-t{font-size:14px;font-weight:bold;color:#1a3263}
+.past-round .pr-n{font-size:12px;color:#3a8a8a;font-weight:bold;margin-top:2px}
+.past-round .pr-s{font-size:11px;color:#888;margin-top:4px;line-height:1.5}
+.past-exit{background:rgba(255,255,255,.15);border:none;border-radius:8px;padding:0 12px;height:32px;color:#fff;font-size:12px;cursor:pointer;font-family:inherit}
+.past-exit:hover{background:rgba(255,255,255,.28)}
 
 /* ─ 퀴즈 화면 ─ */
 #screen-quiz.active{background:#f0f2f5;min-height:100vh;display:flex;flex-direction:column}
@@ -323,7 +340,7 @@ body{font-family:'Nanum Gothic','NanumGothic','나눔고딕','맑은 고딕','Ap
 <div class="screen active" id="screen-load">
   <div class="load-card">
     <div class="load-logo">📝 필기 <span>퀴즈도우미</span></div>
-    <div class="load-sub">전기철도기사 · Anki 덱 기반 즉시 피드백 퀴즈</div>
+    <div class="load-sub">건설안전기사 · Anki 덱 기반 즉시 피드백 퀴즈</div>
     <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
       <div class="dz-icon">📂</div>
       <div class="dz-text">Anki 덱 파일 불러오기</div>
@@ -527,9 +544,27 @@ body{font-family:'Nanum Gothic','NanumGothic','나눔고딕','맑은 고딕','Ap
 
     <div class="setup-actions">
       <button class="btn-secondary" onclick="showScreen('load')">← 이전</button>
+      <button class="btn-past" onclick="openPastExam()">📚 기출문제학습</button>
       <button class="btn-primary" onclick="startQuiz()">퀴즈 시작 →</button>
     </div>
-    <div class="app-version">v1.5 · 2026-08-23 수정</div>
+    <div class="app-version">v1.6 · 2026-11-16 수정</div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: 기출문제학습 (회차 목록) ===== -->
+<div class="screen" id="screen-past">
+  <div class="past-wrap">
+    <div class="setup-title">📚 기출문제학습</div>
+    <div class="setup-desc">회차를 선택하면 해당 회차의 문제가 출제 번호 순서대로 나옵니다. (보기 순서는 원래대로 유지)</div>
+    <div class="past-sortbar">
+      <span class="lbl">회차 정렬</span>
+      <button type="button" class="quiz-btn" data-pastsort="desc" onclick="pastSetSort('desc')">최신순</button>
+      <button type="button" class="quiz-btn" data-pastsort="asc" onclick="pastSetSort('asc')">오래된순</button>
+    </div>
+    <div id="past-body"></div>
+    <div class="setup-actions">
+      <button class="btn-secondary" onclick="showScreen('setup')">← 설정으로</button>
+    </div>
   </div>
 </div>
 
@@ -537,7 +572,7 @@ body{font-family:'Nanum Gothic','NanumGothic','나눔고딕','맑은 고딕','Ap
 <div class="screen" id="screen-quiz">
   <!-- 상단 바 -->
   <div class="quiz-top">
-    <div class="quiz-top-title" id="quiz-title">전기철도기사 필기 퀴즈</div>
+    <div class="quiz-top-title" id="quiz-title">건설안전기사 필기 퀴즈</div>
     <div class="quiz-top-r">
       <button class="calc-btn" id="calcBtn" title="공학용 계산기">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -551,6 +586,7 @@ body{font-family:'Nanum Gothic','NanumGothic','나눔고딕','맑은 고딕','Ap
           <line x1="17" y1="17" x2="17" y2="17"/>
         </svg>
       </button>
+      <button class="past-exit" id="past-exit-btn" style="display:none" onclick="exitPast()">← 회차 목록</button>
       <span class="quiz-progress-txt" id="quiz-prog">1 / 40</span>
       <span class="wrong-chip" id="wrong-chip" style="display:none">❌ 0</span>
     </div>
@@ -680,6 +716,7 @@ body{font-family:'Nanum Gothic','NanumGothic','나눔고딕','맑은 고딕','Ap
       <div class="result-actions">
         <button class="btn-secondary" onclick="retryWrongs()" id="btn-retry-wrongs">🔄 오답 재시험</button>
         <button class="btn-secondary" onclick="exportWrongIds()" id="btn-export-wrong">📤 오답 노트ID 내보내기</button>
+        <button class="btn-past" id="btn-past-list" style="display:none" onclick="openPastExam()">📚 회차 목록</button>
         <button class="btn-secondary" onclick="showScreen('setup')">↩ 같은 설정 재시험</button>
         <button class="btn-primary" onclick="showScreen('load')">📂 새 파일</button>
       </div>
@@ -1117,9 +1154,129 @@ function startQuiz(isRetry, retryCards) {
   });
 
   S.session = { cards, cur: 0, answered: false, wrongs: [], correct: 0, subStats, isRetry: !!isRetry };
+  document.getElementById('quiz-title').textContent = '건설안전기사 필기 퀴즈';
+  document.getElementById('past-exit-btn').style.display = 'none';
   renderQuizCard();
   showScreen('quiz');
   if (typeof qpNotes !== 'undefined' && qpNotes.length) setTimeout(() => showModal('알림', qpNotes.join('<br>'), [{ label: '확인', cls: 'btn-primary' }]), 300);
+}
+
+/* ─ 기출문제학습 (회차별 순서 풀이) ─ */
+const PAST = { sort: 'desc', rounds: {} };
+
+function pastEsc(t) {
+  return String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+// 노트가 속한 과목명 (renderSetup의 분류 기준과 동일)
+function pastNoteSubject(n) {
+  const fm = S.fm;
+  if (fm.subj >= 0) return (n.fields[fm.subj] || '').trim() || '미분류';
+  const parts = (n.deckName || '').split('::');
+  return parts[parts.length - 1] || n.deckName || '미분류';
+}
+
+// 회차 필드 "16-04-080" → { year:'16', rkey:'16-04', no:80 }
+function pastParseSrc(raw) {
+  const t = String(raw || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ');
+  const m = t.match(/(\d{2,4})\s*-\s*(\d{1,2})\s*-\s*(\d{1,3})/);
+  if (!m) return null;
+  return { year: m[1], rkey: m[1] + '-' + m[2].padStart(2, '0'), round: parseInt(m[2], 10), no: parseInt(m[3], 10) };
+}
+
+function pastYearLabel(y) { return (y.length === 2 ? '20' + y : y) + '년'; }
+
+function pastBuild() {
+  const notes = (S.dbData && S.dbData.notes) || [];
+  const fm = S.fm;
+  const rounds = {};
+  notes.forEach((n, idx) => {
+    const info = fm.src >= 0 ? pastParseSrc(n.fields[fm.src]) : null;
+    const key = info ? info.rkey : '__none__';
+    if (!rounds[key]) rounds[key] = { key, year: info ? info.year : '', round: info ? info.round : 0, items: [] };
+    rounds[key].items.push({ note: n, no: info ? info.no : 0, idx });
+  });
+  Object.values(rounds).forEach(r => r.items.sort((a, b) => (a.no - b.no) || (a.idx - b.idx)));
+  PAST.rounds = rounds;
+}
+
+function pastSetSort(mode) {
+  PAST.sort = mode;
+  pastRender();
+}
+
+function pastRender() {
+  document.querySelectorAll('[data-pastsort]').forEach(b => b.classList.toggle('active', b.dataset.pastsort === PAST.sort));
+  const dir = PAST.sort === 'asc' ? 1 : -1;
+  const list = Object.values(PAST.rounds);
+  const dated = list.filter(r => r.key !== '__none__');
+  const undated = list.filter(r => r.key === '__none__');
+
+  // 연도 → 회차 순으로 정렬
+  const byYear = {};
+  dated.forEach(r => { (byYear[r.year] = byYear[r.year] || []).push(r); });
+  const years = Object.keys(byYear).sort((a, b) => (parseInt(a, 10) - parseInt(b, 10)) * dir);
+
+  let html = '';
+  years.forEach(y => {
+    const rs = byYear[y].sort((a, b) => (a.round - b.round) * dir);
+    html += `<div class="past-year">${pastYearLabel(y)}</div><div class="past-grid">`;
+    rs.forEach(r => { html += pastCardHtml(r, `제${r.round}회`); });
+    html += '</div>';
+  });
+  if (undated.length) {
+    html += `<div class="past-year">회차 정보 없음</div><div class="past-grid">${pastCardHtml(undated[0], '회차 미상')}</div>`;
+  }
+  document.getElementById('past-body').innerHTML = html || '<div class="info-box">표시할 문제가 없습니다.</div>';
+}
+
+function pastCardHtml(r, title) {
+  const cnt = {};
+  r.items.forEach(it => { const s = pastNoteSubject(it.note); cnt[s] = (cnt[s] || 0) + 1; });
+  const subs = Object.entries(cnt).map(([k, v]) => `${pastEsc(k)} ${v}`).join(' · ');
+  return `<button type="button" class="past-round" onclick="startPastRound('${pastEsc(r.key)}')">
+    <div class="pr-t">${title}</div><div class="pr-n">${r.items.length}문제</div><div class="pr-s">${subs}</div></button>`;
+}
+
+function openPastExam() {
+  if (!S.dbData || !S.dbData.notes || !S.dbData.notes.length) {
+    showModal('알림', '먼저 Anki 덱 파일을 불러오세요.', [{ label: '확인', cls: 'btn-primary' }]);
+    return;
+  }
+  if (S.fm.src < 0) {
+    showModal('알림', '"회차" 필드를 찾지 못했습니다. 덱에 회차 필드(예: 16-04-080)가 있어야 기출문제학습을 사용할 수 있습니다.', [{ label: '확인', cls: 'btn-primary' }]);
+    return;
+  }
+  pastBuild();
+  pastRender();
+  showScreen('past');
+  window.scrollTo(0, 0);
+}
+
+function startPastRound(key) {
+  const r = PAST.rounds[key];
+  if (!r || !r.items.length) return;
+  const subStats = {};
+  const cards = r.items.map(it => {
+    const subject = pastNoteSubject(it.note);
+    if (!subStats[subject]) subStats[subject] = { total: 0, correct: 0 };
+    subStats[subject].total++;
+    return { note: it.note, subject, optOrder: [0, 1, 2, 3] };   // 번호순 + 보기 원래 순서
+  });
+  S.session = { cards, cur: 0, answered: false, wrongs: [], correct: 0, subStats, isRetry: false, isPast: true, pastKey: key };
+  const label = key === '__none__' ? '회차 미상' : `${pastYearLabel(r.year)} ${r.round}회`;
+  document.getElementById('quiz-title').textContent = `기출문제학습 · ${label}`;
+  document.getElementById('past-exit-btn').style.display = '';
+  renderQuizCard();
+  showScreen('quiz');
+  window.scrollTo(0, 0);
+}
+
+function exitPast() {
+  showModal('회차 목록으로', '풀이를 중단하고 회차 목록으로 돌아갈까요? (현재까지의 진행은 저장되지 않습니다)', [
+    { label: '계속 풀기', cls: 'btn-secondary' },
+    { label: '나가기', cls: 'btn-primary', fn: () => openPastExam() }
+  ]);
 }
 
 /* ─ 퀴즈 카드 렌더링 ─ */
@@ -1273,7 +1430,7 @@ function nextCard() {
   const isCorrect = card.isCorrect !== false; // 렌더링 시점에 표시 확인
 
   // 무한 모드에서 오답이면 끝에 추가
-  if (S.quizConfig.mode === 'repeat' && !isCorrect) {
+  if (S.quizConfig.mode === 'repeat' && !isCorrect && !S.session.isPast) {
     S.session.cards.push({ ...card });
   }
 
@@ -1418,6 +1575,7 @@ function showResult() {
     buildWrongList();
   }
 
+  document.getElementById('btn-past-list').style.display = S.session.isPast ? '' : 'none';
   showScreen('result');
 }
 
