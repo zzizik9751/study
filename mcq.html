@@ -445,10 +445,10 @@ window.MathJax = {
     inlineMath: [['$', '$'], ['\\(', '\\)']],
     displayMath: [['$$', '$$'], ['\\[', '\\]']]
   },
-  svg: { fontCache: 'global' }
+  svg: { fontCache: 'local' }
 };
 </script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js" async></script>
 </head>
 <body>
 <div class="app">
@@ -587,6 +587,7 @@ window.MathJax = {
             <button onclick="goToPrev()" id="btn-prev" style="padding:5px 10px;border-radius:6px;border:1px solid #ddd;background:#fff;font-size:13px;cursor:pointer;line-height:1;opacity:0.35;" title="이전 카드 보기">◀</button>
             <button onclick="openEditModal()" style="padding:5px 10px;border-radius:6px;border:1px solid #ddd;background:#fff;font-size:13px;cursor:pointer;line-height:1;" title="카드 텍스트 편집">✏️</button>
             <button onclick="saveProgress()" style="padding:5px 10px;border-radius:6px;border:1px solid #ddd;background:#fff;font-size:13px;cursor:pointer;line-height:1;" title="진도 저장 (ZIP)">💾</button>
+            <button id="btn-mini" onclick="openMini()" style="padding:5px 8px;border-radius:6px;border:1px solid #ddd;background:#fff;font-size:13px;cursor:pointer;line-height:1;" title="미니 창 — 문제 → 정답+힌트 자동 순환 (진도 기록 없음)">🗗</button>
             <button id="btn-fullscreen" onclick="toggleFullscreen()" style="padding:5px 10px;border-radius:6px;border:1px solid #ddd;background:#fff;font-size:13px;cursor:pointer;line-height:1;" title="전체화면 (F11)">⛶</button>
             <button id="btn-tts" onclick="toggleTTS()" style="padding:5px 10px;border-radius:6px;border:1px solid #ddd;background:#fff;font-size:13px;cursor:pointer;line-height:1;" title="TTS 음성 읽기 켜기/끄기">🔇</button>
             <div id="tts-rate-study" style="display:flex;align-items:center;gap:4px;opacity:0.35;pointer-events:none;" title="TTS 읽기 속도">
@@ -730,6 +731,7 @@ window.MathJax = {
           <div id="list-deck-name" style="font-size:14px;font-weight:700;color:#0f1117;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
           <div id="list-stats" style="font-size:11px;color:#aaa;margin-top:1px;"></div>
         </div>
+        <button type="button" onclick="openMini()" style="padding:8px 12px;border-radius:9px;border:1.5px solid #1D9E75;background:#fff;color:#1D9E75;font-weight:700;cursor:pointer;">🗗 미니</button>
         <button onclick="startSelectedCards()" id="btn-start-selected"
           style="padding:8px 16px;border-radius:9px;border:none;background:#1D9E75;font-size:13px;font-weight:700;color:#fff;cursor:pointer;display:none;flex-shrink:0;">
           ▶ 선택 학습
@@ -2723,5 +2725,209 @@ window.addEventListener('DOMContentLoaded',()=>{
   if(inp)inp.accept='.apkg,.zip';
 });
 
+</script>
+<script>
+/* ═══ v17: 미니 로테이션 모드 — 작은 떠 있는 창(Document PiP, 미지원 시 팝업)에서 문제→정답+힌트 자동 순환. 진도는 기록하지 않음 ═══ */
+(function(){
+  const KEY='mcq_mini_v1';
+  const S={t:{q:8,h:6,a:8},mode:'acc',loop:true,ex:false,font:16};
+  try{
+    const j=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(j){
+      if(j.t) ['q','h','a'].forEach(k=>{const v=+j.t[k]; if(v>=2&&v<=60) S.t[k]=v;});
+      if(j.mode==='one'||j.mode==='acc') S.mode=j.mode;
+      if(typeof j.loop==='boolean') S.loop=j.loop;
+      if(typeof j.ex==='boolean') S.ex=j.ex;
+      const f=+j.font; if(f>=10&&f<=40) S.font=f;
+    }
+  }catch(e){}
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
+
+  let W=null, cards=[], idx=0, phase=0, left=1, dur=1, paused=false, busy=false, tmr=null, tok=0, cd=null, el={};
+  const PH=['q','h','a'], COL={q:'#1565c0',h:'#e65100',a:'#1D9E75'};
+  function labels(){ return {q:'문제',h:'힌트',a:'정답'}; }
+  function notify(m){ if(typeof showToast==='function') showToast(m,3000); else alert(m); }
+
+  const CSS=`*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{font-family:-apple-system,'Segoe UI','Malgun Gothic',sans-serif;background:#fff;color:#1a1a1a;display:flex;flex-direction:column;overflow:hidden}
+#bar{position:relative;display:flex;align-items:center;gap:5px;padding:4px 6px 7px;background:#263238;color:#fff;flex-shrink:0}
+.chip{font-size:11px;font-weight:800;padding:2px 9px;border-radius:10px;background:#1565c0;white-space:nowrap}
+#cnt{font-size:11px;opacity:.75;white-space:nowrap}.sp{flex:1}
+#bar button{border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:5px;padding:2px 8px;font-size:12px;cursor:pointer;line-height:1.3}
+#bar button:hover{background:rgba(255,255,255,.18)}
+#tm{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15)}
+#tf{display:block;height:100%;width:100%;background:#4fc3f7;transition:width .1s linear}
+#set{background:#eceff1;padding:5px 8px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;align-items:center;border-bottom:1px solid #cfd8dc;flex-shrink:0}
+#set.hide{display:none}#set .g{display:flex;align-items:center;gap:3px;white-space:nowrap}
+#set button{border:1px solid #b0bec5;background:#fff;border-radius:5px;padding:1px 7px;font-size:12px;cursor:pointer;color:#333}
+#set button.on{background:#1D9E75;color:#fff;border-color:#1D9E75}
+#body{flex:1;min-height:0;overflow-y:auto;padding:8px 12px;font-size:var(--fs,16px);line-height:1.55;cursor:pointer}
+section{padding:4px 0}section+section{border-top:1px dashed #ddd;margin-top:4px;padding-top:6px}section[hidden]{display:none}
+section:not([hidden]){animation:fi .25s}@keyframes fi{from{opacity:0}to{opacity:1}}
+.lb{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;margin-bottom:2px}
+#s-q .lb{color:#1565c0}#s-h .lb{color:#e65100}#s-a .lb{color:#1D9E75}
+.bd img{max-width:100%;height:auto}.bd table{border-collapse:collapse}.bd td,.bd th{border:1px solid #ccc;padding:2px 5px}
+.bd ul,.bd ol{padding-left:1.4em}.ex{margin-top:6px;padding:5px 8px;background:#f1f8f5;border-left:3px solid #1D9E75;font-size:.92em}
+.end{padding:18px 6px;text-align:center;color:#777}
+.ch{list-style:none;padding:0;margin-top:6px}.ch li{display:flex;gap:6px;padding:2px 0}.right{font-weight:700}.tip{margin-top:6px;padding:5px 8px;background:#fff8e1;border-left:3px solid #e65100;font-weight:400;font-size:.95em}`;
+  const HTML=`<div id="bar"><span class="chip" id="ph">문제</span><span id="cnt"></span><span class="sp"></span>
+<button data-a="prev" title="이전 카드 (←)">◀</button><button data-a="pp" id="pp" title="일시정지/재생 (Space)">⏸</button><button data-a="next" title="다음 카드 (→)">▶</button><button data-a="set" title="설정">⚙</button>
+<div id="tm"><i id="tf"></i></div></div>
+<div id="set" class="hide"></div>
+<div id="body"><section id="s-q"><b class="lb"></b><div class="bd"></div></section><section id="s-h" hidden><b class="lb"></b><div class="bd"></div></section><section id="s-a" hidden><b class="lb"></b><div class="bd"></div></section><div class="end" id="end" hidden></div></div>`;
+
+  function listCards(){
+    const study=document.getElementById('screen-study').classList.contains('active');
+    if(study&&filteredCards&&filteredCards.length) return {cards:[...filteredCards],start:Math.min(cur,filteredCards.length-1)};
+    let list;
+    if(selectedCards&&selectedCards.size>0){
+      list=allCards.filter(c=>selectedCards.has(c.id));
+    }else{
+      const kw=(document.getElementById('search-input')?.value||'').trim().toLowerCase();
+      const {subject:su,star:sf,category:cf}=listDropFilters;
+      list=allCards.filter(c=>(!su||(c.과목||'')===su)&&(!(sf&&sf.size)||sf.has(starBucket(c.빈도||0)))&&(!cf||(c.분류||'')===cf)&&
+        (!kw||[c.front,c.hint,c.back].some(x=>stripHtml(x).toLowerCase().includes(kw))));
+    }
+    if(isRandomMode()) shuffle(list);
+    return {cards:list,start:0};
+  }
+
+  async function typeset(box){
+    for(let i=0;i<25&&!(window.MathJax&&MathJax.typesetPromise);i++) await new Promise(r=>setTimeout(r,200));
+    if(!(window.MathJax&&MathJax.typesetPromise)) return;
+    try{ await MathJax.typesetPromise([box]); }catch(e){}
+  }
+  async function prep(c){
+    const raw=[c.front,c.hint,c.back,c.star,c.year,c.힌트Html||'',c.Chtml||''];
+    const r=await Promise.all(raw.map(x=>resolveMedia(x||'')));
+    const box=document.createElement('div');
+    box.style.cssText='position:fixed;left:-99999px;top:0;width:460px;visibility:hidden;pointer-events:none;';
+    box.innerHTML=r.map(p=>`<div>${p||''}</div>`).join('');
+    document.body.appendChild(box);
+    try{ if(/\$|\\\(|\\\[|<math/i.test(r.join(''))) await typeset(box); }catch(err){}
+    const [q,c1,c2,c3,c4,h,e]=[...box.children].map(x=>x.innerHTML);
+    box.remove();
+    const ch=[c1,c2,c3,c4], n=parseInt(c.정답)||0, M=['①','②','③','④'];
+    const list='<ol class="ch">'+ch.map((x,i)=>`<li><b>${M[i]}</b> <span>${x}</span></li>`).join('')+'</ol>';
+    const ans=(n>=1&&n<=4?`<div class="right"><b>${M[n-1]}</b> ${ch[n-1]}</div>`:`<div class="right">${c.정답||'정답 정보 없음'}</div>`)+
+      (c.힌트?`<div class="tip"><b>힌트</b><br>${h}</div>`:'');
+    return {q:q+list,h:'',a:ans,e:e,hasH:false,hasE:!!(c.Chtml&&c.Chtml.trim())};
+  }
+  function syncStyles(){
+    if(!W) return; const d=W.document;
+    document.querySelectorAll('style[id^="MJX"]').forEach(s=>{
+      let t=d.getElementById(s.id);
+      if(!t){t=d.createElement('style');t.id=s.id;d.head.appendChild(t);}
+      if(t.textContent!==s.textContent) t.textContent=s.textContent;
+    });
+  }
+
+  function paint(){
+    if(!W||W.closed) return;
+    const L=labels(), p=PH[phase];
+    el.ph.textContent=L[p]; el.ph.style.background=COL[p]; el.tf.style.background=COL[p];
+    el.cnt.textContent=(idx+1)+' / '+cards.length;
+    el.pp.textContent=paused?'▶':'⏸';
+    const vis={q:S.mode==='one'?phase===0:true, h:cd&&cd.hasH&&(S.mode==='one'?phase===1:phase>=1), a:S.mode==='one'?phase===2:phase>=2};
+    PH.forEach(k=>{ el.s[k].hidden=!vis[k]; el.s[k].firstChild.textContent=L[k]; });
+    el.end.hidden=true;
+  }
+  function paintSet(){
+    const L=labels(), d=W.document;
+    const step=(k,n)=>`<span class="g">${n}<button data-a="dec" data-k="${k}">−</button><b>${S.t[k]}</b><button data-a="inc" data-k="${k}">+</button>초</span>`;
+    el.set.innerHTML=step('q',L.q)+step('a',L.a)+
+      `<span class="g"><button data-a="mode">${S.mode==='acc'?'누적 표시':'단계별 표시'}</button><button data-a="ex" class="${S.ex?'on':''}">해설 ${S.ex?'ON':'OFF'}</button><button data-a="loop" class="${S.loop?'on':''}">반복 ${S.loop?'ON':'OFF'}</button></span>`+
+      `<span class="g">글자<button data-a="fdec">A−</button><button data-a="finc">A+</button><button data-a="shuf">🔀 섞기</button></span>`;
+    d.documentElement.style.setProperty('--fs',S.font+'px');
+  }
+  function startPhase(p){
+    if(p===1&&!(cd&&cd.hasH)) p=2;
+    phase=p; dur=left=S.t[PH[p]];
+    paint();
+    const s=el.s[PH[p]];
+    if(p===0) el.body.scrollTop=0; else { try{s.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){} }
+  }
+  async function loadAt(i){
+    const my=++tok; busy=true; idx=i;
+    let d;
+    try{ d=await prep(cards[idx]); }catch(e){ d={q:'(카드를 불러오지 못했습니다)',h:'',a:'',e:'',hasH:false,hasE:false}; }
+    if(my!==tok||!W||W.closed) return;
+    cd=d; syncStyles();
+    el.s.q.lastChild.innerHTML=d.q; el.s.h.lastChild.innerHTML=d.h;
+    el.s.a.lastChild.innerHTML=d.a+((S.ex&&d.hasE)?`<div class="ex"><b>해설</b><br>${d.e}</div>`:'');
+    busy=false; startPhase(0);
+  }
+  function nextCard(){
+    if(idx+1<cards.length) return loadAt(idx+1);
+    if(S.loop) return loadAt(0);
+    paused=true; paint(); el.end.hidden=false; el.end.textContent='마지막 카드입니다 — ◀ 로 되돌아가거나 ▶ 로 처음부터';
+  }
+  function prevCard(){ return loadAt(idx>0?idx-1:(S.loop?cards.length-1:0)); }
+  function advance(){ if(busy) return; if(phase<2) startPhase(phase+1); else nextCard(); }
+  function tick(){
+    if(!W||W.closed){ cleanup(); return; }
+    if(paused||busy) return;
+    left-=0.1; el.tf.style.width=Math.max(0,left/dur*100)+'%';
+    if(left<=0) advance();
+  }
+  function act(a,k){
+    if(a==='pp'){ paused=!paused; if(!paused&&el.end.hidden===false&&idx+1>=cards.length&&!S.loop){ loadAt(0); } paint(); }
+    else if(a==='next'){ paused=false; nextCard(); }
+    else if(a==='prev'){ paused=false; prevCard(); }
+    else if(a==='set'){ el.set.classList.toggle('hide'); if(!el.set.classList.contains('hide')) paintSet(); }
+    else if(a==='dec'||a==='inc'){ S.t[k]=Math.max(2,Math.min(60,S.t[k]+(a==='inc'?1:-1))); save(); paintSet(); }
+    else if(a==='mode'){ S.mode=S.mode==='acc'?'one':'acc'; save(); paintSet(); paint(); }
+    else if(a==='ex'){ S.ex=!S.ex; save(); paintSet(); loadAt(idx); }
+    else if(a==='loop'){ S.loop=!S.loop; save(); paintSet(); }
+    else if(a==='fdec'||a==='finc'){ S.font=Math.max(10,Math.min(40,S.font+(a==='finc'?1:-1))); save(); paintSet(); }
+    else if(a==='shuf'){ const c=cards[idx]; const rest=cards.filter((x,i)=>i!==idx); shuffle(rest); cards=[c,...rest]; idx=0; paused=false; el.cnt.textContent='1 / '+cards.length; if(el.set) paintSet(); paint(); }
+  }
+  function cleanup(){
+    try{ if(W&&tmr) W.clearInterval(tmr); }catch(e){}
+    tmr=null; W=null; tok++; busy=false;
+  }
+  window.closeMini=function(){ try{ if(W) W.close(); }catch(e){} cleanup(); };
+  window.addEventListener('pagehide',()=>{ try{ if(W) W.close(); }catch(e){} });
+
+  window.openMini=async function(){
+    if(W&&!W.closed){ try{W.focus();}catch(e){} return; }
+    if(typeof allCards==='undefined'||!allCards.length){ notify('먼저 덱을 불러오세요'); return; }
+    const src=listCards();
+    if(!src.cards.length){ notify('미니 모드로 돌릴 카드가 없습니다'); return; }
+    cards=src.cards; idx=src.start; phase=0; paused=false; cd=null;
+    let w=null;
+    if(window.documentPictureInPicture&&documentPictureInPicture.requestWindow){
+      try{ w=await documentPictureInPicture.requestWindow({width:480,height:270}); }catch(e){ w=null; }
+    }
+    if(!w){ try{ w=window.open('','mh_mini','popup=yes,width=500,height=300'); }catch(e){ w=null; } }
+    if(!w){ notify('미니 창을 열 수 없습니다 (팝업 차단을 확인하세요)'); return; }
+    // 메인 학습 화면의 타이머/음성은 멈춰 둠 (자동 ✕ 처리 방지)
+    try{ if(timerInterval&&!timerPaused) togglePause(); ttsStop(); }catch(e){}
+    W=w; const d=w.document;
+    d.title='MH 미니';
+    d.head.innerHTML='<meta charset="utf-8"><style>'+CSS+'</style>';
+    d.body.innerHTML=HTML;
+    el={ph:d.getElementById('ph'),cnt:d.getElementById('cnt'),pp:d.getElementById('pp'),tf:d.getElementById('tf'),set:d.getElementById('set'),body:d.getElementById('body'),end:d.getElementById('end'),
+        s:{q:d.getElementById('s-q'),h:d.getElementById('s-h'),a:d.getElementById('s-a')}};
+    d.documentElement.style.setProperty('--fs',S.font+'px');
+    d.addEventListener('click',e=>{
+      const b=e.target.closest&&e.target.closest('button');
+      if(b){ act(b.dataset.a,b.dataset.k); return; }
+      if(e.target.closest&&e.target.closest('#body')){ const sel=w.getSelection&&String(w.getSelection()); if(sel) return; paused=false; advance(); }
+    });
+    d.addEventListener('keydown',e=>{
+      const k=e.key;
+      if(k===' '||k==='k'){ e.preventDefault(); act('pp'); }
+      else if(k==='ArrowRight'){ e.preventDefault(); act('next'); }
+      else if(k==='ArrowLeft'){ e.preventDefault(); act('prev'); }
+      else if(k==='Enter'||k==='ArrowDown'){ e.preventDefault(); paused=false; advance(); }
+      else if(k==='Escape'){ window.closeMini(); }
+    });
+    w.addEventListener('pagehide',cleanup);
+    tmr=w.setInterval(tick,100);
+    await loadAt(idx);
+  };
+})();
+window.miniReady=function(){ return allCards.length>0; };
 </script>
 </body>
