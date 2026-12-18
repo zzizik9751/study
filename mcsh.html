@@ -340,7 +340,7 @@ body{font-family:'Nanum Gothic','NanumGothic','나눔고딕','맑은 고딕','Ap
 <div class="screen active" id="screen-load">
   <div class="load-card">
     <div class="load-logo">📝 필기 <span>퀴즈도우미</span></div>
-    <div class="load-sub">건설안전기사 · Anki 덱 기반 즉시 피드백 퀴즈</div>
+    <div class="load-sub"> Anki 덱 기반 즉시 피드백 퀴즈</div>
     <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
       <div class="dz-icon">📂</div>
       <div class="dz-text">Anki 덱 파일 불러오기</div>
@@ -572,7 +572,7 @@ body{font-family:'Nanum Gothic','NanumGothic','나눔고딕','맑은 고딕','Ap
 <div class="screen" id="screen-quiz">
   <!-- 상단 바 -->
   <div class="quiz-top">
-    <div class="quiz-top-title" id="quiz-title">필기 퀴즈</div>
+    <div class="quiz-top-title" id="quiz-title">필기 퀴즈 도우미</div>
     <div class="quiz-top-r">
       <button class="calc-btn" id="calcBtn" title="공학용 계산기">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1154,7 +1154,7 @@ function startQuiz(isRetry, retryCards) {
   });
 
   S.session = { cards, cur: 0, answered: false, wrongs: [], correct: 0, subStats, isRetry: !!isRetry };
-  document.getElementById('quiz-title').textContent = '건설안전기사 필기 퀴즈';
+  document.getElementById('quiz-title').textContent = '필기 시험 도우미';
   document.getElementById('past-exit-btn').style.display = 'none';
   renderQuizCard();
   showScreen('quiz');
