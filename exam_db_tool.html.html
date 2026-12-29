@@ -1,0 +1,1676 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기출문제 PDF·HWPX → DB 변환기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f7f8;--card:#fff;--ink:#1d1d1f;--sub:#5b6b7d;--line:#e2e4e9;--pri:#4a4a4f;--pri-ink:#fff;--pill:#e9ebef;--pill-ink:#586275;--shadow:0 6px 22px rgba(20,24,32,.07);--ok:#1a7f4b;--warn:#9a5b00;--bad:#b42318;--chip:#eceef2;--hov:#eef0f3;--sel:#eceef3;--head:#f7f7f8;--chipw-bg:#fdf0d5;--chipg-bg:#e3f4ea;--chipi-bg:#e8eefb;--chipi-ink:#2c4a8a;--okbox-bg:#f2fbf5;--okbox-line:#bfe3cc;--warnbox-bg:#fff6e5;--warnbox-line:#f0d49a;--warnbox-ink:#7a4b00;--errbox-bg:#fdeaea;--errbox-line:#efb1b1;--errbox-ink:#8a1c1c;--help-bg:#f1f6ff;--help-line:#cfe0fb;--help-ink:#27466f;--crops-bg:#e9edf2;--drop-bg:#fff;--drop-line:#cdd1d9;--chip-ink:#46556a}
+html[data-theme=dark]{--bg:#16171a;--card:#202226;--ink:#eceef2;--sub:#9aa4b5;--line:#33363d;--pri:#e4e6eb;--pri-ink:#16171a;--pill:#2d3036;--pill-ink:#c4cad6;--shadow:0 6px 22px rgba(0,0,0,.35);--ok:#4cc38a;--warn:#f2b84b;--bad:#ff7b72;--chip:#2a303b;--hov:#2a2d33;--sel:#2d3138;--head:#16171a;--chipw-bg:#3a2f14;--chipg-bg:#173226;--chipi-bg:#1f2c4a;--chipi-ink:#9db8ff;--okbox-bg:#15281f;--okbox-line:#2c5a44;--warnbox-bg:#32280f;--warnbox-line:#6b5420;--warnbox-ink:#f2d189;--errbox-bg:#3a1b1b;--errbox-line:#7a3535;--errbox-ink:#ffb4ae;--help-bg:#1a2438;--help-line:#34466b;--help-ink:#b9ccf2;--crops-bg:#12151b;--drop-bg:#202226;--drop-line:#4a4f59;--chip-ink:#c4ccda}
+html[data-theme=dark] .rights{background:var(--warnbox-bg);border-color:var(--warnbox-line);color:var(--warnbox-ink)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Noto Sans KR',sans-serif}
+header{max-width:1500px;margin:0 auto;padding:26px 20px 6px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+header h1{font-size:28px;margin:0;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
+header .sub{color:var(--sub);font-size:13px;margin-top:4px}
+header .sp{flex:1}
+main{max-width:1500px;margin:0 auto;padding:16px 20px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+label{color:var(--sub);font-size:12px;display:block;margin-bottom:2px}
+input,select,textarea,button{font:inherit}
+input[type=text],input[type=number],input[type=date],select,textarea{border:1px solid var(--line);border-radius:12px;padding:6px 8px;background:var(--card);color:var(--ink);width:100%}
+textarea{resize:vertical;line-height:1.45}
+button{border:0;background:var(--pill);border-radius:999px;padding:7px 16px;cursor:pointer;color:var(--pill-ink);font-weight:500}
+button:hover{background:var(--hov)}
+button.pri{background:var(--pri);color:var(--pri-ink)}
+button.pri:hover{filter:brightness(.92)}
+button.ok{background:var(--ok);color:#fff}
+html[data-theme=dark] button.ok{color:#0b1a12}
+button:disabled{opacity:.5;cursor:default}
+.drop{border:1.5px dashed var(--drop-line);border-radius:24px;box-shadow:var(--shadow);padding:30px 22px;text-align:center;color:var(--sub);background:var(--drop-bg)}
+.drop.over{background:var(--sel);border-color:var(--pri)}
+.tabs{display:flex;gap:8px;margin:6px 0 16px;flex-wrap:wrap}
+.tab{padding:9px 20px;border-radius:999px;cursor:pointer;background:var(--pill);color:var(--pill-ink);font-weight:500}
+.tab.on{background:var(--pri);color:var(--pri-ink);font-weight:700}
+.badge{display:inline-block;background:#c0392b;color:#fff;border-radius:10px;padding:0 7px;font-size:12px;margin-left:4px}
+.chip{display:inline-block;background:var(--chip);border-radius:10px;padding:0 8px;font-size:11px;color:var(--chip-ink);margin:1px 2px 1px 0}
+.chip.w{background:var(--chipw-bg);color:var(--warn)}
+.chip.g{background:var(--chipg-bg);color:var(--ok)}
+.chip.i{background:var(--chipi-bg);color:var(--chipi-ink)}
+.split{display:grid;grid-template-columns:380px 1fr;gap:14px}
+@media(max-width:1000px){.split{grid-template-columns:1fr}}
+.list{border:1px solid var(--line);border-radius:16px;max-height:78vh;overflow:auto;background:var(--card)}
+.item{padding:7px 10px;border-bottom:1px solid var(--line);cursor:pointer}
+.item:hover{background:var(--hov)}
+.item.sel{background:var(--sel)}
+.item .id{font-weight:700;font-size:12px;color:var(--ink)}
+.item .t{color:var(--sub);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.crops{background:var(--crops-bg);border:1px solid var(--line);border-radius:14px;padding:8px;max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:6px;align-items:center}
+.crops canvas{max-width:100%;background:#fff;box-shadow:0 1px 3px #0003}
+.small{font-size:12px;color:var(--sub)}
+table.t{border-collapse:collapse;width:100%}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+table.t th{color:var(--sub);font-weight:600;font-size:12px}
+.warnbox{background:var(--warnbox-bg);border:1px solid var(--warnbox-line);border-radius:8px;padding:8px 12px;color:var(--warnbox-ink);margin-top:8px}
+.errbox{background:var(--errbox-bg);border:1px solid var(--errbox-line);border-radius:8px;padding:8px 12px;color:var(--errbox-ink);margin-top:8px}
+.prog{height:6px;background:var(--chip);border-radius:4px;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;background:var(--pri);width:0}
+footer{max-width:1500px;margin:10px auto 40px;padding:0 20px;text-align:center;color:var(--sub);font-size:12.5px}
+footer hr{border:0;border-top:1px solid var(--line);margin:0 0 14px}
+footer a{color:var(--sub);font-weight:700}
+.pillbtn{border:0;background:var(--pill);color:var(--pill-ink);border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer}
+#toast{position:fixed;right:18px;bottom:18px;background:#0e1117;border:1px solid #3a4250;color:#fff;padding:10px 14px;border-radius:8px;opacity:0;transition:.25s;pointer-events:none;max-width:420px;z-index:50}
+#toast.on{opacity:1}
+.hide{display:none!important}
+.rtb{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:4px 0}
+.rtb button{padding:3px 11px;font-size:13px}
+.rtb button.on{background:var(--pri);color:var(--pri-ink)}
+.rte{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);color:var(--ink);min-height:84px;max-height:420px;overflow:auto;line-height:1.55;outline:none}
+.rte:focus{border-color:var(--drop,#999)}
+.rte img{max-width:100%;height:auto;vertical-align:middle}
+.rte table{border-collapse:collapse}.rte td,.rte th{border:1px solid var(--line);padding:2px 6px}
+.imgrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.help{background:var(--help-bg);border:1px solid var(--help-line);border-radius:8px;padding:8px 12px;color:var(--help-ink);font-size:12.5px}
+.rights{background:var(--warnbox-bg);border:1px solid var(--warnbox-line);border-radius:8px;padding:8px 12px;color:var(--warnbox-ink);font-size:12.5px;margin-bottom:14px}
+.mtb{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin:6px 0;padding:6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--head)}
+.mtb button{padding:2px 9px;font-size:12.5px;border-radius:8px}
+.mtb .lb{font-size:12px;color:var(--sub);margin-right:4px}
+.pvbox{position:sticky;bottom:8px;z-index:5;margin:10px 0;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow)}
+.pvhead{display:flex;gap:12px;align-items:center;padding:6px 12px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink)}
+.pvhead label{display:flex;gap:5px;align-items:center;margin:0;color:var(--sub)}
+.pvhead button{padding:2px 10px;font-size:12px}
+.pvbody{padding:10px 14px;max-height:38vh;overflow:auto;line-height:1.7}
+.pvq{font-weight:600;margin-bottom:8px}
+.pvopt{display:flex;gap:8px;padding:2px 0}
+.pvopt.ok{color:var(--ok);font-weight:600}
+.pvans{margin:8px 0 4px;color:var(--sub);font-size:12.5px}
+.pvexp{border-top:1px dashed var(--line);padding-top:6px}
+.pvbody img{max-width:100%;height:auto;vertical-align:middle}
+.pvbody table{border-collapse:collapse}.pvbody td,.pvbody th{border:1px solid var(--line);padding:2px 6px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],processEscapes:true},svg:{fontCache:'none'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},startup:{typeset:false}};</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<header>
+  <div style="flex:1;min-width:260px">
+    <h1>기출문제 PDF·HWPX → DB 변환기</h1>
+    <div class="sub">브라우저 안에서만 처리됩니다. PDF·HWPX와 DB는 작업 폴더 밖으로 전송되지 않습니다.</div>
+  </div>
+  <span id="folderState" class="small" style="padding-top:10px">폴더 미연결</span>
+  <button id="btnFolder" class="pri">작업 폴더 연결</button>
+  <button id="btnTheme" class="pillbtn">다크 모드</button>
+</header>
+<main>
+  <div class="rights" id="rightsBox">⚠ 원본 PDF(전자문제집 CBT 해설집 등)에 <b>“문서의 수정 및 DB 저장 금지”</b> 같은 이용 조건이 적혀 있을 수 있습니다. 이 도구의 DB·안키덱은 <b>개인 학습용</b>으로만 쓰고, 블로그·티스토리 게시나 배포 전에는 해설 포함 여부와 이용 조건을 확인하세요.</div>
+
+  <div class="card">
+    <h2 style="display:flex;align-items:center;gap:10px">① 기사 종류와 PDF·HWPX 불러오기<span class="small" id="impSum" style="font-weight:400"></span><span style="flex:1"></span><button type="button" id="impFold">접기</button></h2>
+    <div id="impBody">
+    <div class="row" style="align-items:flex-end">
+      <div style="width:240px"><label>기사 종류</label><select id="kind"></select></div>
+      <div><button id="btnAddKind">＋ 종류 추가</button></div>
+      <div class="small" id="kindInfo" style="flex:1"></div>
+    </div>
+    <div id="drop" class="drop" style="margin-top:10px">
+      PDF 또는 HWPX를 여기로 끌어놓거나 <button id="btnPick">파일 선택</button> <span class="small">(여러 개 한 번에 가능)</span>
+      <div class="small" style="margin-top:4px">시험지+해설 PDF(2단 구성, 마지막 장에 정답표) · 여러 개를 한꺼번에 올리면 목록에서 시험일을 확인한 뒤 일괄 저장합니다<br><b>HWPX</b>: 한글 수식을 $…$ 수식으로 자동 변환 · 같은 시험일의 PDF가 있으면 원본 비교용으로 함께 연결됩니다 (HWP는 한글에서 HWPX로 저장 후 사용)</div>
+      <input id="file" type="file" accept=".pdf,.hwpx,.hwp,application/pdf" multiple class="hide">
+    </div>
+    <div id="importForm" class="hide" style="margin-top:12px">
+      <div class="row" style="align-items:flex-end">
+        <div style="width:200px"><label>파일</label><div id="fName" style="font-weight:700;word-break:break-all"></div></div>
+        <div style="width:160px"><label>시험일</label><input id="exDate" type="date"></div>
+        <div style="width:170px"><label>구분(선택 · 예상문제 등)</label><input id="exTag" type="text" maxlength="20" placeholder="실제 기출이면 비움"></div>
+        <div style="width:230px"><label>문제 번호 미리보기</label><div id="fId" style="font-weight:700"></div></div>
+        <label style="display:flex;gap:6px;align-items:center;margin:0 0 6px"><input type="checkbox" id="optStrip" checked> 해설의 [해설작성자] 줄 제거</label>
+        <label class="hide" id="keepBox" style="display:flex;gap:6px;align-items:center;margin:0 0 6px"><input type="checkbox" id="optKeep" checked> 이미 수정·확정한 문제는 유지</label>
+        <button id="btnRun" class="pri">분석하고 DB에 저장</button>
+      </div>
+      <div id="importNote" class="small" style="margin-top:6px"></div>
+      <div class="prog hide" id="prog"><i></i></div>
+    </div>
+    <div id="batchForm" class="hide" style="margin-top:12px"></div>
+    <div id="importMsg"></div>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <div class="tab on" data-t="exams">시험일별 현황</div>
+    <div class="tab" data-t="list">문제 목록</div>
+    <div class="tab" data-t="review">확인 필요 <span id="revCnt" class="badge hide">0</span></div>
+    <div class="tab" data-t="export">내보내기</div>
+  </div>
+
+  <div id="pane-exams" class="card"></div>
+
+  <div id="pane-list" class="hide">
+    <div class="card" style="padding:10px 14px">
+      <div class="row">
+        <select id="fExam" style="width:160px"></select>
+        <select id="fStatus" style="width:150px"><option value="">상태: 전체</option><option value="review">확인 필요</option><option value="confirmed">확정</option><option value="ok">자동(정상)</option></select>
+        <input id="fQ" type="text" placeholder="검색(문제·보기·해설·번호)" style="width:240px">
+        <details id="subjBox" style="position:relative"><summary style="cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--card)" id="subjSum">과목: 전체</summary><div id="subjPanel" style="position:absolute;z-index:20;top:36px;left:0;min-width:300px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;box-shadow:0 4px 14px #0003"></div></details>
+        <span class="small" id="fCount"></span>
+      </div>
+    </div>
+    <div class="split">
+      <div class="list" id="listBox"></div>
+      <div id="editor" class="card"><div class="small">왼쪽에서 문제를 선택하세요.</div></div>
+    </div>
+  </div>
+
+  <div id="pane-export" class="card hide"></div>
+</main>
+<footer><hr>Created by <a href="https://blog.naver.com/zzizik" target="_blank" rel="noopener">zzizik</a>, with Claude AI. · rev. 261229b (회차 추정 제거·시험일 기준 정리)</footer>
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+/* CBTCore — 기출문제 PDF 분석 코어 (브라우저/노드 공용) */
+(function(root){
+'use strict';
+// 원문자 변형: ①(일반) ❶(검정 원문자=정답 표시) ➀(산세리프) ➊(검정 산세리프=정답 표시) ⓵(이중원)
+const CSETS=['①②③④⑤','❶❷❸❹❺','➀➁➂➃➄','➊➋➌➍➎','⓵⓶⓷⓸⓹'];
+const MARKED_SETS=[1,3];            // 정답 체크로 쓰이는 변형
+const circIdx=ch=>{for(const s of CSETS){const i=s.indexOf(ch);if(i>=0)return i;}return -1;};
+const isMarkedCh=ch=>MARKED_SETS.some(k=>CSETS[k].includes(ch));
+const CH5=CSETS.join(''), CH4=CSETS.map(s=>s.slice(0,4)).join('');
+// 위 목록에 없는 원문자 숫자(⑥~⑳, ⑪~⑳ 검정, ⓵~⓾ 등)도 보기 번호 자리에 있으면 '순서'로 번호를 추정한다.
+const CHR='\u2460-\u2473\u24EB-\u24FF\u2776-\u2793';
+
+/* ---------- 1. 페이지 추출 ---------- */
+async function extractPages(pdf, OPS, onProgress){
+  const pages=[];
+  for(let p=1;p<=pdf.numPages;p++){
+    const page=await pdf.getPage(p);
+    const vp=page.getViewport({scale:1});
+    const tc=await page.getTextContent();
+    const items=[];
+    for(const it of tc.items){
+      if(it.str===undefined||!it.transform) continue;
+      items.push({s:it.str,x:it.transform[4],y:it.transform[5],w:it.width,h:it.height||Math.abs(it.transform[3])});
+    }
+    let images=[];
+    try{ images=await getImageBoxes(page,OPS);}catch(e){}
+    pages.push({p,W:vp.width,H:vp.height,items,images});
+    if(onProgress) onProgress(p,pdf.numPages);
+  }
+  return pages;
+}
+async function getImageBoxes(page,OPS){
+  const ol=await page.getOperatorList();
+  const imgOps=new Set([OPS.paintImageXObject,OPS.paintInlineImageXObject,OPS.paintImageMaskXObject,OPS.paintJpegXObject,OPS.paintImageXObjectRepeat].filter(x=>x!==undefined));
+  let ctm=[1,0,0,1,0,0]; const st=[]; const out=[];
+  const mul=(m,n)=>[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],m[0]*n[2]+m[2]*n[3],m[1]*n[2]+m[3]*n[3],m[0]*n[4]+m[2]*n[5]+m[4],m[1]*n[4]+m[3]*n[5]+m[5]];
+  for(let i=0;i<ol.fnArray.length;i++){
+    const f=ol.fnArray[i];
+    if(f===OPS.save) st.push(ctm.slice());
+    else if(f===OPS.restore){ if(st.length) ctm=st.pop(); }
+    else if(f===OPS.transform) ctm=mul(ctm,ol.argsArray[i]);
+    else if(imgOps.has(f)){
+      const pts=[[0,0],[1,0],[0,1],[1,1]].map(([u,v])=>[ctm[0]*u+ctm[2]*v+ctm[4],ctm[1]*u+ctm[3]*v+ctm[5]]);
+      const xs=pts.map(a=>a[0]),ys=pts.map(a=>a[1]);
+      const b={x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)};
+      if(b.x1-b.x0>8&&b.y1-b.y0>8) out.push(b);
+    }
+  }
+  return out;
+}
+
+/* ---------- 2. 줄 만들기 ---------- */
+function buildLines(pg){
+  const mid=pg.W/2, cols=[[],[]];
+  for(const it of pg.items){ if(it.s==='' ) continue; cols[it.x<mid?0:1].push(it); }
+  const lines=[];
+  cols.forEach((arr,ci)=>{
+    arr.sort((a,b)=>b.y-a.y||a.x-b.x);
+    const groups=[];
+    for(const it of arr){
+      const g=groups[groups.length-1];
+      if(g&&Math.abs(g.y-it.y)<=5) g.items.push(it); else groups.push({y:it.y,items:[it]});
+    }
+    for(const g of groups){
+      g.items.sort((a,b)=>a.x-b.x);
+      let raw='',prevEnd=null;
+      for(const it of g.items){
+        if(prevEnd!==null&&it.s.trim()!==''&&it.x-prevEnd>20) raw+='   ';
+        raw+=it.s.replace(/\s+/g,' ');
+        if(it.s.trim()!=='') prevEnd=it.x+it.w; else prevEnd=prevEnd; 
+      }
+      const vis=g.items.filter(i=>i.s.trim()!=='');
+      if(!vis.length) continue;
+      const x0=Math.min(...vis.map(i=>i.x)), x1=Math.max(...vis.map(i=>i.x+i.w));
+      lines.push({p:pg.p,col:ci,y:g.y,x0,x1,raw,text:raw.replace(/\s+/g,' ').trim(),endsSpace:/ $/.test(raw)&&false});
+    }
+  });
+  return lines;
+}
+
+/* ---------- 3. 문서 전체 스트림 ---------- */
+function buildStream(pages){
+  const per=pages.map(pg=>({pg,lines:buildLines(pg)}));
+  // 머리말/꼬리말: 여러 페이지에서 같은 위치·같은 글이 반복되는 줄
+  const cnt=new Map();
+  for(const {lines} of per){ const seen=new Set(); for(const l of lines){const k=Math.round(l.y/3)+'|'+l.text; if(!seen.has(k)){seen.add(k);cnt.set(k,(cnt.get(k)||0)+1);} } }
+  const need=Math.max(2,Math.ceil(pages.length*0.5));
+  const stream=[];
+  for(const {pg,lines} of per){
+    const keep=lines.filter(l=>{
+      if(pages.length>=3&&cnt.get(Math.round(l.y/3)+'|'+l.text)>=need) return false;
+      if(l.y>pg.H-42||l.y<24) return false;
+      return true;
+    });
+    keep.sort((a,b)=>a.col-b.col||b.y-a.y);
+    for(const l of keep){ l.W=pg.W;l.H=pg.H; stream.push(l);}
+  }
+  // 열별 오른쪽 한계(줄바꿈 판단용)
+  const q=(arr,f)=>{arr=arr.slice().sort((a,b)=>a-b);return arr.length?arr[Math.min(arr.length-1,Math.floor(arr.length*f))]:0;};
+  const colMax=[0,1].map(c=>q(stream.filter(l=>l.col===c).map(l=>l.x1),0.995));
+  const colMin=[0,1].map(c=>q(stream.filter(l=>l.col===c).map(l=>l.x0),0.03));
+  for(const l of stream){ l.colR=colMax[l.col]; l.colL=colMin[l.col]; }
+  return stream;
+}
+
+/* ---------- 4. 정답표 ---------- */
+function extractAnswerTable(stream){
+  const ans={}; const drop=new Set();
+  const isNumRow=t=>{const k=t.split(' ');return k.length>=3&&k.every(x=>/^\d{1,3}$/.test(x));};
+  const isCircRow=t=>{const k=t.split(' ');return k.length>=3&&k.every(x=>new RegExp('^['+CH5+'](,?['+CH5+'])*$').test(x));};
+  for(let i=0;i<stream.length-1;i++){
+    const a=stream[i],b=stream[i+1];
+    if(a.col===b.col&&a.p===b.p&&isNumRow(a.text)&&isCircRow(b.text)){
+      const n=a.text.split(' '),c=b.text.split(' ');
+      if(n.length===c.length){
+        n.forEach((num,k)=>{ans[+num]=[...c[k]].filter(ch=>circIdx(ch)>=0).map(ch=>circIdx(ch)+1).join(',');});
+        drop.add(i);drop.add(i+1);i++;
+      }
+    }
+  }
+  return {ans,drop};
+}
+
+/* ---------- 5. 문제 분리 ---------- */
+const RE_SUBJ=/^(\d)\s*과목\s*[:：]\s*(.*)$/;
+const RE_EXPL=/^<\s*문제\s*해설\s*>/;
+// HWPX 전용: 해설·정답 줄 표기가 문서마다 달라 조금 넓게 인식한다
+const RE_EXPL2=/^(?:[\[【<(〈]\s*(?:문제\s*)?(?:해설|풀이)\s*[\]】>)〉]|(?:해설|풀이)\s*[:：])\s*/;
+const RE_ANS=/^[\[【<(〈]?\s*(?:정\s*답|답)\s*[\]】>)〉]?\s*[:：]?\s*(?:([①②③④⑤❶❷❸❹❺])|([1-5])(?:\s*번)?(?![\d.]))\s*/;
+const RE_SUBJ2=/^[<\[【(]?\s*제?\s*(\d)\s*과목\s*[>\]】)]?\s*[:：.]?\s*(\S.{0,40})$/;
+function parseQuestions(stream,opts){
+  opts=opts||{};
+  const {ans,drop}=extractAnswerTable(stream);
+  let lines=stream.filter((l,i)=>!drop.has(i));
+  // 끝부분 저작권 안내 이후 제거
+  const cr=lines.findIndex(l=>/저작권은|본 해설집의 저작권|전자문제집\s*CBT\s*홈페이지|기출문제\s*및\s*해설집\s*다운로드|전자문제집\s*CBT란\s*\?/.test(l.text));
+  if(cr>=0) lines=lines.slice(0,cr);
+  const loose=!!opts.loose;
+  const isExpl=t=>RE_EXPL.test(t)||(loose&&RE_EXPL2.test(t));
+  const RE_Q=loose&&!lines.some(l=>/^(?:문(?:제)?\s*)?1\s*[\.．]/.test(l.text))?/^(?:문(?:제)?\s*)?(\d{1,3})\s*\)\s*(\S.*)?$/:loose?/^(?:문(?:제)?\s*)?(\d{1,3})\s*[\.．]\s*(\S.*)?$/:/^(\d{1,3})\s*[\.．]\s*(\S.*)?$/;
+  const isChoiceLine=t=>new RegExp('['+CH4+']').test(t)||new RegExp('^['+CHR+']').test(t);
+  const startAt=(i,expected)=>{
+    const l=lines[i]; const m=RE_Q.exec(l.text);
+    if(!m) return null;
+    const n=+m[1];
+    if(expected!=null&&n!==expected) return null;
+    if(l.x0>l.colL+9) return null;
+    for(let j=i;j<Math.min(lines.length,i+30);j++){
+      const t=lines[j].text;
+      if(j>i&&(isExpl(t))) return null;
+      if(loose&&j>i){ const m2=RE_Q.exec(t); if(m2&&+m2[1]===n&&!isChoiceLine(l.text)) return null; }
+      if(isChoiceLine(t)) return {n,rest:(m[2]||'')};
+    }
+    return null;
+  };
+  const qs=[]; let cur=null,expected=null,subject='';
+  for(let i=0;i<lines.length;i++){
+    const l=lines[i],t=l.text;
+    const sm=RE_SUBJ.exec(t)||(loose&&RE_SUBJ2.exec(t));
+    if(sm&&(!cur||cur.mode!=='stem')){ subject=sm[2].trim(); continue; }
+    let st=startAt(i,expected);
+    if(!st&&expected!=null&&!cur) st=startAt(i,null);
+    if(st){
+      cur={n:st.n,subject,stem:[],ch:[[],[],[],[],[]],exp:[],mode:'stem',marked:[],lines:[],qlines:[],first:i,sawExplMark:false,gap:(expected!=null&&st.n!==expected)};
+      qs.push(cur); expected=st.n+1;
+      cur.stem.push({l,text:st.rest}); cur.lines.push(l); cur.qlines.push(l); continue;
+    }
+    if(!cur) continue;
+    cur.lines.push(l);
+    if(loose&&!cur.inAns&&cur.mode!=='stem'){ const am=RE_ANS.exec(t); if(am){ cur.inAns=am[1]?String(circIdx(am[1])+1):am[2]; cur.mode='exp'; const rest=t.slice(am[0].length).replace(RE_EXPL2,'').trim(); if(rest) cur.exp.push({l,text:rest}); continue; } }
+    if(!isExpl(t)&&cur.mode!=='exp') cur.qlines.push(l);
+    if(isExpl(t)){ cur.mode='exp'; cur.sawExplMark=true; const rest=t.replace(RE_EXPL,'').replace(loose?RE_EXPL2:RE_EXPL,'').trim(); if(rest) cur.exp.push({l,text:rest}); continue; }
+    if(cur.mode==='stem'){
+      if(isChoiceLine(t)){ cur.mode='choice'; }
+      else { cur.stem.push({l,text:t}); continue; }
+    }
+    if(cur.mode==='choice'){
+      // 보기 줄 분해
+      const parts=t.split(new RegExp('(['+CHR+'])'));
+      if(parts[0].trim()&&cur.lastCh!=null){ cur.ch[cur.lastCh].push({l,text:parts[0].trim()}); }
+      for(let k=1;k<parts.length;k+=2){
+        let idx=circIdx(parts[k]);
+        if(idx<0){ idx=Math.min(cur.lastCh==null?0:cur.lastCh+1,4); (cur.unk=cur.unk||[]).push('U+'+parts[k].codePointAt(0).toString(16).toUpperCase()); }
+        cur.lastCh=idx; if(isMarkedCh(parts[k])&&!cur.marked.includes(idx)) cur.marked.push(idx);
+        cur.ch[idx].push({l,text:(parts[k+1]||'').trim(),first:true});
+      }
+      if(cur.lastCh==null&&parts.length===1) cur.stem.push({l,text:t});
+      continue;
+    }
+    cur.exp.push({l,text:t});
+  }
+  // ----- 텍스트 합치기 -----
+  const mark=new RegExp('^(?:\\[|[ㄱ-ㅎ][\\.\\)]|[-·•※▶▷■□◦○●★☆]|\\(\\d\\)|\\d{1,2}[\\.\\)]\\s|['+CH5+']|[가-하][\\.\\)]|[A-Za-z][\\.\\)]\\s)');
+  function joinLines(arr,keepBreaks){
+    let out='';
+    arr.forEach((o,i)=>{
+      const t=o.text; if(t==='') return;
+      if(!out){ out=t; return; }
+      const prev=arr[i-1]&&arr[i-1].l;
+      const slack=prev?prev.colR-prev.x1:99;
+      const wrapped=prev&&prev.col===o.l.col&&prev.p===o.l.p&&slack<=14&&!mark.test(t)&&(prev.y-o.l.y)<24;
+      if(wrapped){ out+=((slack>=10.5||(/[A-Za-z0-9,;:)]$/.test(out)&&/^[A-Za-z0-9(]/.test(t)))?' ':'')+t; }
+      else out+=(keepBreaks?'\n':' ')+t;
+    });
+    return out;
+  }
+  const res=[];
+  for(const q of qs){
+    const rec={n:q.n,subject:q.subject,
+      Front:joinLines(q.stem,true).trim(),
+      S:[1,2,3,4].map(k=>joinLines(q.ch[k-1],false).trim()),
+      S5:joinLines(q.ch[4],false).trim(),
+      exp:joinLines(q.exp,true).trim(),
+      inAns:q.inAns||'',marked:q.marked,unk:q.unk||[],hasExplMark:q.sawExplMark,gap:q.gap,lines:q.lines,qlines:q.qlines};
+    res.push(rec);
+  }
+  return {questions:res,ans,allLines:lines};
+}
+
+/* ---------- 6. 구간(원본 캡처 영역) ---------- */
+function computeSegments(parsed,pages){
+  const lines=parsed.allLines; const idx=new Map(lines.map((l,i)=>[l,i]));
+  const pgOf=new Map(pages.map(p=>[p.p,p]));
+  function mk(mine){
+    const segs=[]; let run=null;
+    for(const l of mine){
+      if(run&&run.p===l.p&&run.col===l.col) run.ls.push(l); else { run={p:l.p,col:l.col,ls:[l]}; segs.push(run); }
+    }
+    return segs.map(r=>{
+      const pg=pgOf.get(r.p); const first=r.ls[0],last=r.ls[r.ls.length-1];
+      const fi=idx.get(first),li=idx.get(last);
+      const prev=fi>0?lines[fi-1]:null,next=li<lines.length-1?lines[li+1]:null;
+      const top=(prev&&prev.p===r.p&&prev.col===r.col)?Math.min(first.y+11,Math.max(prev.y-3,first.y+4)):first.y+11;
+      const bot=(next&&next.p===r.p&&next.col===r.col)?Math.max(last.y-4,Math.min(next.y+8,last.y-2)):Math.max(last.y-4,26);
+      const x0=r.col===0?Math.max(0,first.colL-6):pg.W/2+2, x1=r.col===0?pg.W/2-2:Math.min(pg.W,first.colR+8);
+      return {p:r.p,x0:Math.round(x0),x1:Math.round(x1),y0:Math.round(bot),y1:Math.round(top)};
+    });
+  }
+  function hasImg(segs){
+    for(const s of segs){
+      const pg=pgOf.get(s.p);
+      for(const im of pg.images||[]){
+        if(im.x1>s.x0&&im.x0<s.x1&&im.y1>s.y0&&im.y0<s.y1&&im.y1-im.y0<pg.H*0.6) return true;
+      }
+    }
+    return false;
+  }
+  for(const q of parsed.questions){
+    const qs=new Set(q.qlines);
+    q.seg=mk(q.lines); q.qseg=mk(q.qlines); q.eseg=mk(q.lines.filter(l=>!qs.has(l)));
+    q.hasImage=hasImg(q.qseg); q.hasImageExp=hasImg(q.eseg);
+    delete q.lines; delete q.qlines;
+  }
+}
+
+/* ---------- 7. 문서 메타 ---------- */
+function detectMeta(pages){
+  const txt=pages[0].items.filter(i=>i.y>pages[0].H-60).sort((a,b)=>b.y-a.y||a.x-b.x).map(i=>i.s).join('').replace(/\s+/g,' ');
+  const d=/(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/.exec(txt);
+  const kindm=/([가-힣]+(?:기사|산업기사|기능사|기능장|기술사))/.exec(txt);
+  return {year:d?+d[1]:null,month:d?+d[2]:null,day:d?+d[3]:null,kind:kindm?kindm[1]:null,header:txt};
+}
+
+/* ---------- 8. 레코드 만들기 ---------- */
+function stripAttribution(s){
+  return s.split('\n').map(l=>/^\[해설작성자\s*:.*\]$/.test(l.trim())?'':l).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function buildRecords(parsed,o){
+  // o: {kind,exam,pad,stripAttr}  exam = 시험일(YYYY-MM-DD) 또는 시험일_구분
+  const out=[]; const nums=parsed.questions.map(q=>q.n);
+  const pad=n=>String(n).padStart(o.pad||2,'0');
+  parsed.questions.forEach((q,qi)=>{
+    const flags=[]; let ans=parsed.ans[q.n]||q.inAns||'';
+    const mk=(q.marked||[]).slice().sort().map(i=>i+1).join(',');
+    if(!ans&&mk){ ans=mk; }
+    else if(ans&&mk&&ans!==mk) flags.push('정답표와 보기 표시 불일치');
+    if(!ans) flags.push('정답 없음');
+    if(q.gap) flags.push('번호 불연속');
+    if(q.S.some(s=>!s)) flags.push('보기 누락/그림 보기');
+    if(q.S5) flags.push('보기 5개');
+    if(q.hasImage) flags.push('그림 포함');
+    const info=[]; if(q.hasImageExp) info.push('해설에 그림');
+    if(q.unk&&q.unk.length) info.push('목록에 없는 원문자 '+[...new Set(q.unk)].join(',')+'를 순서대로 보기 번호로 처리');
+    if(!q.Front||q.Front.length<6) flags.push('문제 짧음');
+    if(q.Front.length>700) flags.push('문제 길이 이상');
+    const all=q.Front+q.S.join('')+q.exp;
+    if(/[-�]/.test(all)) flags.push('깨진 문자');
+    if(/오류\s*신고|정답\s*(?:은|이)?\s*\d\s*번|정답\s*수정|복수\s*정답|정답\s*변경/.test(q.exp)) flags.push('오류신고/정답 논란');
+    if(ans.includes(',')) flags.push('복수 정답');
+    let exp=q.exp; if(o.stripAttr!==false) exp=stripAttribution(exp);
+    out.push({
+      id:`${o.exam}-${pad(q.n)}`,
+      기사종류:o.kind,
+      Front:q.Front,S1:q.S[0],S2:q.S[1],S3:q.S[2],S4:q.S[3],
+      정답:ans,힌트:'',해설:exp,과목:q.subject,회차:`${o.exam}-${pad(q.n)}`,기타:'',분류:'',빈도:'',
+      status:flags.length?'review':'ok',flags,info,
+      src:{pdf:o.pdf||'',exam:o.exam,no:q.n,seg:q.seg,qseg:q.qseg,eseg:q.eseg},img:[]
+    });
+  });
+  const warn=[];
+  const ansN=Object.keys(parsed.ans).length;
+  if(!ansN&&parsed.questions.some(q=>q.inAns)){ const k=parsed.questions.filter(q=>!q.inAns).map(q=>q.n); if(k.length) warn.push('정답을 찾지 못한 문제 번호: '+k.join(', ')); }
+  else if(!ansN) warn.push('정답표를 찾지 못했습니다. 모든 문제의 정답이 비어 있습니다.');
+  else if(ansN!==nums.length) warn.push(`정답표 ${ansN}개 ↔ 인식된 문제 ${nums.length}개 (불일치)`);
+  const missing=[]; for(let i=Math.min(...nums);i<=Math.max(...nums);i++) if(!nums.includes(i)) missing.push(i);
+  if(missing.length) warn.push('인식되지 않은 문제 번호: '+missing.join(', '));
+  return {records:out,warn};
+}
+function pad2(n){return String(n).padStart(2,'0');}
+
+root.CBTCore={extractPages,buildStream,parseQuestions,computeSegments,detectMeta,buildRecords,pad2};
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+<script>
+/* HWPXCore — HWPX(한글) 문서 분석: 본문·수식(한글 수식 스크립트→LaTeX)·그림·표·정답표 */
+(function(root){
+'use strict';
+/* ---------- 1. 한글 수식 스크립트 → LaTeX ---------- */
+const GREEK='alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega'.split(' ');
+const CAP_OK=new Set('gamma delta theta lambda xi pi sigma upsilon phi psi omega'.split(' '));
+const CAP_LAT={alpha:'A',beta:'B',epsilon:'E',zeta:'Z',eta:'H',iota:'I',kappa:'K',mu:'M',nu:'N',omicron:'O',rho:'P',tau:'T',chi:'X'};
+const FN=new Set('sin cos tan cot sec csc sinh cosh tanh coth arcsin arccos arctan log ln lg exp max min det gcd dim deg arg hom ker'.split(' '));
+const FN2=new Set('cosec asin acos atan arc lcm mod if for and Pr'.split(' '));
+const BIG={sum:'\\sum',prod:'\\prod',coprod:'\\coprod',union:'\\bigcup',inter:'\\bigcap',int:'\\int',oint:'\\oint',dint:'\\iint',tint:'\\iiint',odint:'\\oiint',otint:'\\oiiint',smallsum:'\\textstyle\\sum',smallprod:'\\textstyle\\prod',smallunion:'\\cup',smallinter:'\\cap',bigsqcup:'\\bigsqcup',bigoplus:'\\bigoplus',bigotimes:'\\bigotimes'};
+const ACC={vec:'\\vec',bar:'\\overline',hat:'\\hat',check:'\\check',tilde:'\\tilde',acute:'\\acute',grave:'\\grave',dot:'\\dot',ddot:'\\ddot',under:'\\underline',dyad:'\\overleftrightarrow',arch:'\\overset{\\frown}',box:'\\boxed'};
+const MAT={matrix:'matrix',pmatrix:'pmatrix',bmatrix:'bmatrix',dmatrix:'vmatrix',cases:'cases',pile:'matrix',lpile:'matrix',rpile:'matrix',eqalign:'aligned'};
+// 대소문자 구분 없이 쓰는 기호
+const SYM={times:'\\times',div:'\\div',divide:'\\div',cdot:'\\cdot',cdots:'\\cdots',ldots:'\\ldots',vdots:'\\vdots',ddots:'\\ddots',plusminus:'\\pm',minusplus:'\\mp',leq:'\\le',geq:'\\ge',le:'\\le',ge:'\\ge',neq:'\\ne',approx:'\\approx',simeq:'\\simeq',cong:'\\cong',equiv:'\\equiv',identical:'\\equiv',asymp:'\\asymp',doteq:'\\doteq',propto:'\\propto',sim:'\\sim',inf:'\\infty',infty:'\\infty',infinity:'\\infty',partial:'\\partial',nabla:'\\nabla',angle:'\\angle',msangle:'\\measuredangle',sangle:'\\sphericalangle',rtangle:'\\llcorner',triangle:'\\triangle',triangled:'\\nabla',prime:"'",forall:'\\forall',exist:'\\exists',exists:'\\exists',therefore:'\\therefore',because:'\\because',emptyset:'\\emptyset',notin:'\\notin',subset:'\\subset',supset:'\\supset',superset:'\\supset',subseteq:'\\subseteq',supseteq:'\\supseteq',cup:'\\cup',cap:'\\cap',sqcup:'\\sqcup',sqcap:'\\sqcap',oplus:'\\oplus',ominus:'\\ominus',otimes:'\\otimes',odot:'\\odot',oslash:'\\oslash',vee:'\\vee',wedge:'\\wedge',lnot:'\\lnot',xor:'\\veebar',bullet:'\\bullet',ast:'\\ast',star:'\\star',circ:'\\circ',bigcirc:'\\bigcirc',dagger:'\\dagger',ddagger:'\\ddagger',diamond:'\\diamond',uplus:'\\uplus',vdash:'\\vdash',hleft:'\\dashv',models:'\\models',prec:'\\prec',succ:'\\succ',hbar:'\\hbar',imath:'\\imath',jmath:'\\jmath',ell:'\\ell',liter:'\\ell',aleph:'\\aleph',laplace:'\\mathcal{L}',ohm:'\\Omega',mho:'\\mho',centigrade:'{}^{\\circ}\\mathrm{C}',fahrenheit:'{}^{\\circ}\\mathrm{F}',angstrom:'\\mathring{A}',nwarrow:'\\nwarrow',searrow:'\\searrow',nearrow:'\\nearrow',swarrow:'\\swarrow',hookleft:'\\hookleftarrow',hookright:'\\hookrightarrow',mapsto:'\\mapsto',vartheta:'\\vartheta',varpi:'\\varpi',varsigma:'\\varsigma',varphi:'\\varphi',varepsilon:'\\varepsilon',varupsilon:'\\upsilon',lbrace:'\\{',rbrace:'\\}',lbrack:'[',rbrack:']',lfloor:'\\lfloor',rfloor:'\\rfloor',lceil:'\\lceil',rceil:'\\rceil',langle:'\\langle',rangle:'\\rangle',lslant:'/',rslant:'\\backslash',sqsubset:'\\sqsubset',sqsupset:'\\sqsupset',sqsubseteq:'\\sqsubseteq',sqsupseteq:'\\sqsupseteq'};
+// 대소문자를 그대로 따지는 기호 (IN·MID 등은 소문자면 변수로 쓰일 수 있음)
+const SYMC={IN:'\\in',OWNS:'\\ni',MID:'\\mid',BOT:'\\bot',TOP:'\\top',WP:'\\wp',ISO:'\\cong',IMAG:'\\Im',IMAGE:'\\risingdotseq',REIMAGE:'\\fallingdotseq',LLL:'\\lll',vert:'|',VERT:'\\|',larrow:'\\leftarrow',rarrow:'\\rightarrow',uparrow:'\\uparrow',downarrow:'\\downarrow',lrarrow:'\\leftrightarrow',udarrow:'\\updownarrow',LARROW:'\\Leftarrow',RARROW:'\\Rightarrow',UPARROW:'\\Uparrow',DOWNARROW:'\\Downarrow',LRARROW:'\\Leftrightarrow',UDARROW:'\\Updownarrow',DEG:'{}^{\\circ}',lim:'\\lim',Lim:'\\operatorname{Lim}',Exp:'\\mathrm{Exp}'};
+const OPS={'<=':'\\le','>=':'\\ge','!=':'\\ne','==':'\\equiv','<<':'\\ll','>>':'\\gg','<<<':'\\lll','>>>':'\\ggg','->':'\\rightarrow','<-':'\\leftarrow','<->':'\\leftrightarrow','=>':'\\Rightarrow','+-':'\\pm','-+':'\\mp'};
+const CHR={'<':'\\lt','>':'\\gt','%':'\\%','$':'\\text{＄}','\\':'\\backslash','×':'\\times','÷':'\\div','±':'\\pm','∓':'\\mp','≤':'\\le','≥':'\\ge','≦':'\\le','≧':'\\ge','≠':'\\ne','≒':'\\fallingdotseq','≈':'\\approx','≡':'\\equiv','∞':'\\infty','∠':'\\angle','°':'{}^{\\circ}','·':'\\cdot','⋅':'\\cdot','∙':'\\cdot','′':"'",'″':"''",'²':'{}^{2}','³':'{}^{3}','∂':'\\partial','∇':'\\nabla','∑':'\\sum','∫':'\\int','∮':'\\oint','∴':'\\therefore','∵':'\\because','→':'\\rightarrow','←':'\\leftarrow','↔':'\\leftrightarrow','⇒':'\\Rightarrow','∝':'\\propto','∈':'\\in','−':'-','–':'-','Ω':'\\Omega','Ω':'\\Omega','µ':'\\mu','…':'\\cdots','⋯':'\\cdots','℃':'{}^{\\circ}\\mathrm{C}','（':'(','）':')','＝':'=','＋':'+','－':'-','∥':'\\parallel','⊥':'\\perp','√':'\\surd'};
+[...'αβγδεζηθικλμνξοπρστυφχψω'].forEach((c,i)=>CHR[c]=GREEK[i]==='omicron'?'o':'\\'+GREEK[i]);
+[...'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ'].forEach((c,i)=>{const g=GREEK[i];CHR[c]=CAP_OK.has(g)?'\\'+g[0].toUpperCase()+g.slice(1):'\\mathrm{'+CAP_LAT[g]+'}';});
+const STRUCT=new Set(['over','atop','from','to','of','left','right','sup','sub','rel','buildrel','not','bigg','rm','it','bold','rmbold','sqrt','root','lsub','lsup','choose','binom','color','ladder','sladder','longdiv','benzene',...Object.keys(BIG),...Object.keys(ACC),...Object.keys(MAT)]);
+
+function tokenizeEq(s){
+  const out=[]; let sp=false,i=0;
+  const re=/"([^"]*)"|<<<|>>>|<->|<=|>=|!=|==|<<|>>|->|<-|=>|\+-|-\+|[A-Za-z]+|\d+(?:[.,]\d+)*|[\u3131-\uD7A3]+(?:\s+[\u3131-\uD7A3]+)*|\s+|[\s\S]/gyu;
+  let m; while((m=re.exec(s))){
+    const v=m[0]; if(/^\s+$/.test(v)){sp=true;continue;}
+    let k='c'; if(m[1]!==undefined) k='q'; else if(/^[A-Za-z]+$/.test(v)) k='w'; else if(/^\d/.test(v)) k='n'; else if(/^[\u3131-\uD7A3]/.test(v)) k='h'; else if(OPS[v]) k='o';
+    const rm=k==='w'&&/^rm([A-Z][A-Za-z]*)$/.exec(v); if(rm){ out.push({k:'w',v:'rm',sp},{k:'w',v:rm[1],sp:true}); sp=false; continue; }
+    out.push({k,v:k==='q'?m[1]:v,sp}); sp=false;
+  }
+  return out;
+}
+// \명령 뒤에 글자가 바로 붙지 않게 이어 붙이기
+const cat=(a,b)=>!a?b:!b?a:a+((/\\[A-Za-z]+$/.test(a)&&/^[A-Za-z]/.test(b))?' ':'')+b;
+
+function eqToLatex(script){
+  const T=tokenizeEq(String(script||'')); let p=0; const warn=[];
+  const W=m=>{if(!warn.includes(m))warn.push(m);};
+  const low=t=>t&&t.k==='w'?t.v.toLowerCase():'';
+  const kwAt=i=>{const l=low(T[i]);return STRUCT.has(l)?l:'';};
+  const isC=(t,c)=>!!t&&t.k==='c'&&t.v===c;
+  const styled=(txt,f)=>f==='rm'?'\\mathrm{'+txt+'}':f==='bold'?'\\boldsymbol{'+txt+'}':f==='rmbold'?'\\mathbf{'+txt+'}':txt;
+  function word(v,st){
+    if(SYMC[v]) return SYMC[v];
+    const l=v.toLowerCase();
+    if(GREEK.includes(l)){
+      if(v[0]===l[0]) return l==='omicron'?'o':'\\'+l;
+      return CAP_OK.has(l)?'\\'+l[0].toUpperCase()+l.slice(1):'\\mathrm{'+CAP_LAT[l]+'}';
+    }
+    if(FN.has(v)||(FN.has(l)&&v===v.toUpperCase()&&v.length>2)) return '\\'+l;
+    if(FN2.has(v)) return '\\mathrm{'+v+'}';
+    if(SYM[l]&&(v===l||v===v.toUpperCase()||v===l[0].toUpperCase()+l.slice(1))) return SYM[l];
+    if(/over|sqrt|times|matrix|left|right/i.test(v)) W('붙여 쓴 명령어: '+v);
+    return styled(v,st.f);
+  }
+  function chr(t){
+    if(t.k==='o') return OPS[t.v];
+    const v=t.v; if(v==='~') return '\\ '; if(v==='`') return '\\,';
+    if(CHR[v]) return CHR[v];
+    if(v.codePointAt(0)>126) return '\\text{'+v+'}';
+    return v;
+  }
+  // 띄어쓰기 없이 붙은 글자·숫자는 한 항으로 본다 (예: 10a^3 over b)
+  function atom(st,noGlue){
+    while(/^(rm|it|bold|rmbold)$/.test(low(T[p]))){ const l=low(T[p]); st.f=l==='it'?'':l; p++; }
+    const t=T[p]; if(!t) return '';
+    if(isC(t,'{')){ p++; const g=rows({f:st.f},'}'); if(isC(T[p],'}')) p++; else W('중괄호 짝 불일치'); return '{'+asBlock(g,'matrix')+'}'; }
+    if(t.k==='q'){ p++; return /[\u3131-\uD7A3\s]/.test(t.v)?'\\text{'+t.v+'}':[...t.v].map(c=>CHR[c]||c).join(' ').replace(/(\d) (?=\d)/g,'$1'); }
+    if(t.k==='h'){ p++; return '\\text{'+t.v+'}'; }
+    if(t.k==='n'||(t.k==='w'&&!kwAt(p))){
+      let out='',n=0,kinds=new Set();
+      while(p<T.length&&(n===0||(!T[p].sp&&!noGlue))&&(T[p].k==='n'||(T[p].k==='w'&&!kwAt(p)))){
+        kinds.add(T[p].k); out=cat(out,T[p].k==='n'?T[p].v:word(T[p].v,st)); p++; n++;
+      }
+      atom.mixed=kinds.size>1; return out;
+    }
+    if(t.k==='w') return command(st);
+    p++; return chr(t);
+  }
+  const unb=s=>{ // 바깥 중괄호 한 겹 제거
+    if(s[0]!=='{'||s[s.length-1]!=='}') return s; let d=0;
+    for(let i=0;i<s.length;i++){ if(s[i]==='\\'){i++;continue;} if(s[i]==='{')d++; else if(s[i]==='}'){d--; if(!d&&i<s.length-1) return s;} } return s.slice(1,-1); };
+  const arg=st=>{ while(isC(T[p],'~')||isC(T[p],'`')) p++; return unb(atom(st)); };
+  function scriptArg(st){
+    while(isC(T[p],'~')||isC(T[p],'`')) p++;
+    let sign=''; if(T[p]&&(T[p].k==='c'||T[p].k==='o')&&/^(\+|-|−|\+-|-\+)$/.test(T[p].v)){ sign=chr(T[p]); p++; }
+    if(isC(T[p],'(')||!T[p]){ if(!T[p]) W('첨자 내용 없음'); }
+    atom.mixed=false; const two=T[p]&&T[p].k==='n'&&T[p+1]&&!T[p+1].sp&&T[p+1].k==='w'&&T[p+2]&&(isC(T[p+2],'^')||isC(T[p+2],'_')); let a=unb(atom(st,two)); if(two) W('첨자 범위 확인'); if(atom.mixed) W('첨자 범위 확인');
+    while(T[p]&&!T[p].sp&&isC(T[p],"'")){ a+="'"; p++; }
+    return cat(sign,a);
+  }
+  function scripts(base,st,big){
+    let sb='',su='',any=false;
+    for(;;){
+      const t=T[p],l=low(t); if(!t) break;
+      if(isC(t,'_')||l==='sub'||(big&&l==='from')){ p++; sb=cat(sb,scriptArg(st)); any=true; }
+      else if(isC(t,'^')||l==='sup'||(big&&l==='to')){ p++; su=cat(su,scriptArg(st)); any=true; }
+      else break;
+    }
+    if(!any) return base;
+    if(/\^\{[^{}]*\}$|\^\{\\circ\}$/.test(base)) base='{'+base+'}';
+    // 붙은 항(10a)은 첨자가 마지막 글자에 걸린다
+    return (base||'{}')+(sb?'_{'+sb+'}':'')+(su?'^{'+su+'}':'');
+  }
+  function delim(){
+    const t=T[p]; if(!t) return '.'; p++;
+    if(t.k==='w'){ const m={lbrace:'\\{',rbrace:'\\}',lbrack:'[',rbrack:']',vert:t.v==='VERT'?'\\|':'|',langle:'\\langle',rangle:'\\rangle',lfloor:'\\lfloor',rfloor:'\\rfloor',lceil:'\\lceil',rceil:'\\rceil'}[t.v.toLowerCase()]; if(m) return m; p--; return '.'; }
+    const m={'{':'\\{','}':'\\}','<':'\\langle','>':'\\rangle','⌊':'\\lfloor','⌋':'\\rfloor','⌈':'\\lceil','⌉':'\\rceil','‖':'\\|'};
+    if(m[t.v]) return m[t.v]; if('()[]|./'.includes(t.v)) return t.v; p--; W('괄호 모양 확인'); return '.';
+  }
+  function command(st){
+    const t=T[p],l=t.v.toLowerCase(); p++;
+    if(BIG[l]){ return BIG[l]; }
+    if(ACC[l]){ return ACC[l]+'{'+arg(st)+'}'; }
+    if(l==='sqrt'){ const a=arg(st); if(low(T[p])==='of'){ p++; return '\\sqrt['+a+']{'+arg(st)+'}'; } return '\\sqrt{'+a+'}'; }
+    if(l==='root'){ const a=arg(st); if(low(T[p])==='of'){ p++; return '\\sqrt['+a+']{'+arg(st)+'}'; } return '\\sqrt{'+a+'}'; }
+    if(l==='left'){ const d=delim(); const g=rows({f:st.f},'right'); let r='.'; if(low(T[p])==='right'){ p++; r=delim(); } else W('LEFT/RIGHT 짝 불일치'); return '\\left'+d+' '+asBlock(g,'matrix')+' \\right'+r; }
+    if(l==='right'){ W('LEFT/RIGHT 짝 불일치'); return delim().replace(/^\.$/,''); }
+    if(MAT[l]){
+      if(!isC(T[p],'{')){ W('행렬 구문 확인'); return ''; }
+      p++; const g=rows({f:st.f},'}'); if(isC(T[p],'}')) p++; else W('중괄호 짝 불일치');
+      const body=g.map(r=>r.join(' & ')).join(' \\\\ '); if(/\b[lrc]?col\b/i.test(body)) W('행렬 구문 확인');
+      return '\\begin{'+MAT[l]+'}'+body+'\\end{'+MAT[l]+'}'; }
+    if(l==='not'){ const a=atom(st); return a==='='?'\\ne':'\\not'+a; }
+    if(l==='bigg'){ return '\\big'+(T[p]?(()=>{const d=delim();return d==='.'?'.':d;})():'.'); }
+    if(l==='rel'||l==='buildrel'){ const a=atom(st), up=arg(st), dn=l==='rel'?arg(st):''; const x={'\\rightarrow':'\\xrightarrow','\\leftarrow':'\\xleftarrow'}[a]; return x?x+(dn?'['+dn+']':'')+'{'+up+'}':'\\overset{'+up+'}{'+(dn?'\\underset{'+dn+'}{'+a+'}':a)+'}'; }
+    if(l==='lsub'||l==='lsup'){ const a=arg(st); W('왼쪽 첨자 확인'); return '{}'+(l==='lsub'?'_':'^')+'{'+a+'}'; }
+    if(l==='binom'){ return '\\binom{'+arg(st)+'}{'+arg(st)+'}'; }
+    if(l==='color'){ atom(st); return ''; }
+    if(l==='from'||l==='to'||l==='of'||l==='over'||l==='atop'||l==='sup'||l==='sub'||l==='choose') return styled(t.v,st.f);
+    W('지원하지 않는 명령: '+t.v); return '\\text{'+t.v+'}';
+  }
+  function term(st){
+    const l=low(T[p]); const big=!!BIG[l]||/^lim$/i.test(l)||l==='max'||l==='min';
+    let b=(isC(T[p],'^')||isC(T[p],'_'))?'':atom(st); b=scripts(b,st,big);
+    // x_1y 처럼 첨자 뒤에 바로 붙은 글자도 같은 항
+    while(T[p]&&!T[p].sp&&!big&&(T[p].k==='n'||(T[p].k==='w'&&!kwAt(p)))&&T[p-1]&&!isC(T[p-1],'}')&&(T[p-1].k==='n'||T[p-1].k==='w')) b=cat(b,scripts(atom(st),st,false));
+    return b;
+  }
+  function rows(st,end){
+    const R=[[]]; let items=[];
+    const flush=()=>{ R[R.length-1].push(items.reduce((a,b)=>cat(a?a+' ':'',b),'').replace(/ {2,}/g,' ').trim()); items=[]; };
+    while(p<T.length){
+      const t=T[p],l=low(t);
+      if(isC(t,'}')){ if(end==='}') break; if(end==='right'){ W('LEFT/RIGHT 짝 불일치'); break; } W('중괄호 짝 불일치'); p++; continue; }
+      if(l==='right'&&end==='right') break;
+      if(isC(t,'#')){ p++; flush(); R.push([]); continue; }
+      if(isC(t,'&')){ p++; flush(); continue; }
+      if(l==='rm'||l==='it'||l==='bold'||l==='rmbold'){ p++; st.f=l==='it'?'':l; continue; }
+      if(l==='over'||l==='atop'||l==='choose'){
+        p++; const sp=[]; while(items.length&&/^(\\ |\\,)$/.test(items[items.length-1])) sp.push(items.pop());
+        let a=items.length?items.pop():'';
+        if(a===')'&&items.lastIndexOf('(')>=0){ const k=items.lastIndexOf('('); a=items.splice(k).join(' ')+' )'; W('분수 범위 확인'); }
+        if(!a) W('분자 없음');
+        while(isC(T[p],'~')||isC(T[p],'`')) p++;
+        let b;
+        if(isC(T[p],'(')){ let d=0; const o=[]; do{ if(isC(T[p],'('))d++; if(isC(T[p],')'))d--; o.push(term(st)); }while(d>0&&p<T.length&&!isC(T[p],'}')); b=o.join(' '); W('분수 범위 확인'); }
+        else if(T[p]&&/^[+\-−]$/.test(T[p].v)){ b=chr(T[p]); p++; b+=term(st); }
+        else if(T[p]&&!isC(T[p],'}')) b=term(st); else { b=''; W('분모 없음'); }
+        items.push(l==='over'?'\\frac{'+unb(a)+'}{'+unb(b)+'}':l==='choose'?'\\binom{'+unb(a)+'}{'+unb(b)+'}':'\\genfrac{}{}{0pt}{}{'+unb(a)+'}{'+unb(b)+'}');
+        continue;
+      }
+      if((isC(t,'^')||isC(t,'_'))&&items.length){ items.push(scripts(items.pop(),st,false)); continue; }
+      const q=p; const x=term(st); if(p===q) p++; if(x) items.push(x);
+    }
+    flush(); return R;
+  }
+  function asBlock(R,env){ return R.length===1&&R[0].length===1?R[0][0]:'\\begin{'+env+'}'+R.map(r=>r.join(' & ')).join(' \\\\ ')+'\\end{'+env+'}'; }
+  const latex=asBlock(rows({f:''},''),'aligned').trim();
+  return {latex,warn};
+}
+
+/* ---------- 2. XML 읽기 ---------- */
+const kids=(e,n)=>e?[...e.children].filter(c=>!n||c.localName===n):[];
+const kid=(e,n)=>kids(e,n)[0]||null;
+const all=(e,n)=>e?[...e.getElementsByTagNameNS('*',n)]:[];
+const at=(e,n)=>(e&&e.getAttribute(n))||'';
+const ESC=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const CIRC='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳', CIRCB='❶❷❸❹❺❻❼❽❾❿';
+const HSYL='가나다라마바사아자차카타파하', HJAMO='ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ';
+function fmtNum(n,f){
+  if(/CIRCLED_DIGIT/.test(f)) return CIRC[n-1]||String(n);
+  if(/HANGUL_SYLLABLE/.test(f)) return HSYL[(n-1)%14]; if(/HANGUL_JAMO/.test(f)) return HJAMO[(n-1)%14];
+  if(/LATIN_CAPITAL/.test(f)) return String.fromCharCode(64+n); if(/LATIN_SMALL/.test(f)) return String.fromCharCode(96+n);
+  if(/ROMAN/.test(f)){ let r='',x=n; [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].forEach(([v,c])=>{while(x>=v){r+=c;x-=v;}}); return /SMALL/.test(f)?r.toLowerCase():r; }
+  return String(n);
+}
+const O='\u27E6',C='\u27E7';                       // 수식·그림·표 자리표시  ⟦E3⟧ ⟦I0⟧ ⟦T1⟧ ⟦N2⟧
+const RE_TOK=/\u27E6([EITN])(\d+)\u27E7/g;
+const CH='①②③④⑤❶❷❸❹❺➀➁➂➃➄➊➋➌➍➎⓵⓶⓷⓸⓹';
+const chNum=c=>{const i=CH.indexOf(c);return i<0?0:i%5+1;};
+
+async function readHwpx(buf,JSZip){
+  let zip; try{ zip=await JSZip.loadAsync(buf); }catch(e){ throw new Error('HWPX 형식이 아닙니다. 한글에서 [다른 이름으로 저장 → HWPX]로 다시 저장해 주세요.'); }
+  const find=n=>zip.file(n)||zip.file(new RegExp('^'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$','i'))[0]||null;
+  const xml=async n=>{ const f=find(n); if(!f) return null; const d=new DOMParser().parseFromString(await f.async('string'),'application/xml'); if(d.getElementsByTagName('parsererror').length) throw new Error('문서 내용을 읽을 수 없습니다(암호·배포용 문서일 수 있음): '+n); return d.documentElement; };
+  const mf=find('META-INF/manifest.xml'); if(mf&&/encryption-data/.test(await mf.async('string'))) throw new Error('암호가 걸린 HWPX입니다. 한글에서 암호를 해제하고 다시 저장해 주세요.');
+  // 목차(content.hpf): 구역 순서와 그림 파일
+  const hpf=await xml('Contents/content.hpf'); const item={}; let secs=[];
+  all(hpf,'item').forEach(i=>item[at(i,'id')]=at(i,'href'));
+  all(hpf,'itemref').forEach(r=>{const h=item[at(r,'idref')];if(h&&/section\d+\.xml$/i.test(h))secs.push(h);});
+  const fix=h=>find(h)?h:find('Contents/'+h)?'Contents/'+h:h;
+  secs=secs.map(fix);
+  if(!secs.length) secs=Object.keys(zip.files).filter(n=>/section\d+\.xml$/i.test(n)).sort((a,b)=>(+/(\d+)\.xml$/i.exec(a)[1])-(+/(\d+)\.xml$/i.exec(b)[1]));
+  if(!secs.length) throw new Error('본문(section)을 찾지 못했습니다. HWPX 파일인지 확인하세요.');
+  // 글자 모양(위·아래 첨자)·문단 번호
+  const head=await xml('Contents/header.xml'); const chp={},para={},nums={};
+  all(head,'charPr').forEach(c=>{ if(at(c,'id')!=='') chp[at(c,'id')]=kid(c,'supscript')?'^':kid(c,'subscript')?'_':''; });
+  all(head,'paraPr').forEach(q=>{ const h=all(q,'heading')[0]; if(h&&/NUMBER|OUTLINE/.test(at(h,'type'))) para[at(q,'id')]={type:at(h,'type'),ref:at(h,'idRef'),lv:+at(h,'level')||0}; });
+  all(head,'numbering').forEach(n=>{ nums[at(n,'id')]=kids(n,'paraHead').map(h=>({lv:(+at(h,'level')||1)-1,start:+at(h,'start')||1,fmt:at(h,'numFormat')||'DIGIT',txt:h.textContent||''})); });
+
+  const doc={lines:[],eqs:[],pics:[],tables:[],notes:[],ans:{},headText:''};
+  const counters={}; let outline='1';
+  function headText(paraId){
+    const h=para[paraId]; if(!h) return ''; const ref=h.ref==='0'||h.ref===''?outline:h.ref; const def=nums[ref]; if(!def) return '';
+    const c=counters[ref]=counters[ref]||[]; const d=def.find(x=>x.lv===h.lv); if(!d) return '';
+    c[h.lv]=(c[h.lv]===undefined?d.start:c[h.lv]+1); c.length=h.lv+1;
+    return d.txt.replace(/\^(\d+)/g,(m,k)=>{const x=def.find(y=>y.lv===k-1);const v=c[k-1]===undefined?(x?x.start:1):c[k-1];return fmtNum(v,x?x.fmt:'DIGIT');}).trim()+' ';
+  }
+  const tok=(k,i)=>O+k+i+C;
+  function addEq(s){ s=String(s||'').trim(); if(!s) return ''; const r=eqToLatex(s); if(!r.latex) return ''; doc.eqs.push({script:s,latex:r.latex,warn:r.warn}); return tok('E',doc.eqs.length-1); }
+  function addPic(e){
+    const im=all(e,'img')[0]; if(!im) return ''; const href=item[at(im,'binaryItemIDRef')]; const f=href&&(find(href)||find('Contents/'+href));
+    const sz=kid(e,'sz')||kid(e,'curSz'); const w=Math.round((+at(sz,'width')||0)/75);
+    doc.pics.push({file:f||null,name:href||'',w}); return tok('I',doc.pics.length-1);
+  }
+  // 문단 목록 → 줄 배열
+  function paras(ps){ const out=[]; ps.forEach(q=>out.push(...paraLines(q))); return out; }
+  function paraLines(q){
+    const out=[]; let cur=headText(at(q,'paraPrIDRef'));
+    const br=()=>{ out.push(cur); cur=''; };
+    const text=(s,sc)=>{ s=s.replace(/[\u27E6\u27E7]/g,'').replace(/\$/g,'\\$'); if(sc&&s.trim()){ const v=s.trim(); doc.eqs.push({raw:true,latex:sc+'{'+(/^[\d+\-.,]+$/.test(v)?v:/^[A-Za-z\d+\-.,]+$/.test(v)?'\\mathrm{'+v+'}':'\\text{'+v+'}')+'}',warn:[]}); cur+=tok('E',doc.eqs.length-1); } else cur+=s; };
+    function walkT(t,sc){ for(const n of t.childNodes){ if(n.nodeType===3||n.nodeType===4) text(n.nodeValue,sc); else if(n.nodeType===1){ const l=n.localName; if(l==='lineBreak') br(); else if(l==='tab') cur+='   '; else if(l==='nbSpace'||l==='fwSpace') cur+=' '; else if(l==='hyphen') cur+='-'; else if(l==='titleMark'||/Begin$|End$/.test(l)) {} else walkT(n,sc); } } }
+    function obj(e,sc){
+      const l=e.localName;
+      if(l==='t') return walkT(e,sc);
+      if(l==='equation'){ const s=kid(e,'script'); cur+=addEq(s?s.textContent:''); return; }
+      if(l==='pic'){ cur+=addPic(e); return; }
+      if(l==='tbl'){ const r=table(e); if(r.lines){ if(cur.trim()) br(); cur=''; r.lines.forEach(x=>out.push(x)); } else cur+=r.tok; return; }
+      if(l==='compose'){ const v=at(e,'composeText'),n=+v,ty=at(e,'circleType'); if(n>=1&&/REVERSAL_CIRCLE/.test(ty)&&n<=10) cur+=CIRCB[n-1]; else if(n>=1&&n<=20&&/CIRCLE/.test(ty)) cur+=CIRC[n-1]; else cur+=v; return; }
+      if(l==='dutmal'){ const m=kid(e,'mainText'); if(m) text(m.textContent,sc); return; }
+      if(l==='secPr'){ const o=at(e,'outlineShapeIDRef'); if(o) outline=o; return; }
+      if(l==='switch'){ const d=kid(e,'default')||kid(e,'case'); if(d) kids(d).forEach(x=>obj(x,sc)); return; }
+      if(l==='ctrl'){ kids(e).forEach(x=>obj(x,sc)); return; }
+      if(l==='header'||l==='footer'){ doc.headText+=' '+all(e,'t').map(t=>t.textContent).join(' '); return; }
+      if(l==='autoNum'){ if(/PAGE/.test(at(e,'numType'))) return; const f=kid(e,'autoNumFormat'); if(!/NOTE/.test(at(e,'numType'))) cur+=fmtNum(+at(e,'num')||1,at(f,'type'))+at(f,'suffixChar'); return; }
+      if(l==='endNote'||l==='footNote'){ const ls=paras(kids(kid(e,'subList'),'p')).map(s=>s.trim()).filter(Boolean); doc.notes.push({num:+at(e,'number')||doc.notes.length+1,end:l==='endNote',lines:ls}); cur+=tok('N',doc.notes.length-1); return; }
+      if(l==='container'){ kids(e).forEach(x=>obj(x,sc)); return; }
+      const dt=kid(e,'drawText'); if(dt){ const ls=paras(kids(kid(dt,'subList'),'p')).filter(s=>s.trim()); if(ls.length===1) cur+=ls[0]; else if(ls.length){ if(cur.trim()) br(); out.push(...ls); } }
+    }
+    kids(q,'run').forEach(r=>{ const sc=chp[at(r,'charPrIDRef')]||''; kids(r).forEach(x=>obj(x,sc)); });
+    out.push(cur);
+    return out.map(s=>{ // 미주 번호가 문제 번호인 문서
+      const m=/^\s*\u27E6N(\d+)\u27E7\s*(.*)$/.exec(s); if(m&&doc.notes[m[1]].end&&m[2]&&!/^\d{1,3}\s*[.．)]/.test(m[2])) return doc.notes[m[1]].num+'. '+tok('N',m[1])+m[2]; return s; });
+  }
+  function table(e){
+    const grid=kids(e,'tr').map(tr=>kids(tr,'tc').map(tc=>{ const s=kid(tc,'cellSpan'); return {ls:paras(kids(kid(tc,'subList'),'p')).map(x=>x.trim()).filter(Boolean),cs:+at(s,'colSpan')||1,rs:+at(s,'rowSpan')||1}; }));
+    if(answerGrid(grid,doc.ans)) return {lines:[]};
+    const flat=grid.flat().flatMap(c=>c.ls);
+    const ch=new Set(flat.flatMap(s=>[...s].filter(c=>chNum(c)).map(chNum)));
+    const isLayout=flat.some(s=>/^(?:문(?:제)?\s*)?\d{1,3}\s*[.．)]/.test(s))&&ch.size>=3 || [1,2,3].every(k=>flat.some(s=>chNum(s[0])===k)) || flat.some(s=>/^<\s*문제\s*해설\s*>|^\d\s*과목\s*[:：]/.test(s));
+    if(isLayout) return {lines:flat};
+    if(!flat.length) return {tok:''};
+    doc.tables.push('<table style="width:98%;margin:0;border-collapse:collapse;text-align:left"><tbody>'+grid.map(r=>'<tr>'+r.map(c=>`<td${c.cs>1?` colspan="${c.cs}"`:''}${c.rs>1?` rowspan="${c.rs}"`:''} style="border:1px solid #888;padding:4px 8px">${c.ls.map(ESC).join('<br>')}</td>`).join('')+'</tr>').join('')+'</tbody></table>');
+    return {tok:tok('T',doc.tables.length-1)};
+  }
+  for(const s of secs){ const d=await xml(s); if(d) doc.lines.push(...paras(kids(d,'p'))); }
+  doc.lines=doc.lines.map(s=>s.replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/\s+/g,' ').trim()).filter(Boolean);
+  // "1.① 2.③ 3.②" 처럼 글로 적힌 정답 목록
+  const RL=new RegExp('^(?:\\d{1,3}\\s*[.)．:]?\\s*['+CH+'](?:,['+CH+'])*[\\s,/|]*){3,}$');
+  doc.lines=doc.lines.filter(s=>{ if(!RL.test(s)) return true; for(const m of s.matchAll(new RegExp('(\\d{1,3})\\s*[.)．:]?\\s*((?:['+CH+'],?)+)','g'))) doc.ans[+m[1]]=[...m[2]].filter(chNum).map(chNum).join(','); return false; });
+  if(!doc.lines.length) throw new Error('본문 글자를 찾지 못했습니다.');
+  return doc;
+}
+function answerGrid(grid,ans){
+  const R=grid.map(r=>r.map(c=>c.ls.join(' ').replace(/\s+/g,''))); let got={};
+  const num=s=>/^\d{1,3}[.)]?$/.test(s), cir=s=>s&&[...s.replace(/,/g,'')].every(chNum), dig=s=>/^[1-5](,[1-5])*$/.test(s), val=s=>cir(s)?[...s.replace(/,/g,'')].map(chNum).join(','):s;
+  for(let i=0;i<R.length-1;i++){
+    let a=R[i].slice(),b=R[i+1].slice(); if(a.length!==b.length) continue;
+    if(a[0]&&!num(a[0])&&!cir(b[0])&&!dig(b[0])){ a.shift(); b.shift(); }
+    while(a.length&&!a[a.length-1]&&!b[b.length-1]){ a.pop(); b.pop(); }
+    if(a.length>=3&&a.every(num)&&a.every((x,k)=>!k||parseInt(x)===parseInt(a[k-1])+1)&&(b.every(cir)||b.every(dig))){ a.forEach((x,k)=>got[parseInt(x)]=val(b[k])); i++; }
+  }
+  if(!Object.keys(got).length){ let n=0,other=0; const g={}; R.forEach(r=>{ for(let k=0;k<r.length;k++){ if(num(r[k])&&k+1<r.length&&cir(r[k+1])){ g[parseInt(r[k])]=val(r[k+1]); n++; k++; } else if(r[k]&&!/문|번호|정답|답/.test(r[k])) other++; } }); if(n>=3&&!other) got=g; }
+  Object.assign(ans,got); return Object.keys(got).length>0;
+}
+
+/* ---------- 3. 문제 분리 (PDF와 같은 분석기 사용) ---------- */
+function parseDoc(doc){
+  const stream=doc.lines.map((t,i)=>({p:1,col:0,y:1e6-i*50,x0:0,x1:0,colL:0,colR:999,raw:t,text:t}));
+  const parsed=root.CBTCore.parseQuestions(stream,{loose:true});
+  parsed.ans=Object.assign({},doc.ans,parsed.ans);
+  const PIC=/\u27E6I\d+\u27E7/;
+  parsed.questions.forEach(q=>{
+    const add=[]; const take=s=>s.replace(/\u27E6N(\d+)\u27E7/g,(m,k)=>{ add.push(doc.notes[k]); return ''; }).trim();
+    q.Front=take(q.Front); q.S=q.S.map(take); q.S5=take(q.S5); q.exp=take(q.exp);
+    add.forEach(n=>{ let ls=n.lines.slice(); const m=ls[0]&&/^(?:\[?\s*(?:정답|답)\s*\]?\s*[:：]?\s*)?([①②③④⑤❶❷❸❹❺])\s*/.exec(ls[0]); if(m&&n.end){ if(!q.inAns) q.inAns=String(chNum(m[1])); ls[0]=ls[0].slice(m[0].length); } q.exp=[q.exp,ls.filter(Boolean).join('\n')].filter(Boolean).join('\n'); });
+    q.seg=[];q.qseg=[];q.eseg=[]; q.hasImage=PIC.test(q.Front+q.S.join('')); q.hasImageExp=PIC.test(q.exp);
+    delete q.lines; delete q.qlines;
+  });
+  return parsed;
+}
+/* 자리표시 → 실제 내용. 그림·표가 있으면 HTML, 수식만 있으면 글($…$) */
+function fillRecord(r,doc,nameOf){
+  const used=[],bad=[]; r.src.eq=[];
+  const eq=i=>{ const e=doc.eqs[i]; if(!e.raw) r.src.eq.push([e.script,e.latex]); e.warn.forEach(w=>{if(!bad.includes(w))bad.push(w);}); return '$'+e.latex+'$'; };
+  for(const f of ['Front','S1','S2','S3','S4','해설']){
+    let s=String(r[f]||'').replace(/\u27E7(?=\u27E6)/g,C+' ');
+    if(/\u27E6[IT]\d+\u27E7/.test(s)){
+      const sub=h=>h.replace(RE_TOK,(m,k,i)=>k==='E'?ESC(eq(i)):k==='T'?sub(doc.tables[i]):k==='I'?(()=>{ const p=doc.pics[i]; if(!p.file) return '(그림 없음)'; const n=nameOf(r,p,used.length+1); used.push({name:n,pic:p}); return `<img src="${ESC(n)}"${p.w?` width="${p.w}"`:''}>`; })():'');
+      r[f]=sub(ESC(s).replace(/\n/g,'<br>')); (r.html=r.html||{})[f]=true;
+    } else r[f]=s.replace(RE_TOK,(m,k,i)=>k==='E'?eq(i):'');
+  }
+  if(r.src.eq.length) r.info.push('수식 '+r.src.eq.length+'개 변환');
+  if(bad.length){ r.flags.push('수식 확인: '+bad.join(', ')); r.status='review'; }
+  return used;
+}
+function detectMeta(doc,fileName,kinds){
+  const fn=String(fileName).normalize('NFC').replace(/\.hwpx$/i,''), top=(doc.headText+' '+doc.lines.slice(0,12).join(' ')).replace(/\u27E6\w+\u27E7/g,' ');
+  const out={year:null,month:null,day:null,kind:null}; let m;
+  for(const s of [fn,top]){
+    if(!out.year&&((m=/(20\d{2}|19\d{2})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/.exec(s))||(m=/(?:^|\D)(20\d{2}|19\d{2})[.\-_]?(0[1-9]|1[0-2])[.\-_]?([0-2]\d|3[01])(?:\D|$)/.exec(s)))) Object.assign(out,{year:+m[1],month:+m[2],day:+m[3]});
+  }
+  if(!out.year) for(const s of [fn,top]) if(!out.year&&(m=/(20\d{2}|19\d{2})\s*년?/.exec(s))) out.year=+m[1];
+  const ks=[...kinds].sort((a,b)=>b.length-a.length);
+  for(const s of [fn,top]) if(!out.kind) out.kind=ks.find(k=>s.replace(/\s/g,'').includes(k.replace(/\s/g,'')))||null;
+  if(!out.kind&&(m=/([가-힣]{2,}(?:기사|기능사|기능장|기술사))/.exec(fn))) out.kind=m[1];
+  return out;
+}
+root.HWPXCore={eqToLatex,readHwpx,parseDoc,fillRecord,detectMeta};
+})(typeof window!=='undefined'?window:globalThis);
+</script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const FIELDS=['Front','S1','S2','S3','S4','정답','힌트','해설','과목','회차','기타','분류','빈도'];
+const KINDS0=['전기철도기사','전기기사','전기공사기사','건설안전기사','산업안전기사'];
+const SET_KEY='cbtdb_settings_v1';
+let settings={kinds:KINDS0.slice(),strip:true,last:'',theme:'light'};
+try{const s=JSON.parse(localStorage.getItem(SET_KEY)||'null'); if(s&&s.kinds) settings=Object.assign(settings,s);}catch(e){}
+const saveSettings=()=>{try{localStorage.setItem(SET_KEY,JSON.stringify(settings));}catch(e){}};
+
+let root=null;                 // 작업 폴더 핸들
+const dbs={};                  // kind -> db
+const pdfCache=new Map();      // 'kind/file' -> pdfDoc
+let cur={file:null,buf:null,pages:null,meta:null,pdf:null};
+let sel=null, listTab='list';
+let pvFn=null; const pvKick=()=>{ if(pvFn) pvFn(); };
+
+function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),ms);}
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const sanitize=n=>n.replace(/[\\/:*?"<>|]/g,'_').trim();
+
+/* ---------- pdf.js ---------- */
+let pdfReady=null;
+function initPdf(){
+  if(pdfReady) return pdfReady;
+  pdfReady=(async()=>{
+    if(!window.pdfjsLib) throw new Error('pdf.js를 불러오지 못했습니다(인터넷 연결 필요).');
+    const base=pdfjsLib.GlobalWorkerOptions;
+    try{
+      const r=await fetch('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js');
+      const txt=await r.text();
+      base.workerSrc=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));
+    }catch(e){ base.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; }
+  })();
+  return pdfReady;
+}
+async function openPdf(buf){await initPdf();return pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0)),verbosity:0}).promise;}
+
+/* ---------- 폴더 I/O ---------- */
+const IDB=()=>new Promise((res,rej)=>{const r=indexedDB.open('cbtdb',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
+async function idbSet(k,v){try{const d=await IDB();await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error);});}catch(e){}}
+async function idbGet(k){try{const d=await IDB();return await new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});}catch(e){return null;}}
+const getDir=(p,n)=>p.getDirectoryHandle(n,{create:true});
+async function writeFile(dir,name,data){const fh=await dir.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(data);await w.close();}
+async function readFile(dir,name){try{const fh=await dir.getFileHandle(name);return await fh.getFile();}catch(e){return null;}}
+async function kindDirs(kind){const k=await getDir(root,sanitize(kind));return {k,pdf:await getDir(k,'원본PDF'),hwpx:async()=>getDir(k,'원본HWPX'),db:await getDir(k,'DB'),img:await getDir(k,'이미지'),out:await getDir(k,'내보내기')};}
+function setFolderUi(){
+  $('#folderState').textContent=root?((root.name||'작업 폴더')+' 연결됨'):'폴더 미연결 (이 세션에만 보관 — DB JSON을 내려받아 보관하세요)';
+  $('#btnFolder').textContent=root?'폴더 변경':'작업 폴더 연결';
+}
+async function connectFolder(h){
+  if(!h){
+    if(!window.showDirectoryPicker){toast('이 브라우저는 폴더 쓰기를 지원하지 않습니다. Chrome/Edge를 사용하세요.',4000);return;}
+    try{h=await window.showDirectoryPicker({mode:'readwrite',id:'cbtdb'});}catch(e){return;}
+  }
+  root=h; await idbSet('root',h); setFolderUi();
+  // 기존 종류 폴더 스캔
+  try{
+    for await(const [name,ent] of root.entries()){
+      if(ent.kind!=='directory') continue;
+      try{const d=await ent.getDirectoryHandle('DB');const f=await d.getFileHandle('exam_db.json');
+        if(f){ if(!settings.kinds.includes(name)) settings.kinds.push(name); }}catch(e){}
+    }
+  }catch(e){}
+  saveSettings(); for(const k in dbs) delete dbs[k];
+  renderKinds(); await loadKind(settings.last||$('#kind').value); renderAll();
+  toast('작업 폴더를 연결했습니다.');
+}
+async function reconnectSaved(){
+  const h=await idbGet('root'); if(!h) return;
+  try{
+    let p=await h.queryPermission({mode:'readwrite'});
+    if(p==='granted'){ await connectFolder(h); }
+    else { $('#folderState').innerHTML='이전 폴더: '+esc(h.name)+' <button id="btnRe">권한 허용</button>';
+      $('#btnRe').onclick=async()=>{ if((await h.requestPermission({mode:'readwrite'}))==='granted') await connectFolder(h); }; }
+  }catch(e){}
+}
+
+/* ---------- DB ---------- */
+const newDb=kind=>({schema:'cbt-exam-db/1',kind,fields:FIELDS.slice(),exams:{},records:[]});
+async function loadKind(kind){
+  if(!kind) return;
+  if(root){
+    try{
+      const d=await kindDirs(kind); const f=await readFile(d.db,'exam_db.json');
+      if(f){ const j=JSON.parse(await f.text()); if(j&&Array.isArray(j.records)){
+        j.exams=j.exams||{}; const mg=migrateDb(j); dbs[kind]=j;
+        if(mg.n){ if(!await readFile(d.db,'exam_db.bak_날짜변경전.json')) await writeFile(d.db,'exam_db.bak_날짜변경전.json',await f.arrayBuffer());
+          await writeFile(d.db,'exam_db.json',JSON.stringify(j));
+          migNote[kind]=mg.n; }
+        return; } }
+    }catch(e){ toast('DB 읽기 실패: '+e.message,4000); }
+  }
+  if(!dbs[kind]) dbs[kind]=newDb(kind);
+}
+let saveT=null;
+function saveSoon(){clearTimeout(saveT);saveT=setTimeout(saveNow,700);}
+async function saveNow(kind){
+  kind=(typeof kind==='string'&&kind)?kind:$('#kind').value; const db=dbs[kind]; if(!db||!root) return;
+  try{const d=await kindDirs(kind);await writeFile(d.db,'exam_db.json',JSON.stringify(db));}
+  catch(e){toast('DB 저장 실패: '+e.message,4000);}
+}
+const curDb=()=>dbs[$('#kind').value]||newDb($('#kind').value);
+
+/* ---------- 종류 ---------- */
+function renderKinds(){
+  const s=$('#kind'); const v=s.value||settings.last||settings.kinds[0];
+  s.innerHTML=settings.kinds.map(k=>`<option>${esc(k)}</option>`).join('');
+  s.value=settings.kinds.includes(v)?v:settings.kinds[0];
+  kindInfoUpdate();
+}
+function kindInfoUpdate(){const k=$('#kind').value;$('#kindInfo').textContent=root?`저장 위치: [작업폴더]/${sanitize(k)}/ (원본PDF · DB · 이미지 · 내보내기)`:'작업 폴더를 연결하면 종류별 폴더가 자동 생성됩니다.';}
+
+/* ---------- 가져오기 ---------- */
+/* 시험 구분: 문서에 적힌 시험일만 쓰고 회차는 추정하지 않는다. 날짜가 없거나 예상문제면 '구분'으로 나눈다 */
+const cleanTag=t=>String(t||'').normalize('NFC').replace(/[^가-힣A-Za-z0-9 .()\-]/g,'').replace(/\s+/g,' ').trim();
+const examKey=(date,tag)=>[/^\d{4}-\d{2}-\d{2}$/.test(date||'')?date:'',cleanTag(tag)].filter(Boolean).join('_');
+const metaDate=m=>m&&m.year&&m.month&&m.day?`${m.year}-${CBTCore.pad2(m.month)}-${CBTCore.pad2(m.day)}`:'';
+const fileTag=n=>(/예상\s*문제|모의\s*고사/.exec(String(n).normalize('NFC'))||[''])[0].replace(/\s/g,'');
+const NO_KEY='시험일을 입력하세요. 날짜가 없는 문제집이면 구분(예: 예상문제1)을 적어 주세요.';
+const dateFromName=n=>{const x=HWPXCore.detectMeta({headText:'',lines:[]},n,[]);return x.month?{year:x.year,month:x.month,day:x.day}:{};};
+function updIdPreview(){const k=examKey($('#exDate').value,$('#exTag').value);$('#fId').textContent=k?k+'-01 ~':'';}
+/* 안키 기록 유지: 문제 번호가 바뀌어도 처음 번호(gid)로 같은 노트를 알아본다 */
+function keepGid(recs,oldRecs,allRecs){
+  const m=new Map(oldRecs.map(r=>[r.src.no,r.gid||r.id])), used=new Set(allRecs.filter(r=>!oldRecs.includes(r)).map(r=>r.gid||r.id));
+  recs.forEach(r=>{ const g=m.get(r.src.no); if(g){ if(g!==r.id) r.gid=g; } else if(used.has(r.id)) r.gid=r.id+'~'+Date.now().toString(36); });
+}
+function renameExam(db,from,to){
+  const e=db.exams[from]; if(!e||!to||from===to||db.exams[to]) return false;
+  db.records.forEach(r=>{ if(r.src.exam!==from) return; const id=`${to}-${r.id.split('-').pop()}`; r.gid=r.gid||r.id; if(!r.회차||r.회차===r.id) r.회차=id; r.id=id; r.src.exam=to; });
+  delete db.exams[from]; e.exam=to; db.exams[to]=e; db.records.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0); return true;
+}
+/* 예전 'YY-회차' 자료를 시험일로 옮긴다. 날짜가 없거나 연도가 다르거나 날짜가 겹치면 건드리지 않는다 */
+const migNote={};
+function migrateDb(db){
+  const olds=Object.keys(db.exams).filter(k=>/^\d{2}-\d{2}$/.test(k)); let n=0; const left=[], cnt={};
+  olds.forEach(k=>{const d=db.exams[k].date;cnt[d]=(cnt[d]||0)+1;});
+  olds.forEach(k=>{ const d=db.exams[k].date||''; if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d.slice(2,4)===k.slice(0,2)&&cnt[d]===1&&renameExam(db,k,d)) n++; else left.push(k); });
+  return {n,left};
+}
+const isHwpx=f=>/\.hwpx$/i.test(f.name);
+const okFile=f=>/\.pdf$/i.test(f.name)||f.type==='application/pdf'||isHwpx(f);
+const HWP_MSG='HWP는 바로 읽을 수 없습니다. 한글에서 [다른 이름으로 저장] → 파일 형식 [HWPX]로 저장한 뒤 올려 주세요.';
+async function openHwpx(buf){ if(!window.JSZip) await loadScript(LIBS.zip); return HWPXCore.readHwpx(buf,window.JSZip); }
+const fmtDate=(m,c)=>!m||!m.year?'':m.month?`${m.year}${c}${String(m.month).padStart(2,'0')}${c}${String(m.day).padStart(2,'0')}`:String(m.year);
+const hwpxSum=d=>`수식 ${d.eqs.filter(e=>!e.raw).length}개 · 그림 ${d.pics.length}개 · 표 ${d.tables.length}개를 찾았습니다.`;
+async function loadHwpxFile(file){
+  $('#importMsg').innerHTML=''; cur={file,type:'hwpx',buf:await file.arrayBuffer(),doc:null,meta:null};
+  $('#importForm').classList.remove('hide'); $('#fName').textContent=file.name; $('#keepBox').classList.remove('hide');
+  $('#importNote').textContent='HWPX를 읽는 중…'; $('#btnRun').disabled=true;
+  try{
+    cur.doc=await openHwpx(cur.buf); const m=cur.meta=HWPXCore.detectMeta(cur.doc,file.name,settings.kinds); const notes=[hwpxSum(cur.doc)];
+    if(!cur.doc.eqs.some(e=>!e.raw)&&cur.doc.pics.length) notes.push('수식 개체가 없습니다. 이 문서의 수식이 그림이라면 글자로 바뀌지 않고 그림 그대로 들어갑니다.');
+    $('#exDate').value=metaDate(m); $('#exTag').value=fileTag(file.name); notes.push($('#exDate').value?'시험일은 파일명·문서에 적힌 날짜입니다. 맞는지 확인하세요.':'시험일을 찾지 못했습니다. '+NO_KEY);
+    if(m.kind){ if(!settings.kinds.includes(m.kind)){settings.kinds.push(m.kind);saveSettings();renderKinds();}
+      if($('#kind').value!==m.kind){ $('#kind').value=m.kind; await changeKind(); notes.push(`기사 종류를 “${m.kind}”(으)로 선택했습니다.`); } }
+    if(!root&&cur.doc.pics.length) notes.push('그림이 있는 문서입니다. 작업 폴더를 먼저 연결하고 올려야 그림이 계속 보관됩니다.');
+    $('#importNote').innerHTML=notes.map(esc).join('<br>'); updIdPreview(); $('#btnRun').disabled=false;
+  }catch(e){ $('#importNote').innerHTML=''; $('#importMsg').innerHTML=`<div class="errbox">HWPX 읽기 실패: ${esc(e.message)}</div>`; }
+}
+/* 브라우저가 못 그리는 그림(BMP·TIF 등)은 PNG로 바꾸고, 안 되면(WMF·EMF) 원본 그대로 둔다 */
+async function picBlob(pic){
+  const ext=(/\.(\w+)$/.exec(pic.name)||[])[1]||'png', e=ext.toLowerCase(), mime={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',svg:'image/svg+xml',webp:'image/webp',bmp:'image/bmp'}[e]||'application/octet-stream';
+  const b=new Blob([await pic.file.async('arraybuffer')],{type:mime});
+  if(/^(png|jpg|jpeg|gif|svg|webp)$/.test(e)) return {blob:b,ok:true};
+  try{ const bm=await createImageBitmap(b); const c=document.createElement('canvas'); c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0); return {blob:await toBlob(c),ok:true}; }catch(x){ return {blob:b,ok:false}; }
+}
+const picName=(r,p,k)=>{ const e=((/\.(\w+)$/.exec(p.name)||[])[1]||'png').toLowerCase(); return `${r.gid||r.id}_h${k}.${/^(bmp|tif|tiff)$/.test(e)?'png':e}`; };
+async function importHwpx(c,kind,exam,keep){
+  const db=dbs[kind], hwName=sanitize(c.file.name), prevEx=db.exams[exam];
+  const parsed=HWPXCore.parseDoc(c.doc);
+  if(!parsed.questions.length) throw new Error('문제를 찾지 못했습니다. “1. 문제 … ① ② ③ ④” 형식인지 확인하세요.');
+  const dup=parsed.questions.map(q=>q.n).filter((n,i,a)=>a.indexOf(n)!==i); if(dup.length) throw new Error('같은 문제 번호가 두 번 나옵니다: '+dup.join(', '));
+  const old=new Map(db.records.filter(r=>r.src.exam===exam).map(r=>[r.src.no,r]));
+  const maxN=Math.max(...parsed.questions.map(q=>q.n),...old.keys());
+  let {records,warn}=CBTCore.buildRecords(parsed,{kind,exam,pad:Math.max(2,String(maxN).length),pdf:'',stripAttr:$('#optStrip').checked});
+  keepGid(records,[...old.values()],db.records);
+  const imgs=[]; let kept=0;
+  records=records.map(r=>{
+    const o=old.get(r.src.no); r.src.hwpx=hwName; r.src.eq=[];
+    if(o){ old.delete(r.src.no);
+      if(keep&&(o.edited||o.status==='confirmed')){ kept++; return o; }
+      Object.assign(r.src,{pdf:o.src.pdf||'',seg:o.src.seg||[],qseg:o.src.qseg||[],eseg:o.src.eseg||[]});
+      ['힌트','기타','분류','빈도','과목','정답'].forEach(f=>{ if(!r[f]&&o[f]){ r[f]=o[f]; if(o.html&&o.html[f])(r.html=r.html||{})[f]=true; if(f==='정답') r.flags=r.flags.filter(x=>x!=='정답 없음'); } });
+      if(o.정답&&r.정답!==o.정답) r.flags.push(`기존 정답(${o.정답})과 다름`);
+      if(!r.해설&&o.해설){ r.해설=o.해설; r._keepExp=true; if(o.html&&o.html.해설)(r.html=r.html||{}).해설=true; r.img=(o.img||[]).filter(m=>m.to==='해설'); }
+      r.status=r.flags.length?'review':'ok';
+    }
+    const ex=r.해설; if(r._keepExp) r.해설='';
+    HWPXCore.fillRecord(r,c.doc,picName).forEach(u=>imgs.push(Object.assign(u,{r})));
+    if(r._keepExp){ r.해설=ex; delete r._keepExp; r.info.push('해설은 기존 내용 유지'); }
+    return r; });
+  if(root){ const d=await kindDirs(kind); await writeFile(await d.hwpx(),hwName,c.buf);
+    if(prevEx){ const bk=await readFile(d.db,'exam_db.json'); if(bk) await writeFile(d.db,`exam_db.bak_${exam}.json`,await bk.arrayBuffer()); } }
+  const dd=root&&imgs.length?await kindDirs(kind):null; const cache=new Map(); let bad=0;
+  for(const u of imgs){
+    if(!cache.has(u.pic)) cache.set(u.pic,await picBlob(u.pic)); const {blob,ok}=cache.get(u.pic);
+    if(dd) await writeFile(dd.img,u.name,blob); else imgMem.set(u.name,blob);
+    imgUrl.set(u.name,URL.createObjectURL(blob));
+    if(!ok){ bad++; if(!u.r.flags.includes('표시 안 되는 그림(WMF 등)')) u.r.flags.push('표시 안 되는 그림(WMF 등)'); u.r.status='review'; }
+  }
+  if(old.size) warn.push(`HWPX에서 찾지 못해 기존 내용을 그대로 둔 문제: ${[...old.keys()].sort((a,b)=>a-b).join(', ')}`);
+  if(bad) warn.push(`브라우저에서 표시할 수 없는 그림 ${bad}개(WMF·EMF 등)`);
+  const nEq=c.doc.eqs.filter(e=>!e.raw).length; if(!nEq&&c.doc.pics.length) warn.push('수식 개체가 없는 문서입니다. 수식이 그림이면 그림으로 들어갔습니다.');
+  db.records=db.records.filter(r=>r.src.exam!==exam).concat(records,[...old.values()]); db.records.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+  db.exams[exam]={exam,pdf:(prevEx&&prevEx.pdf)||'',hwpx:hwName,date:/^\d{4}-\d{2}-\d{2}/.test(exam)?exam.slice(0,10):'',count:records.length+old.size,importedAt:new Date().toISOString(),warn};
+  settings.last=kind; saveSettings(); await saveNow(kind);
+  return {records,warn,exam,kept,nEq,rev:records.filter(r=>r.status==='review').length};
+}
+async function loadPdfFile(file){
+  if(file&&isHwpx(file)) return loadHwpxFile(file);
+  $('#keepBox').classList.add('hide');
+  if(!file||!/pdf$/i.test(file.name)&&file.type!=='application/pdf'){toast('PDF 파일이 아닙니다.');return;}
+  $('#importMsg').innerHTML='';
+  cur={file,buf:await file.arrayBuffer(),pages:null,meta:null,pdf:null};
+  $('#importForm').classList.remove('hide'); $('#fName').textContent=file.name;
+  $('#importNote').textContent='PDF를 읽는 중…'; $('#btnRun').disabled=true;
+  try{
+    cur.pdf=await openPdf(cur.buf);
+    const prog=$('#prog');prog.classList.remove('hide');
+    cur.pages=await CBTCore.extractPages(cur.pdf,pdfjsLib.OPS,(p,n)=>prog.firstElementChild.style.width=(p/n*100)+'%');
+    prog.classList.add('hide');
+    cur.meta=CBTCore.detectMeta(cur.pages);
+    const m=cur.meta; const notes=[];
+    if(!m.year) Object.assign(m,dateFromName(file.name));
+    $('#exDate').value=metaDate(m); $('#exTag').value=fileTag(file.name); notes.push($('#exDate').value?'시험일은 PDF 머리말(없으면 파일명)에 적힌 날짜입니다. 맞는지 확인하세요.':'시험일을 찾지 못했습니다. '+NO_KEY);
+    if(m.kind){
+      if(!settings.kinds.includes(m.kind)){settings.kinds.push(m.kind);saveSettings();renderKinds();}
+      if($('#kind').value!==m.kind){ $('#kind').value=m.kind; await changeKind(); notes.push(`PDF 머리말의 기사 종류 “${m.kind}”(으)로 선택했습니다.`); }
+    }
+    $('#importNote').innerHTML=notes.map(esc).join('<br>'); updIdPreview(); $('#btnRun').disabled=false;
+  }catch(e){ $('#importNote').innerHTML=''; $('#importMsg').innerHTML=`<div class="errbox">PDF 읽기 실패: ${esc(e.message)}</div>`; }
+}
+async function importCore(c,kind,exam,keep){
+  if(c.type==='hwpx') return importHwpx(c,kind,exam,keep);
+  const db=dbs[kind];
+  let pdfName=sanitize(c.file.name);
+  if(root){ const d=await kindDirs(kind); await writeFile(d.pdf,pdfName,c.buf); if(db.exams[exam]){ try{ const bk=await readFile(d.db,'exam_db.json'); if(bk) await writeFile(d.db,`exam_db.bak_${exam}.json`,await bk.arrayBuffer()); }catch(e){} } }
+  pdfCache.set(kind+'/'+pdfName,c.pdf);
+  const stream=CBTCore.buildStream(c.pages);
+  const parsed=CBTCore.parseQuestions(stream); CBTCore.computeSegments(parsed,c.pages);
+  if(!parsed.questions.length) throw new Error('문제를 찾지 못했습니다. 2단 구성(1. ~ ① ② ③ ④ … <문제 해설>) PDF인지 확인하세요.');
+  const maxN=Math.max(...parsed.questions.map(q=>q.n));
+  const {records,warn}=CBTCore.buildRecords(parsed,{kind,exam,pad:Math.max(2,String(maxN).length),pdf:pdfName,stripAttr:$('#optStrip').checked});
+  keepGid(records,db.records.filter(r=>r.src.exam===exam),db.records);
+  db.records=db.records.filter(r=>r.src.exam!==exam).concat(records);
+  db.records.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+  db.exams[exam]={exam,pdf:pdfName,date:/^\d{4}-\d{2}-\d{2}/.test(exam)?exam.slice(0,10):'',count:records.length,importedAt:new Date().toISOString(),warn};
+  settings.last=kind; saveSettings();
+  await saveNow(kind);
+  return {records,warn,exam,rev:records.filter(r=>r.status==='review').length};
+}
+async function runImport(){
+  const kind=$('#kind').value; const exam=examKey($('#exDate').value,$('#exTag').value);
+  if(!exam){toast(NO_KEY,4000);return;}
+  await loadKind(kind); const db=dbs[kind];
+  const hw=cur.type==='hwpx', keep=$('#optKeep').checked;
+  if(db.exams[exam]&&!confirm(hw?`${kind} ${exam}는 이미 저장되어 있습니다. HWPX 내용으로 바꿀까요?\n${keep?'(직접 수정하거나 확정한 문제는 그대로 둡니다)':'(직접 수정한 문제·보기·해설도 바뀝니다)'}`:`${kind} ${exam}는 이미 저장되어 있습니다. 다시 분석해 덮어쓸까요?\n(여기서 직접 수정한 내용은 사라집니다. 예상문제처럼 다른 문제집이면 [취소] 후 구분을 적어 따로 저장하세요)`+(db.exams[exam].hwpx?'\n\nHWPX에서 읽은 수식도 사라집니다. 원본 PDF만 보려면 [취소] 후 시험일별 현황의 “PDF 연결”을 쓰세요.':''))) return;
+  $('#btnRun').disabled=true; $('#importMsg').innerHTML='';
+  try{
+    const {records,warn,rev,kept,nEq}=await importCore(cur,kind,exam,keep);
+    $('#importMsg').innerHTML=`<div class="card" style="background:var(--okbox-bg);border-color:var(--okbox-line);margin:10px 0 0"><b>✓ ${esc(kind)} ${exam}</b> — 문제 ${records.length}개 저장, 확인 필요 <b>${rev}</b>개${nEq?` · 수식 ${nEq}개 변환`:''}${kept?` · 수정·확정한 ${kept}개 유지`:''}${root?'':' (폴더 미연결: 내보내기 탭에서 DB JSON을 내려받으세요)'}.`+(warn.length?`<div class="warnbox">${warn.map(esc).join('<br>')}</div>`:'')+`</div>`;
+    renderAll(); selectTab(rev?'review':'list');
+  }catch(e){ $('#importMsg').innerHTML=`<div class="errbox">분석 실패: ${esc(e.message)}</div>`; console.error(e); }
+  $('#btnRun').disabled=false;
+}
+
+/* ---------- 여러 PDF 일괄 ---------- */
+let batch=null;
+async function loadFiles(list){
+  const f=[...list].filter(okFile), hwp=[...list].some(x=>/\.hwp$/i.test(x.name));
+  if(hwp) toast(HWP_MSG,7000);
+  if(!f.length){ if(!hwp) toast('PDF 또는 HWPX 파일을 선택하세요.'); return;}
+  if(f.length===1){ $('#batchForm').classList.add('hide'); batch=null; return loadPdfFile(f[0]); }
+  $('#importForm').classList.add('hide'); $('#importMsg').innerHTML='';
+  const bf=$('#batchForm'); bf.classList.remove('hide'); bf.innerHTML='<div class="small" id="bfMsg"></div><div class="prog" id="bfProg"><i></i></div>';
+  batch=[];
+  for(let i=0;i<f.length;i++){
+    const file=f[i]; $('#bfMsg').textContent=`파일 읽는 중… ${i+1} / ${f.length}  ${file.name}`; $('#bfProg').firstElementChild.style.width=(i/f.length*100)+'%';
+    const it={file,state:'ready',msg:''};
+    try{
+      if(isHwpx(file)){
+        it.type='hwpx'; it.buf=await file.arrayBuffer(); it.doc=await openHwpx(it.buf); const m=it.meta=HWPXCore.detectMeta(it.doc,file.name,settings.kinds);
+        it.kind=m.kind||$('#kind').value; it.date=metaDate(m); it.tag=fileTag(file.name); it.msg=hwpxSum(it.doc);
+        if(!settings.kinds.includes(it.kind)){settings.kinds.push(it.kind);saveSettings();renderKinds();}
+        batch.push(it); continue;
+      }
+      it.buf=await file.arrayBuffer(); it.pdf=await openPdf(it.buf);
+      it.pages=await CBTCore.extractPages(it.pdf,pdfjsLib.OPS); it.meta=CBTCore.detectMeta(it.pages);
+      const m=it.meta; it.kind=m.kind||$('#kind').value;
+      if(!m.year) Object.assign(m,dateFromName(file.name));
+      it.date=metaDate(m); it.tag=fileTag(file.name);
+      if(it.kind&&!settings.kinds.includes(it.kind)){settings.kinds.push(it.kind);saveSettings();renderKinds();}
+    }catch(e){ it.state='err'; it.msg='읽기 실패: '+e.message; }
+    batch.push(it);
+  }
+  batch.sort((a,b)=>(a.kind||'').localeCompare(b.kind||'')||String(b.date||'').localeCompare(String(a.date||''))||((a.type==='hwpx')-(b.type==='hwpx')));   // 같은 시험일은 PDF → HWPX 순서로 저장
+  renderBatch();
+}
+const BST={ready:'대기',run:'분석 중…',ok:'저장됨',skip:'건너뜀',err:'오류'};
+function renderBatch(){
+  const bf=$('#batchForm'); if(!batch) return;
+  const rows=batch.map((it,i)=>{
+    const dis=it.state==='err'?'disabled':'';
+    const ks=settings.kinds.map(k=>`<option${k===it.kind?' selected':''}>${esc(k)}</option>`).join('');
+    return `<tr><td>${i+1}</td><td class="small" style="word-break:break-all">${esc(it.file.name)}${it.date||it.state==='err'?'':'<div style="color:var(--warn)">시험일을 찾지 못함 — 직접 입력</div>'}</td>`+
+      `<td><select data-b="kind" data-i="${i}" ${dis}>${ks}</select></td>`+
+      `<td><input data-b="date" data-i="${i}" type="date" value="${esc(it.date)}" style="width:150px" ${dis}></td>`+
+      `<td><input data-b="tag" data-i="${i}" type="text" maxlength="20" value="${esc(it.tag)}" placeholder="기출은 비움" style="width:120px" ${dis}></td>`+
+      `<td class="small" id="bs${i}"><span class="chip ${it.state==='ok'?'g':it.state==='err'?'w':''}">${BST[it.state]}</span> ${esc(it.msg)}</td></tr>`;}).join('');
+  bf.innerHTML=`<h2 style="margin-top:0">파일 ${batch.length}개 — 시험일 확인</h2>`+
+    `<div style="overflow:auto"><table class="t"><tr><th>#</th><th>파일</th><th>기사 종류</th><th>시험일</th><th>구분(선택)</th><th>상태</th></tr>${rows}</table></div>`+
+    `<div id="bDup"></div>`+
+    `<div class="row" style="margin-top:10px;align-items:center"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="bSkip" checked> 이미 저장된 시험은 건너뛰기(체크 해제 시 덮어쓰기)</label>`+
+    (batch.some(it=>it.type==='hwpx')?`<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="bKeep" checked> HWPX: 이미 수정·확정한 문제는 유지</label>`:'')+
+    `<button id="bRun" class="pri">전체 분석하고 DB에 저장</button><button id="bClose">닫기</button></div><div class="prog hide" id="bProg"><i></i></div><div id="bNote" class="small" style="margin-top:6px"></div>`;
+  $$('#batchForm [data-b]').forEach(el=>el.onchange=()=>{const it=batch[+el.dataset.i],k=el.dataset.b;if(k==='kind')it.kind=el.value;else it[k]=el.value;renderBatchWarn();});
+  renderBatchWarn(); $('#bRun').onclick=runBatch; $('#bClose').onclick=()=>{batch=null;bf.classList.add('hide');bf.innerHTML='';};
+}
+function renderBatchWarn(){
+  const el=$('#bDup'); if(!el||!batch) return; const seen=new Set(), dd=[];
+  batch.forEach(it=>{if(it.state==='err')return;const key=(it.type||'pdf')+'|'+it.kind+'|'+examKey(it.date,it.tag);if(!examKey(it.date,it.tag))return;if(seen.has(key))dd.push(`${it.kind} ${examKey(it.date,it.tag)}`);seen.add(key);});
+  el.innerHTML=dd.length?`<div class="warnbox">시험일이 겹칩니다: ${dd.map(esc).join(', ')} — 이대로 저장하면 먼저 처리된 파일만 저장됩니다. 다른 문제집이면 구분을 적어 주세요(예: 예상문제1).</div>`:'';
+}
+async function runBatch(){
+  if(!batch) return;
+  const skipEx=$('#bSkip').checked, keep=!$('#bKeep')||$('#bKeep').checked, fresh=new Set(); $('#bRun').disabled=true; $('#bClose').disabled=true;
+  const prog=$('#bProg'); prog.classList.remove('hide');
+  const todo=batch.filter(it=>it.state==='ready'||it.state==='skip'); let done=0,saved=0,skipped=0,failed=0,rev=0,last=null;
+  for(const it of todo){
+    const i=batch.indexOf(it); it.state='run'; it.msg=''; $('#bs'+i).innerHTML=`<span class="chip">${BST.run}</span>`;
+    try{
+      const exam=examKey(it.date,it.tag); if(!exam) throw new Error('시험일 또는 구분이 비어 있음');
+      await loadKind(it.kind); const db=dbs[it.kind], fk=(it.type||'pdf')+'|'+it.kind+'|'+exam;
+      if(fresh.has(fk)) throw new Error(`${exam}이(가) 앞 파일과 겹쳐 저장하지 않음 — 구분을 적고 다시 올려 주세요`);
+      if(db.exams[exam]&&skipEx&&!(it.type==='hwpx'&&fresh.has('pdf|'+it.kind+'|'+exam))){ it.state='skip'; it.msg=`${exam} 이미 저장됨`; skipped++; }
+      else { const r=await importCore(it,it.kind,exam,keep); fresh.add(fk); it.state='ok'; it.msg=`${exam} · 문제 ${r.records.length}개 · 확인 필요 ${r.rev}개`+(r.nEq?` · 수식 ${r.nEq}개`:'')+(r.kept?` · 유지 ${r.kept}개`:''); saved++; rev+=r.rev; last=it.kind; }
+    }catch(e){ it.state='err'; it.msg=e.message; failed++; console.error(e); }
+    done++; prog.firstElementChild.style.width=(done/todo.length*100)+'%';
+    $('#bs'+i).innerHTML=`<span class="chip ${it.state==='ok'?'g':it.state==='err'?'w':''}">${BST[it.state]}</span> ${esc(it.msg)}`;
+  }
+  $('#bNote').innerHTML=`<b>완료</b> — 저장 ${saved}개 · 건너뜀 ${skipped}개 · 오류 ${failed}개 · 확인 필요 합계 ${rev}개`+(root?'':' (폴더 미연결: 내보내기 탭에서 DB JSON을 내려받으세요)');
+  $('#bRun').disabled=false; $('#bClose').disabled=false;
+  if(last){ $('#kind').value=last; await changeKind(); }
+  else renderAll();
+}
+
+/* ---------- 탭 ---------- */
+function selectTab(t){
+  $$('#tabs .tab').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
+  $('#pane-exams').classList.toggle('hide',t!=='exams');
+  $('#pane-list').classList.toggle('hide',!(t==='list'||t==='review'));
+  $('#pane-export').classList.toggle('hide',t!=='export');
+  listTab=t; if(t==='list'||t==='review'){ if(t==='review') $('#fStatus').value='review'; else if($('#fStatus').value==='review'&&listTab==='list') {} renderList(); }
+  if(t==='export') renderExport();
+}
+function applyImp(){
+  const db=curDb(); if(settings.impFold===undefined&&db.records.length){ settings.impFold=true; saveSettings(); }
+  const f=settings.impFold===true;
+  $('#impBody').classList.toggle('hide',f); $('#rightsBox').classList.toggle('hide',f);
+  $('#impFold').textContent=f?'펴기 (PDF·HWPX 불러오기)':'접기';
+  $('#impSum').textContent=f?`${db.kind} · 저장 ${db.records.length}문제 · ${Object.keys(db.exams).length}개 시험`:'';
+}
+$('#impFold').onclick=()=>{ settings.impFold=!(settings.impFold===true); saveSettings(); applyImp(); };
+function renderAll(){ applyImp(); renderExams(); renderFilters(); renderList(); renderBadge(); if(!$('#pane-export').classList.contains('hide')) renderExport(); }
+function renderBadge(){const ex=exSet();const n=curDb().records.filter(r=>r.status==='review'&&subjActive(r,ex)).length;const b=$('#revCnt');b.textContent=n;b.classList.toggle('hide',!n);}
+
+function renderExams(){
+  const db=curDb(); const ex=Object.values(db.exams).sort((a,b)=>a.exam<b.exam?1:-1);
+  if(!ex.length){$('#pane-exams').innerHTML=`<div class="small">아직 저장된 시험이 없습니다. 위에서 PDF 또는 HWPX를 불러오세요.</div>`;return;}
+  const rows=ex.map(e=>{const ex=exSet();const rs=db.records.filter(r=>r.src.exam===e.exam&&subjActive(r,ex));const rv=rs.filter(r=>r.status==='review').length,cf=rs.filter(r=>r.status==='confirmed').length;
+    return `<tr><td style="white-space:nowrap"><b>${esc(e.exam)}</b>${e.date&&!e.exam.startsWith(e.date)?`<div class="small">${esc(e.date)}</div>`:''}</td><td>${rs.length}</td><td>${rv?`<a href="#" class="chip w" data-rv="${e.exam}" title="이 시험의 확인 필요 문제로 바로 이동" style="text-decoration:none;cursor:pointer">${rv} ›</a>`:'<span class="chip g">0</span>'}</td><td>${cf}</td><td class="small">${[e.pdf,e.hwpx].filter(Boolean).map(esc).join('<br>')}</td><td style="white-space:nowrap"><button data-link="${e.exam}" title="원본 PDF를 찾지 못할 때 직접 골라 이 시험에 연결">PDF 연결</button> <button data-ren="${e.exam}" title="시험일이나 구분 바꾸기">이름 변경</button> <button data-del="${e.exam}">삭제</button></td></tr>`+(e.warn&&e.warn.length?`<tr><td colspan="6"><div class="warnbox" style="margin:0">${e.warn.map(esc).join('<br>')}</div></td></tr>`:'');}).join('');
+  const oldK=ex.map(e=>e.exam).filter(k=>/^\d{2}-\d{2}$/.test(k));
+  const note=(migNote[db.kind]?`<div class="help" style="margin-bottom:8px">예전 회차 표기 ${migNote[db.kind]}개를 시험일로 바꿨습니다. 바꾸기 전 DB는 DB 폴더의 exam_db.bak_날짜변경전.json에 있습니다.</div>`:'')+(oldK.length?`<div class="warnbox" style="margin:0 0 8px">날짜가 없거나 겹쳐서 예전 표기로 남은 항목: ${oldK.join(', ')} — “이름 변경”으로 시험일이나 구분을 적어 주세요.</div>`:'');
+  $('#pane-exams').innerHTML=note+`<h2>${esc(db.kind)} — 시험일별 현황 (총 ${db.records.length}문제)</h2><table class="t"><tr><th>시험일</th><th>문제수</th><th>확인 필요</th><th>확정</th><th>원본 파일</th><th></th></tr>${rows}</table>`;
+  $$('#pane-exams [data-rv]').forEach(a=>a.onclick=ev=>{ev.preventDefault();$('#fExam').value=a.dataset.rv;$('#fQ').value='';selectTab('review');const f=filtered()[0];if(f) openRecord(f.id);window.scrollTo({top:document.querySelector('#tabs').offsetTop-10,behavior:'smooth'});});
+  $$('#pane-exams [data-link]').forEach(b=>b.onclick=async()=>{ const f=await pickPdf(); if(await linkPdf(db.kind,b.dataset.link,f)){ renderExams(); const r=sel&&byId(sel); if(r&&r.src.exam===b.dataset.link) openRecord(sel); } });
+  $$('#pane-exams [data-ren]').forEach(b=>b.onclick=async()=>{ const e=b.dataset.ren; const v=prompt('시험일(YYYY-MM-DD)을 적으세요. 예상문제 등은 날짜 뒤나 날짜 대신 구분을 적습니다.\n예: 2022-03-05  /  2022-03-05 예상문제  /  예상문제1',/^\d{2}-\d{2}$/.test(e)&&db.exams[e].date||e.replace('_',' ')); if(v===null) return;
+    const m=/^\s*(\d{4})[-.\/]?(\d{1,2})[-.\/]?(\d{1,2})(?!\d)[\s_]*(.*)$/.exec(v); let d='',t=v; if(m){ d=`${m[1]}-${CBTCore.pad2(m[2])}-${CBTCore.pad2(m[3])}`; t=m[4]; const x=new Date(d+'T00:00:00Z'); if(isNaN(x)||x.toISOString().slice(0,10)!==d){ toast('날짜를 확인하세요.'); return; } }
+    const to=examKey(d,t); if(!to||to===e) return; if(db.exams[to]){ toast(`${to}는 이미 있습니다. 구분을 붙여 주세요.`,4000); return; }
+    if(renameExam(db,e,to)){ if(d) db.exams[to].date=d; sel=null; $('#editor').innerHTML='<div class="small">왼쪽에서 문제를 선택하세요.</div>'; await saveNow(); renderAll(); toast(`${e} → ${to}`); } });
+  $$('#pane-exams [data-del]').forEach(b=>b.onclick=async()=>{const e=b.dataset.del;if(!confirm(`${db.kind} ${e} 시험의 DB 레코드를 삭제할까요? (원본 PDF 파일은 그대로 둡니다)`))return;db.records=db.records.filter(r=>r.src.exam!==e);delete db.exams[e];await saveNow();renderAll();});
+}
+function renderFilters(){
+  const db=curDb(); const v=$('#fExam').value;
+  $('#fExam').innerHTML='<option value="">시험일: 전체</option>'+Object.keys(db.exams).sort().reverse().map(e=>`<option>${e}</option>`).join('');
+  $('#fExam').value=Object.keys(db.exams).includes(v)?v:'';
+}
+function filtered(){
+  const db=curDb(); const exs=exSet(); const e=$('#fExam').value,s=$('#fStatus').value,q=$('#fQ').value.trim().toLowerCase();
+  return db.records.filter(r=>subjActive(r,exs)&&(!e||r.src.exam===e)&&(!s||r.status===s)&&(!q||(r.id+plain(r,'Front')+r.S1+r.S2+r.S3+r.S4+plain(r,'해설')).toLowerCase().includes(q)))
+    .sort((a,b)=>a.src.exam===b.src.exam?(a.src.no-b.src.no):(a.src.exam<b.src.exam?1:-1));   // 시험일 내림차순, 문제 번호 오름차순
+}
+function renderList(){
+  renderSubj();
+  const arr=filtered(); $('#fCount').textContent=arr.length+'건';
+  $('#listBox').innerHTML=arr.map(r=>`<div class="item${sel===r.id?' sel':''}" data-id="${r.id}"><div class="id">${r.id} <span class="chip ${r.status==='review'?'w':r.status==='confirmed'?'g':''}">${r.status==='review'?'확인필요':r.status==='confirmed'?'확정':'정상'}</span>${r.flags.map(f=>`<span class="chip w">${esc(f)}</span>`).join('')}</div><div class="t">${esc(plain(r,'Front').replace(/\n/g,' '))}</div></div>`).join('')||'<div class="item small">해당하는 문제가 없습니다.</div>';
+  $$('#listBox .item[data-id]').forEach(el=>el.onclick=()=>openRecord(el.dataset.id));
+  renderBadge();
+}
+['fExam','fStatus'].forEach(i=>$('#'+i).onchange=renderList); $('#fQ').oninput=renderList;
+
+/* ---------- 편집기 ---------- */
+const byId=id=>curDb().records.find(r=>r.id===id);
+const subjOf=r=>r.과목||'(과목 없음)';
+function exSet(){const k=$('#kind').value;return new Set((settings.exSubj&&settings.exSubj[k])||[]);}
+function subjActive(r,ex){return !(ex||exSet()).has(subjOf(r));}
+function renderSubj(){
+  const db=curDb(),ex=exSet(),k=db.kind; const m=new Map();
+  db.records.forEach(r=>{const n=subjOf(r);if(!m.has(n))m.set(n,{n:0,rv:0});const o=m.get(n);o.n++;if(r.status==='review')o.rv++;});
+  const names=[...m.keys()];
+  $('#subjSum').textContent='과목: '+(!ex.size||!names.some(n=>ex.has(n))?'전체':names.filter(n=>!ex.has(n)).join(', ')||'없음');
+  $('#subjPanel').innerHTML=(names.length?names.map(n=>`<label style="display:flex;gap:6px;align-items:center;color:var(--ink);font-size:13px;margin:3px 0"><input type="checkbox" data-s="${esc(n)}" ${ex.has(n)?'':'checked'}> ${esc(n)} <span class="small">(${m.get(n).n}문제${m.get(n).rv?`, 확인필요 ${m.get(n).rv}`:''})</span></label>`).join('')+`<div class="row" style="margin-top:8px"><button id="sAll">전체 선택</button><button id="sNone">전체 해제</button></div><div class="small" style="margin-top:6px">공부하지 않는 과목(면제 등)은 체크를 끄세요. 확인 필요 목록·개수·내보내기에서 제외됩니다.</div>`:'<div class="small">과목 정보가 없습니다.</div>');
+  const apply=nx=>{settings.exSubj=settings.exSubj||{};settings.exSubj[k]=[...nx];saveSettings();renderList();renderExams();renderSubj();};
+  $$('#subjPanel [data-s]').forEach(c=>c.onchange=()=>{const nx=exSet();c.checked?nx.delete(c.dataset.s):nx.add(c.dataset.s);apply(nx);$('#subjBox').open=true;});
+  if($('#sAll')){$('#sAll').onclick=()=>{apply(new Set());$('#subjBox').open=true;};$('#sNone').onclick=()=>{apply(new Set(names));$('#subjBox').open=true;};}
+}
+/* 원본 PDF 찾기: 정확한 이름 → NFC/NFD(한글 자모 분리) 변형 → 회차 기록의 파일명 → 폴더 안 이름 정규화 비교 */
+const nfc=s=>String(s||'').normalize('NFC');
+const normName=s=>nfc(s).toLowerCase().replace(/\s+/g,'').replace(/\.pdf$/,'');
+async function findPdfFile(kind,name,exam){
+  if(!root||!kind) return null;
+  let d; try{ d=await kindDirs(kind); }catch(e){ return null; }
+  const db=dbs[kind]; const en=db&&db.exams&&db.exams[exam]&&db.exams[exam].pdf;
+  const cands=[name,nfc(name),String(name||'').normalize('NFD'),en,nfc(en),String(en||'').normalize('NFD')].filter(Boolean);
+  for(const c of [...new Set(cands)]){ const f=await readFile(d.pdf,c); if(f) return {f,name:c}; }
+  const want=[name,en].filter(Boolean).map(normName);
+  try{ for await(const [n,ent] of d.pdf.entries()){ if(ent.kind==='file'&&want.includes(normName(n))) return {f:await ent.getFile(),name:n}; } }catch(e){}
+  return null;
+}
+async function getPdfFor(rec){
+  const key=rec.기사종류+'/'+rec.src.pdf; if(pdfCache.has(key)) return pdfCache.get(key);
+  for(const k of [...new Set([rec.기사종류,$('#kind').value])]){
+    const hit=await findPdfFile(k,rec.src.pdf,rec.src.exam);
+    if(hit){ try{ const p=await openPdf(await hit.f.arrayBuffer()); pdfCache.set(key,p); return p; }catch(e){} }
+  }
+  return null;
+}
+/* 원본 PDF 강제 연결: 사용자가 고른 PDF를 그 회차의 원본으로 지정 (폴더 연결 시 원본PDF 폴더에 기록된 파일명으로 저장) */
+function pickPdf(){ return new Promise(res=>{ const i=document.createElement('input'); i.type='file'; i.accept='application/pdf,.pdf'; i.onchange=()=>res(i.files[0]||null); i.click(); }); }
+async function linkPdf(kind,exam,file){
+  if(!file) return false;
+  if(!/\.pdf$/i.test(file.name)&&file.type!=='application/pdf'){ toast('PDF 파일이 아닙니다.'); return false; }
+  const db=dbs[kind]; if(!db){ toast('DB를 찾을 수 없습니다.'); return false; }
+  const rs=db.records.filter(r=>r.src&&r.src.exam===exam);
+  const name=(db.exams[exam]&&db.exams[exam].pdf)||(rs[0]&&rs[0].src.pdf)||sanitize(file.name);
+  let buf,pdf; try{ buf=await file.arrayBuffer(); pdf=await openPdf(buf); }catch(e){ toast('PDF 열기 실패: '+e.message,4000); return false; }
+  const maxP=Math.max(0,...rs.flatMap(r=>(r.src.seg||[]).map(s=>s.p)));
+  if(maxP>pdf.numPages&&!confirm(`선택한 PDF는 ${pdf.numPages}쪽인데 ${exam} 문제는 ${maxP}쪽까지 있습니다.\n다른 PDF일 수 있습니다. 그래도 연결할까요?`)) return false;
+  let saved=false;
+  if(root){ try{ const d=await kindDirs(kind); await writeFile(d.pdf,name,buf); saved=true; }catch(e){ toast('원본PDF 폴더 저장 실패 — 이번 세션에서만 연결합니다: '+e.message,4500); } }
+  let filled=0; const need=rs.filter(r=>!(r.src.seg||[]).length);
+  if(need.length){ try{ const pages=await CBTCore.extractPages(pdf,pdfjsLib.OPS), ps=CBTCore.parseQuestions(CBTCore.buildStream(pages)); CBTCore.computeSegments(ps,pages);
+    const m=new Map(ps.questions.map(q=>[q.n,q])); need.forEach(r=>{ const q=m.get(r.src.no); if(q){ r.src.seg=q.seg; r.src.qseg=q.qseg; r.src.eseg=q.eseg; filled++; } }); }catch(e){ console.warn(e); }
+    if(!filled) toast('이 PDF에서 문제 위치를 찾지 못했습니다. 파일은 연결되지만 원본 화면은 나오지 않습니다.',4500); }
+  rs.forEach(r=>{ r.src.pdf=name; pdfCache.set(r.기사종류+'/'+name,pdf); });
+  pdfCache.set(kind+'/'+name,pdf);
+  if(db.exams[exam]) db.exams[exam].pdf=name;
+  await saveNow(kind);
+  toast(saved?`원본 PDF를 연결했습니다: ${name} (원본PDF 폴더에 저장)`:'원본 PDF를 이번 세션에만 연결했습니다. 작업 폴더를 연결하면 계속 유지됩니다.',4000);
+  return true;
+}
+const pageCache=[];
+async function pageCanvas(pdf,p,scale){
+  const key=pdf.fingerprints[0]+':'+p+':'+scale; const hit=pageCache.find(x=>x.key===key); if(hit) return hit.c;
+  const page=await pdf.getPage(p); const vp=page.getViewport({scale}); const c=document.createElement('canvas'); c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);
+  await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  pageCache.push({key,c}); if(pageCache.length>6) pageCache.shift(); return c;
+}
+async function cropSeg(pdf,seg,scale){
+  const full=await pageCanvas(pdf,seg.p,scale); const H=full.height/scale;
+  const sx=seg.x0*scale,sy=(H-seg.y1)*scale,sw=Math.max(1,(seg.x1-seg.x0)*scale),sh=Math.max(1,(seg.y1-seg.y0)*scale);
+  const c=document.createElement('canvas');c.width=Math.round(sw);c.height=Math.round(sh);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(full,sx,sy,sw,sh,0,0,sw,sh);return c;
+}
+async function mergedCanvas(pdf,segs,scale){
+  const cs=[];for(const s of segs) cs.push(await cropSeg(pdf,s,scale));
+  const w=Math.max(...cs.map(c=>c.width)),h=cs.reduce((a,c)=>a+c.height,0)+6*(cs.length-1);
+  const o=document.createElement('canvas');o.width=w;o.height=h;const g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);let y=0;cs.forEach(c=>{g.drawImage(c,0,y);y+=c.height+6;});return o;
+}
+const toBlob=c=>new Promise(r=>c.toBlob(r,'image/png'));
+
+
+/* ---------- 서식(HTML)·이미지 편집기 ---------- */
+const imgUrl=new Map(), imgMem=new Map();   // imgMem: 폴더 미연결 시 HWPX 그림을 이번 세션에만 보관
+async function hydrateImgs(box,r){
+  for(const im of box.querySelectorAll('img')){
+    const src=im.getAttribute('src')||''; if(!src||/^(data:|blob:|https?:)/.test(src)||im.dataset.f) continue;
+    im.dataset.f=src; let u=imgUrl.get(src);
+    if(!u&&root){ try{ const d=await kindDirs(r.기사종류); const fl=await readFile(d.img,src); if(fl){u=URL.createObjectURL(fl);imgUrl.set(src,u);} }catch(e){} }
+    if(u) im.src=u;
+  }
+}
+function initialHtml(r,f){
+  if(isH(r,f)) return r[f]||'';
+  return toHtml(r[f]||'')+(r.img||[]).filter(m=>m.to===f).map(m=>`<br><img src="${esc(m.file)}">`).join('');
+}
+function mkRich(host,f,label,r,minH,onTitle){
+  host.innerHTML=`<label>${label}</label>
+   <div class="rtb"><button type="button" data-c="bold"><b>B</b></button><button type="button" data-c="italic"><i>I</i></button><button type="button" data-c="underline"><u>U</u></button>
+   <button type="button" data-c="superscript">x²</button><button type="button" data-c="subscript">x₂</button><button type="button" data-c="red" style="color:#d32f2f">빨강</button><button type="button" data-c="table">표 삽입</button><button type="button" data-c="removeFormat">서식 지움</button>
+   <button type="button" data-c="img">이미지 삽입</button><input type="file" accept="image/*" multiple class="hide" data-fi>
+   <span style="flex:1"></span><button type="button" data-c="src">HTML 소스</button></div>
+   <div class="rte" contenteditable="true" style="min-height:${minH}px"></div><textarea class="hide" rows="8" spellcheck="false" style="font-family:Consolas,monospace;font-size:13px"></textarea>`;
+  const ed=host.querySelector('.rte'), ta=host.querySelector('textarea'), fi=host.querySelector('[data-fi]'), bs=host.querySelector('[data-c=src]');
+  let srcMode=false;
+  const ser=()=>{const c=ed.cloneNode(true);c.querySelectorAll('img[data-f]').forEach(i=>{i.setAttribute('src',i.dataset.f);i.removeAttribute('data-f');});
+    return c.innerHTML.replace(/<div><br><\/div>/g,'<br>').replace(/(<br>\s*)+$/,'');};
+  const commit=h=>{ r[f]=h; (r.html=r.html||{})[f]=true; if(r.img) r.img=r.img.filter(m=>m.to!==f); r.edited=true; saveSoon();
+    const sv=$('#sv'); if(sv) sv.textContent='수정됨'; pvKick();
+    if(f==='Front'){ const it=$(`#listBox .item[data-id="${r.id}"] .t`); if(it) it.textContent=plain(r,'Front').replace(/\n/g,' '); } };
+  ed.innerHTML=initialHtml(r,f); hydrateImgs(ed,r);
+  ed.addEventListener('input',()=>commit(ser()));
+  ed.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.ctrlKey){ e.preventDefault(); document.execCommand('insertLineBreak'); } });
+  const saveImg=async(blob,ext)=>{
+    const name=`${r.id}_${f==='Front'?'q':'e'}${Date.now().toString(36)}.${ext}`;
+    if(root){ try{ const d=await kindDirs(r.기사종류); await writeFile(d.img,name,blob); }catch(e){ toast('이미지 저장 실패: '+e.message,4000); return; } }
+    else { const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click(); toast('폴더 미연결 — 이미지 파일을 내려받았습니다.'); }
+    const u=URL.createObjectURL(blob); imgUrl.set(name,u);
+    ed.focus(); document.execCommand('insertHTML',false,`<img src="${u}" data-f="${esc(name)}">`); commit(ser());
+  };
+  const extOf=b=>({'image/jpeg':'jpg','image/png':'png','image/gif':'gif','image/webp':'webp'})[b.type]||'png';
+  const addFiles=async fl=>{ let n=0; for(const x of fl){ if(/^image\//.test(x.type)){ await saveImg(x,extOf(x)); n++; } } if(!n) toast('이미지 파일이 아닙니다.'); };
+  ed.addEventListener('paste',e=>{ const cd=e.clipboardData; if(!cd) return;
+    const imgs=[...cd.items].filter(i=>i.kind==='file'&&/^image\//.test(i.type)).map(i=>i.getAsFile());
+    e.preventDefault();
+    if(imgs.length){ addFiles(imgs); return; }
+    const t=cd.getData('text/plain'); if(t) document.execCommand('insertHTML',false,esc(t).replace(/\r?\n/g,'<br>')); });
+  ed.addEventListener('dragover',e=>{ if([...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
+  ed.addEventListener('drop',e=>{ if(e.dataTransfer.files.length){ e.preventDefault(); e.stopPropagation(); addFiles(e.dataTransfer.files); } });
+  fi.onchange=()=>{ addFiles(fi.files); fi.value=''; };
+  ta.addEventListener('input',()=>commit(ta.value));
+  host.querySelectorAll('.rtb [data-c]').forEach(b=>b.onmousedown=e=>e.preventDefault());
+  host.querySelectorAll('.rtb [data-c]').forEach(b=>b.onclick=()=>{
+    const c=b.dataset.c;
+    if(c==='img'){ fi.click(); return; }
+    if(c==='src'){
+      srcMode=!srcMode; bs.classList.toggle('on',srcMode);
+      if(srcMode){ ta.value=ser(); ta.classList.remove('hide'); ed.classList.add('hide'); }
+      else { ed.innerHTML=ta.value; hydrateImgs(ed,r); ta.classList.add('hide'); ed.classList.remove('hide'); commit(ser()); }
+      return;
+    }
+    if(srcMode){ toast('HTML 소스 상태에서는 서식 버튼을 쓸 수 없습니다. 소스를 직접 수정하거나 소스 보기를 끄세요.'); return; }
+    ed.focus();
+    if(c==='table'){
+      const sel=getSelection(); let rg=(sel.rangeCount&&ed.contains(sel.anchorNode))?sel.getRangeAt(0):null;
+      if(!rg){ rg=document.createRange(); rg.selectNodeContents(ed); rg.collapse(false); }
+      const tb=document.createElement('table'); tb.setAttribute('style','width:98%;margin:0;border-collapse:collapse;text-align:left');
+      tb.innerHTML='<tbody><tr><td style="border:1px solid #888;padding:4px 8px"><br></td></tr></tbody>';
+      const fr=document.createDocumentFragment(); fr.appendChild(tb); fr.appendChild(document.createElement('br'));
+      rg.deleteContents(); rg.insertNode(fr);
+      const td=tb.querySelector('td'), nr=document.createRange(); nr.setStart(td,0); nr.collapse(true); sel.removeAllRanges(); sel.addRange(nr);
+      commit(ser()); return; }
+    if(c==='red') document.execCommand('foreColor',false,'#d32f2f'); else document.execCommand(c,false,null);
+    commit(ser());
+  });
+  return {insertImage:saveImg};
+}
+
+/* ---------- 수식($…$) 입력 도구·미리보기 ---------- */
+const MATH_RE=/\\\$|\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g;
+function mapMath(h,fn,escTo){
+  return String(h).replace(MATH_RE,(m,d,i)=>{
+    if(m==='\\$') return escTo!==undefined?escTo:m;
+    const raw=(d!==undefined?d:i).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]*>/g,'').replace(/&nbsp;|\u00a0/g,' ');
+    return fn(raw,d!==undefined);
+  });
+}
+let mjQ=Promise.resolve();
+function typeset(nodes){ mjQ=mjQ.then(()=>{ if(window.MathJax&&MathJax.typesetPromise) return MathJax.typesetPromise(nodes); }).catch(e=>console.warn(e)); return mjQ; }
+const SNIP=[
+ ['$ $ 줄 안','$§$'],['$$ 별행','$$§$$'],['분수','\\frac{§}{}'],['√','\\sqrt{§}'],['아래첨자','_{§}'],['위첨자','^{§}'],
+ ['∠','\\angle '],['°','^{\\circ}'],['Ω','\\Omega '],['±','\\pm '],['×','\\times '],['·','\\cdot '],['≤','\\le '],['≥','\\ge '],['≈','\\approx '],['≠','\\ne '],
+ ['Σ','\\sum_{§}^{}'],['∫','\\int_{§}^{}'],['Δ','\\Delta '],['α','\\alpha '],['β','\\beta '],['θ','\\theta '],['φ','\\varphi '],['ω','\\omega '],['π','\\pi '],['μ','\\mu '],['ρ','\\rho '],['η','\\eta '],['ε','\\varepsilon '],['λ','\\lambda '],['∇','\\nabla '],['∂','\\partial '],
+ ['벡터','\\vec{§}'],['위줄','\\overline{§}'],['|x|','\\left|§\\right|'],['( )','\\left(§\\right)'],['단위·글자','\\mathrm{§}'],['극형식 ∠','\\angle{}^{\\circ}']
+];
+let mathTarget=null;
+document.addEventListener('focusin',e=>{
+  const t=e.target; if(!t||!t.closest||!t.closest('#editor')) return;
+  if((t.classList&&t.classList.contains('rte'))||(/^e_S[1-4]$/.test(t.id))||(t.tagName==='TEXTAREA'&&t.closest('#rf_Front,#rf_해설'))) mathTarget=t;
+});
+function insertMath(sn){
+  const t=mathTarget; if(!t||!document.body.contains(t)){ toast('먼저 문제·보기·해설 칸을 클릭하세요.'); return; }
+  const pos=sn.indexOf('§');
+  if(t.tagName==='INPUT'||t.tagName==='TEXTAREA'){
+    const s=t.selectionStart,en=t.selectionEnd,sl=t.value.slice(s,en);
+    t.setRangeText(sn.replace('§',sl),s,en,'end');
+    if(pos>=0&&!sl){ const c=s+pos; t.setSelectionRange(c,c); }
+    t.dispatchEvent(new Event('input',{bubbles:true})); t.focus();
+  } else {
+    t.focus();
+    const sl=getSelection().toString();
+    document.execCommand('insertText',false,sn.replace('§',sl));
+    if(pos>=0&&!sl){ const back=sn.length-1-pos; for(let i=0;i<back;i++) getSelection().modify('move','backward','character'); }
+  }
+}
+function initMath(r){
+  mathTarget=null;
+  const host=$('#mtbHost'); host.innerHTML='';
+  const tb=document.createElement('div'); tb.className='mtb';
+  tb.innerHTML='<span class="lb">수식 입력 (커서가 있는 칸에 삽입)</span>';
+  SNIP.forEach(([l,sn])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=l; b.dataset.sn=sn; tb.appendChild(b); });
+  tb.addEventListener('mousedown',e=>e.preventDefault());
+  tb.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) insertMath(b.dataset.sn); });
+  host.appendChild(tb);
+  const body=$('#pvBody'), ds=$('#pvDs'), fold=$('#pvFold'); let tm=null;
+  ds.checked=settings.pvDs!==false;
+  const applyExp=()=>{ const h=settings.expFold===true; $('#rf_해설').classList.toggle('hide',h); body.querySelectorAll('.pvexp').forEach(e=>e.classList.toggle('hide',h)); [$('#pvExp'),$('#expFold')].forEach(b=>b.textContent=h?'해설 펴기':'해설 접기'); };
+  $('#pvExp').onclick=$('#expFold').onclick=()=>{ settings.expFold=!(settings.expFold===true); saveSettings(); applyExp(); };
+  const render=()=>{
+    if(sel!==r.id) return;
+    const dsOn=ds.checked;
+    const f=k=>mapMath(initialHtml(r,k),(raw,disp)=>disp?'$$'+raw+'$$':'$'+(dsOn?'\\displaystyle ':'')+raw+'$');
+    const ans=new Set(String(r.정답||'').match(/[1-4]/g)||[]);
+    const opts=[1,2,3,4].map(i=>`<div class="pvopt${ans.has(String(i))?' ok':''}"><span>${'①②③④'[i-1]}</span><span>${f('S'+i)}</span></div>`).join('');
+    const hint=(r.힌트||'').trim()?`<div class="pvans">힌트: ${f('힌트')}</div>`:'';
+    body.innerHTML=`<div class="pvq">${f('Front')||'<span class="small">(문제 비어 있음)</span>'}</div>${opts}<div class="pvans">정답: ${esc(r.정답||'')}</div>${hint}<div class="pvexp">${f('해설')}</div>`;
+    hydrateImgs(body,r); typeset([body]); applyExp();
+  };
+  pvFn=()=>{ clearTimeout(tm); tm=setTimeout(render,250); };
+  ds.onchange=()=>{ settings.pvDs=ds.checked; saveSettings(); render(); };
+  fold.onclick=()=>{ const h=body.classList.toggle('hide'); fold.textContent=h?'펴기':'접기'; };
+  applyExp(); render();
+}
+
+async function openRecord(id){
+  sel=id; const r=byId(id); if(!r) return;
+  $$('#listBox .item').forEach(e=>e.classList.toggle('sel',e.dataset.id===id));
+  const ed=$('#editor');
+  ed.innerHTML=`
+   <div class="row" style="justify-content:space-between">
+     <div><b style="font-size:16px">${r.id}</b> <span id="stChip"></span> ${r.flags.map(f=>`<span class="chip w">${esc(f)}</span>`).join('')}${(r.info||[]).map(f=>`<span class="chip i">${esc(f)}</span>`).join('')}</div>
+     <div class="row"><button id="bPrev">‹ 이전</button><button id="bNext">다음 ›</button></div>
+   </div>
+   <div class="small" style="margin:6px 0 4px">${(r.src.seg||[]).length?`원본 PDF (p.${[...new Set(r.src.seg.map(s=>s.p))].join(', ')}) — 파싱 결과와 비교해 수정하세요`:`원본 HWPX: ${esc(r.src.hwpx||'')}`}</div>
+   <div class="crops" id="crops"><span class="small">원본 불러오는 중…</span></div>
+   ${(r.src.eq||[]).length?`<details style="margin:6px 0"><summary class="small" style="cursor:pointer">HWPX 수식 변환 내역 (${r.src.eq.length}개)</summary><table class="t small"><tr><th>한글 수식</th><th>변환된 수식</th></tr>${r.src.eq.map(([a,b])=>`<tr><td><code>${esc(a)}</code></td><td><code>${esc(b)}</code></td></tr>`).join('')}</table></details>`:''}
+   <div class="imgrow" style="margin:6px 0"><button id="bCapQ">원본 문제 영역을 이미지로 넣기</button><button id="bCapE">원본 해설 영역을 이미지로 넣기</button><span id="imgList"></span></div>
+   <div id="mtbHost"></div>
+   <div style="margin:8px 0" id="rf_Front"></div>
+   <div class="grid2">${[1,2,3,4].map(i=>`<div><label>보기 ${i} (S${i})</label><input type="text" id="e_S${i}"></div>`).join('')}</div>
+   <div class="row" style="margin:8px 0">
+     <div style="width:110px"><label>정답 (1~4)</label><input type="text" id="e_정답" list="ansl"><datalist id="ansl"><option>1<option>2<option>3<option>4<option>1,2<option>1,3<option>2,3</datalist></div>
+     <div style="flex:1;min-width:160px"><label>과목</label><input type="text" id="e_과목"></div>
+     <div style="width:120px"><label>분류</label><input type="text" id="e_분류"></div>
+     <div style="width:120px"><label>빈도</label><input type="text" id="e_빈도"></div>
+   </div>
+   <div class="row"><div style="flex:1;min-width:200px"><label>힌트</label><input type="text" id="e_힌트"></div><div style="flex:1;min-width:200px"><label>기타</label><input type="text" id="e_기타"></div></div>
+   <div class="row" style="margin-top:8px"><button type="button" id="expFold">해설 접기</button></div>
+   <div style="margin:8px 0" id="rf_해설"></div>
+   <div class="pvbox"><div class="pvhead"><b>미리보기</b><span class="small">수식: 줄 안 $식$ · 별행 $$식$$</span><label><input type="checkbox" id="pvDs"> 줄 안 수식 크게</label><span style="flex:1"></span><button type="button" id="pvExp">해설 접기</button><button type="button" id="pvFold">접기</button></div><div class="pvbody" id="pvBody"></div></div>
+   <div class="row"><button class="ok" id="bConf">확인 완료 (Ctrl+Enter)</button><button id="bRev">확인 필요로 되돌리기</button><button id="bRe">이 문제 다시 분석값으로</button><span class="small" id="sv"></span></div>`;
+  const setChip=()=>{$('#stChip').innerHTML=`<span class="chip ${r.status==='review'?'w':r.status==='confirmed'?'g':''}">${r.status==='review'?'확인필요':r.status==='confirmed'?'확정':'정상'}</span>`;};
+  setChip();
+  FIELDS.filter(f=>f!=='회차').forEach(f=>{const el=$('#e_'+f); if(!el) return; el.value=r[f]||''; el.oninput=()=>{r[f]=el.value; r.edited=true; saveSoon(); $('#sv').textContent='수정됨'; pvKick(); const it=$(`#listBox .item[data-id="${id}"] .t`); if(it&&f==='Front') it.textContent=r.Front.replace(/\n/g,' ');};});
+  const rich={Front:mkRich($('#rf_Front'),'Front','문제 (Front)',r,90),해설:mkRich($('#rf_해설'),'해설','해설',r,170)};
+  initMath(r);
+  const imgs=()=>{$('#imgList').innerHTML=(r.img||[]).map((m,i)=>`<span class="chip i">${esc(m.file)} → ${m.to} <a href="#" data-rm="${i}" style="color:#c62828;text-decoration:none">✕</a></span>`).join('');
+    $$('#imgList [data-rm]').forEach(a=>a.onclick=e=>{e.preventDefault();r.img.splice(+a.dataset.rm,1);saveSoon();imgs();});}; imgs();
+  const go=d=>{const arr=filtered();const i=arr.findIndex(x=>x.id===id);const n=arr[i+d]; if(n) openRecord(n.id); else toast(d>0?'마지막 문제입니다.':'첫 문제입니다.');};
+  $('#bPrev').onclick=()=>go(-1); $('#bNext').onclick=()=>go(1);
+  $('#bConf').onclick=()=>{const arr=filtered();const i=arr.findIndex(x=>x.id===id);r.status='confirmed';saveSoon();renderList();renderExams();setChip();
+    const nx=arr.slice(i+1).find(x=>x.status===(listTab==='review'?'review':x.status))||null; if(nx&&nx.id!==id) openRecord(nx.id); else {$$('#listBox .item').forEach(e=>e.classList.toggle('sel',e.dataset.id===id));}};
+  $('#bRev').onclick=()=>{r.status='review';saveSoon();renderList();renderExams();setChip();};
+  $('#bRe').onclick=()=>toast('다시 분석은 시험 전체 단위로 하세요(PDF를 다시 불러오기).',3500);
+  const pdf=(r.src.seg||[]).length?await getPdfFor(r):null; const box=$('#crops'); if(sel!==id) return;
+  if(!pdf&&r.src.hwpx&&!(r.src.seg||[]).length){
+    box.innerHTML='<span class="small">HWPX에서 불러온 문제입니다. 같은 시험일의 PDF를 연결하면 여기서 원본 화면과 비교할 수 있습니다(내용은 바뀌지 않음).</span><button id="bLink">비교용 PDF 연결</button>';
+    $('#bCapQ').disabled=$('#bCapE').disabled=true; const kind=curDb().kind;
+    $('#bLink').onclick=async()=>{ if(await linkPdf(kind,r.src.exam,await pickPdf())){ renderExams(); if(sel===id) openRecord(id); } };
+    return; }
+  if(!pdf){
+    box.innerHTML=`<span class="small">원본 PDF를 찾을 수 없습니다 (기록된 파일명: ${esc(r.src.pdf||'없음')}).<br>아래 버튼으로 PDF를 직접 고르거나, 이 칸에 PDF를 끌어놓으면 ${esc(r.src.exam)} 전체에 강제로 연결합니다(다시 분석하지 않으므로 수정한 내용은 그대로 유지).</span><div class="row" style="justify-content:center;margin-top:6px"><button id="bLink" class="pri">원본 PDF 직접 연결</button></div>`;
+    $('#bCapQ').disabled=$('#bCapE').disabled=true;
+    const kind=curDb().kind;
+    const doLink=async f=>{ if(await linkPdf(kind,r.src.exam,f)){ renderExams(); if(sel===id) openRecord(id); } };
+    $('#bLink').onclick=async()=>doLink(await pickPdf());
+    box.ondragover=e=>{ e.preventDefault(); };
+    box.ondrop=e=>{ e.preventDefault(); e.stopPropagation(); const f=[...e.dataTransfer.files].find(x=>/\.pdf$/i.test(x.name)); if(f) doLink(f); else toast('PDF 파일을 끌어놓으세요.'); };
+    return; }
+  if(sel!==id) return;
+  box.innerHTML=''; try{ for(const s of r.src.seg){ const c=await cropSeg(pdf,s,1.8); if(sel!==id) return; box.appendChild(c);} }catch(e){ box.innerHTML='<span class="small">원본 표시 실패: '+esc(e.message)+'</span>'; }
+  const cap=async(to,segs)=>{
+    if(!segs||!segs.length){toast('캡처할 영역이 없습니다.');return;}
+    const c=await mergedCanvas(pdf,segs,2.2); const blob=await toBlob(c);
+    await rich[to].insertImage(blob,'png'); imgs(); toast(root?'이미지를 저장하고 본문에 넣었습니다(이미지 폴더).':'폴더 미연결 — PNG를 내려받았습니다.');
+  };
+  $('#bCapQ').onclick=()=>cap('Front',r.src.qseg); $('#bCapE').onclick=()=>cap('해설',r.src.eseg);
+}
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='Enter'&&$('#bConf')){e.preventDefault();$('#bConf').click();}});
+
+const APKG_TPL={"qfmt": "<div class=\"quiz-wrap\">\n  <div class=\"meta\">{{과목}} {{분류}}· {{회차}}·{{빈도}}</div>\n  <div class=\"question\">{{Front}}</div>\n \n  <div class=\"choices\" id=\"choices\">\n    <button class=\"choice-btn\" data-idx=\"1\">① {{S1}}</button>\n    <button class=\"choice-btn\" data-idx=\"2\">② {{S2}}</button>\n    <button class=\"choice-btn\" data-idx=\"3\">③ {{S3}}</button>\n    <button class=\"choice-btn\" data-idx=\"4\">④ {{S4}}</button>\n  </div>\n \n  <div id=\"result-banner\" class=\"result-banner\"></div>\n</div>\n \n<div id=\"answer-data\" data-answer=\"{{text:정답}}\" style=\"display:none;\"></div>\n \n<script>\n(function(){\n  var answerRaw = (document.getElementById('answer-data').dataset.answer || '');\n  // 정답 필드는 \"1\"~\"4\" 숫자 인덱스로 저장되어 있음 (보기 텍스트 아님)\n  var correctIdxMatch = answerRaw.match(/[1-4]/);\n  var correctIdx = correctIdxMatch ? correctIdxMatch[0] : null;\n  var btns = Array.prototype.slice.call(document.querySelectorAll('.choice-btn'));\n  var answered = false;\n \n  function findCorrectBtn(){\n    return btns.filter(function(b){ return b.dataset.idx === correctIdx; })[0];\n  }\n \n  function grade(selBtn){\n    if (answered) return;\n    answered = true;\n    var correctBtn = findCorrectBtn();\n \n    btns.forEach(function(b){\n      b.disabled = true;\n      if (b === correctBtn) b.classList.add('correct');\n    });\n    if (selBtn && selBtn !== correctBtn) selBtn.classList.add('wrong');\n \n    var banner = document.getElementById('result-banner');\n    banner.style.display = 'block';\n    if (selBtn === correctBtn) {\n      banner.textContent = '✓ 정답입니다';\n      banner.className = 'result-banner correct';\n    } else {\n      banner.textContent = '✗ 오답 — 정답: ' + (correctBtn ? correctBtn.textContent.replace(/^\\d+\\.\\s*/, '') : (correctIdx || '?') + '번');\n      banner.className = 'result-banner wrong';\n    }\n  }\n \n  btns.forEach(function(b){\n    b.addEventListener('click', function(){ grade(b); });\n  });\n \n  document.addEventListener('keydown', function(e){\n    if (answered) return;\n    if (['1','2','3','4'].indexOf(e.key) !== -1) {\n      var b = document.querySelector('.choice-btn[data-idx=\"' + e.key + '\"]');\n      if (b) grade(b);\n    }\n  });\n})();\n<\/script>\n ", "afmt": "{{FrontSide}}\n \n<div class=\"answer-reveal\" id=\"answer-scroll\" tabindex=\"0\">\n  <div class=\"explanation\"><b>⦗Tip⦘</b><br>{{힌트}}</div>\n  <br>\n  <div class=\"explanation\">{{해설}}</div>\n</div>\n \n<div id=\"answer-data\" data-answer=\"{{text:정답}}\" style=\"display:none;\"></div>\n \n<script>\n(function(){\n  // Back 화면에서는 채점이 끝난 상태이므로\n  // 보기 버튼을 비활성화하고 정답만 초록색으로 표시\n  var answerRaw = document.getElementById('answer-data').dataset.answer || '';\n  var m = answerRaw.match(/[1-4]/);\n  var correctIdx = m ? m[0] : null;\n\n  document.querySelectorAll('.choice-btn').forEach(function(btn){\n    btn.disabled = true;\n    if (btn.dataset.idx === correctIdx) {\n      btn.classList.add('correct');\n    }\n  });\n})();\n<\/script>", "css": ".card {\n    font-family: \"Noto Serif KR\", sans-serif;\n    font-size: 15px;\n    line-height: 1.5;\n    text-align: left;\n    color: black;\n    background-color: white;\n}\n\nul, ol {\npadding-left: 20px;\nmargin-left: 20;\n}\n\nhtml, body { height: 100%; margin: 5; }\n.card { height: 100%; display: flex; flex-direction: column; }\n.quiz-wrap { max-width: 640px; margin: 0 auto; font-size: 18px; flex: 0 0 auto; width: 100%; }\n.question { font-weight: 600; margin-bottom: 16px; line-height: 1.5; }\n.choices { display: flex; flex-direction: column; gap: 4px; }\n.choice-btn {\n  text-align: left; padding: 12px 14px; border-radius: 10px;\n  border: 1.5px solid #ddd; background: #fff; cursor: pointer;\n  font-size: 16px; line-height: 1.4; transition: all .1s;\n}\n.choice-btn:hover:not(:disabled) { border-color: #1D9E75; background: #f5fbf8; }\n.choice-btn:disabled { cursor: default; opacity: .85; }\n.choice-btn.correct { background: #e6f7ec; border-color: #1D9E75; font-weight: 600; }\n.choice-btn.wrong { background: #fdecea; border-color: #c62828; }\n.result-banner { display: none; margin-top: 14px; font-weight: 700; font-size: 16px; }\n.result-banner.correct { color: #1D9E75; }\n.result-banner.wrong { color: #c62828; }\n.hint-line { margin-top: 10px; font-size: 12px; color: #999; }\n.answer-reveal {\n  max-width: 640px; margin: 16px auto 0; text-align: left; width: 100%;\n  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;\n  padding-right: 6px; box-sizing: border-box;\n}\n.answer-line { font-size: 17px; margin-bottom: 10px; }\n.explanation { font-size: 15px; line-height: 1.6; color: #333; }\n.meta { font-size: 12px; color: #999; margin-bottom: 8px; }\n\nimg {\n    vertical-align: middle;\n}\n\ntable {\n  width: 100%;\n  /* 셀 테두리가 겹치도록 설정 (필수) */\n  border-collapse: collapse; \n}\n\nth, td {\n  /* 가로선만 굵게 설정 (1px 실선 black) */\n  border-top: 1px solid black;\n  border-bottom: 1px solid black;\n  \n  /* 세로선은 제거 */\n  border-left: none;\n  border-right: none;\n  \n  padding: 5px;\n  text-align: center;\n}", "flds": [{"name": "Front", "ord": 0, "sticky": false, "rtl": false, "font": "Noto Sans KR", "size": 15, "description": "", "plainText": false, "collapsed": false, "excludeFromSearch": false, "id": null, "tag": null, "preventDeletion": false, "media": []}, {"name": "S1", "ord": 1, "sticky": false, "rtl": false, "font": "Noto Serif KR", "size": 13, "description": "", "plainText": false, "collapsed": false, "excludeFromSearch": false, "id": null, "tag": null, "preventDeletion": false, "media": []}, {"name": "S2", "ord": 2, "sticky": false, "rtl": false, "font": "Noto Serif KR", "size": 13, "description": "", "plainText": false, "collapsed": false, "excludeFromSearch": false, "id": null, "tag": null, "preventDeletion": false, "media": []}, {"name": "S3", "ord": 3, "sticky": false, "rtl": false, "font": "Noto Serif KR", "size": 13, "description": "", "plainText": false, "collapsed": false, "excludeFromSearch": false, "id": null, "tag": null, "preventDeletion": false, "media": []}, {"name": "S4", "ord": 4, "sticky": false, "rtl": false, "font": "Noto Serif KR", "size": 13, "description": "", "plainText": false, "collapsed": false, "excludeFromSearch": false, "id": null, "tag": null, "preventDeletion": false, "media": []}, {"name": "정답", "ord": 5, "sticky": false, "rtl": false, "font": "Noto Serif KR", "size": 13, "description": "", "plainText": false, "collapsed": false, "excludeFromSearch": false, "id": null, "tag": null, "preventDeletion": false, "media": []}, {"name": "힌트", "ord": 6, "sticky": false, "rtl": false, "font": "Noto Sans KR", "size": 15, "description": "", "plainText": false, "collapsed": false, "excludeFromSearch": false, "id": null, "tag": null, "preventDeletion": false, "media": []}, {"name": "해설", "ord": 7, "sticky": false, "rtl": false, "font": "Noto Serif KR", "size": 13, "description": "", "plainText": false, "collapsed": false, "excludeFromSearch": false, "id": null, "tag": null, "preventDeletion": false, "media": []}, {"name": "과목", "ord": 8, "sticky": false, "rtl": false, "font": "Noto Serif KR", "size": 13, "description": "", "plainText": false, "collapsed": false, "excludeFromSearch": false, "id": null, "tag": null, "preventDeletion": false, "media": []}, {"name": "회차", "ord": 9, "sticky": false, "rtl": false, "font": "Noto Serif KR", "size": 13, "description": "", "plainText": false, "collapsed": false, "excludeFromSearch": false, "id": null, "tag": null, "preventDeletion": false, "media": []}, {"name": "기타", "ord": 10, "sticky": false, "rtl": false, "font": "Noto Serif KR", "size": 13, "description": "", "plainText": false, "collapsed": false, "excludeFromSearch": false, "id": null, "tag": null, "preventDeletion": false, "media": []}, {"name": "분류", "ord": 11, "sticky": false, "rtl": false, "font": "Arial", "size": 13, "description": "", "plainText": false, "collapsed": false, "excludeFromSearch": false, "id": 1115458572860366964, "tag": null, "preventDeletion": false}, {"name": "빈도", "ord": 12, "sticky": false, "rtl": false, "font": "Noto Serif KR", "size": 13, "description": "", "plainText": false, "collapsed": false, "excludeFromSearch": false, "id": 3533525621933121524, "tag": null, "preventDeletion": false}], "req": [[0, "any", [0, 1, 2, 3, 4, 5, 8, 9, 11, 12]]], "dconf": {"id": 1, "mod": 0, "name": "Default", "usn": 0, "maxTaken": 60, "autoplay": true, "timer": 0, "replayq": true, "new": {"bury": false, "delays": [1.0, 10.0], "initialFactor": 2500, "ints": [1, 4, 0], "order": 1, "perDay": 20}, "rev": {"bury": false, "ease4": 1.3, "ivlFct": 1.0, "maxIvl": 36500, "perDay": 200, "hardFactor": 1.2}, "lapse": {"delays": [10.0], "leechAction": 1, "leechFails": 8, "minInt": 1, "mult": 0.0}, "dyn": false, "newMix": 0, "newPerDayMinimum": 0, "interdayLearningMix": 0, "reviewOrder": 0, "newSortOrder": 0, "newGatherPriority": 0, "buryInterdayLearning": false, "fsrsWeights": [], "fsrsParams5": [], "fsrsParams6": [], "desiredRetention": 0.9, "ignoreRevlogsBeforeDate": "", "easyDaysPercentages": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "stopTimerOnAnswer": false, "secondsToShowQuestion": 0.0, "secondsToShowAnswer": 0.0, "questionAction": 0, "answerAction": 0, "waitForAudio": true, "sm2Retention": 0.9, "weightSearch": ""}, "latexPre": "\\documentclass[12pt]{article}\n\\special{papersize=3in,5in}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amssymb,amsmath}\n\\pagestyle{empty}\n\\setlength{\\parindent}{0in}\n\\begin{document}\n", "latexPost": "\\end{document}"};
+/* ---------- 안키 apkg 생성 (sql.js + JSZip, 브라우저 내에서 처리) ---------- */
+const LIBS={sql:'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/',zip:'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'};
+const loadScript=u=>new Promise((ok,ng)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>ng(new Error('라이브러리를 불러오지 못했습니다(인터넷 연결 확인): '+u));document.head.appendChild(s);});
+let _sqlP=null;
+async function loadApkgLibs(){
+  if(!window.JSZip) await loadScript(LIBS.zip);
+  if(!_sqlP){ _sqlP=(async()=>{ if(!window.initSqlJs) await loadScript(LIBS.sql+'sql-wasm.js'); return window.initSqlJs({locateFile:f=>LIBS.sql+f}); })(); }
+  return _sqlP;
+}
+function sha1hex(str){ /* 순수 JS SHA-1 (UTF-8) */
+  const b=new TextEncoder().encode(str), l=b.length, n=((l+8)>>6)+1, w=new Uint32Array(n*16);
+  for(let i=0;i<l;i++) w[i>>2]|=b[i]<<(24-(i&3)*8);
+  w[l>>2]|=0x80<<(24-(l&3)*8); w[n*16-1]=l*8;
+  let h0=0x67452301,h1=0xEFCDAB89,h2=0x98BADCFE,h3=0x10325476,h4=0xC3D2E1F0; const x=new Uint32Array(80), rol=(v,s)=>(v<<s)|(v>>>(32-s));
+  for(let i=0;i<n*16;i+=16){
+    for(let t=0;t<16;t++) x[t]=w[i+t];
+    for(let t=16;t<80;t++) x[t]=rol(x[t-3]^x[t-8]^x[t-14]^x[t-16],1);
+    let a=h0,bb=h1,c=h2,d=h3,e=h4;
+    for(let t=0;t<80;t++){
+      const f=t<20?(bb&c)|(~bb&d):t<40?bb^c^d:t<60?(bb&c)|(bb&d)|(c&d):bb^c^d, k=t<20?0x5A827999:t<40?0x6ED9EBA1:t<60?0x8F1BBCDC:0xCA62C1D6;
+      const tmp=(rol(a,5)+f+e+k+x[t])>>>0; e=d; d=c; c=rol(bb,30)>>>0; bb=a; a=tmp;
+    }
+    h0=(h0+a)>>>0;h1=(h1+bb)>>>0;h2=(h2+c)>>>0;h3=(h3+d)>>>0;h4=(h4+e)>>>0;
+  }
+  return [h0,h1,h2,h3,h4].map(v=>v.toString(16).padStart(8,'0')).join('');
+}
+const fnv32=s=>{let h=0x811c9dc5;for(const c of new TextEncoder().encode(s)){h^=c;h=Math.imul(h,0x01000193)>>>0;}return h>>>0;};
+const stripHtml=s=>String(s).replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').trim();
+const B91='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&()*+,-./:;<=>?@[]^_`{|}~';
+function guidOf(key){let n=BigInt('0x'+sha1hex(key).slice(0,16)),s='';for(let i=0;i<10;i++){s+=B91[Number(n%91n)];n/=91n;}return s;}
+function imgNames(html){const a=[];String(html).replace(/<img[^>]*?src=["']([^"']+)["']/gi,(m,s)=>{if(!/^(https?:|data:|blob:|\/)/i.test(s))a.push(s);return m;});return a;}
+
+async function buildApkg(db,rs,opt,onProg){
+  const SQL=await loadApkgLibs();
+  const T=APKG_TPL, now=Math.floor(Date.now()/1000);
+  const MODEL_ID=1782871927086;                       // 기존 "객관식++" 노트 유형과 같은 ID → 안키가 같은 유형으로 인식
+  const rootName=(opt.root||db.kind+' 필기').trim();
+  const deckOf=r=>opt.sub?rootName+'::'+(subjOf(r).replace(/::/g,'-')):rootName;
+  const decks={'1':{id:1,mod:0,name:'Default',usn:0,lrnToday:[0,0],revToday:[0,0],newToday:[0,0],timeToday:[0,0],collapsed:true,browserCollapsed:true,desc:'',dyn:0,conf:1,extendNew:0,extendRev:0}};
+  const deckId={}; const addDeck=name=>{ if(deckId[name]) return deckId[name];
+    const parts=name.split('::'); let acc='';
+    parts.forEach(p=>{acc=acc?acc+'::'+p:p; if(!deckId[acc]){const id=1700000000000+fnv32('deck|'+acc); deckId[acc]=id;
+      decks[id]={id,mod:now,name:acc,usn:-1,lrnToday:[0,0],revToday:[0,0],newToday:[0,0],timeToday:[0,0],collapsed:false,browserCollapsed:false,desc:'',dyn:0,conf:1,extendNew:0,extendRev:0};}});
+    return deckId[name]; };
+  const flds=T.flds.map((f,i)=>Object.assign({},f,{ord:i}));
+  const model={id:MODEL_ID,name:'객관식++',type:0,mod:now,usn:-1,sortf:FIELDS.indexOf('회차'),did:null,
+    tmpls:[{name:'카드 1',ord:0,qfmt:T.qfmt,afmt:T.afmt,bqfmt:'',bafmt:'',did:null,bfont:'',bsize:0}],
+    flds,css:T.css,latexPre:T.latexPre,latexPost:T.latexPost,latexsvg:false,req:T.req,tags:[],vers:[]};
+  const conf={activeDecks:[1],addToCur:true,collapseTime:1200,curDeck:1,curModel:String(MODEL_ID),dueCounts:true,estTimes:true,newBury:true,newSpread:0,nextPos:1,sortBackwards:false,sortType:'noteFld',timeLim:0};
+  const dconf={'1':Object.assign({},T.dconf,{mod:0})};
+
+  const sdb=new SQL.Database();
+  sdb.run(`CREATE TABLE col (id integer primary key, crt integer not null, mod integer not null, scm integer not null, ver integer not null, dty integer not null, usn integer not null, ls integer not null, conf text not null, models text not null, decks text not null, dconf text not null, tags text not null);
+  CREATE TABLE notes (id integer primary key, guid text not null, mid integer not null, mod integer not null, usn integer not null, tags text not null, flds text not null, sfld integer not null, csum integer not null, flags integer not null, data text not null);
+  CREATE TABLE cards (id integer primary key, nid integer not null, did integer not null, ord integer not null, mod integer not null, usn integer not null, type integer not null, queue integer not null, due integer not null, ivl integer not null, factor integer not null, reps integer not null, lapses integer not null, left integer not null, odue integer not null, odid integer not null, flags integer not null, data text not null);
+  CREATE TABLE revlog (id integer primary key, cid integer not null, usn integer not null, ease integer not null, ivl integer not null, lastIvl integer not null, factor integer not null, time integer not null, type integer not null);
+  CREATE TABLE graves (usn integer not null, oid integer not null, type integer not null);
+  CREATE INDEX ix_notes_usn on notes (usn); CREATE INDEX ix_cards_usn on cards (usn); CREATE INDEX ix_revlog_usn on revlog (usn);
+  CREATE INDEX ix_cards_nid on cards (nid); CREATE INDEX ix_cards_sched on cards (did, queue, due); CREATE INDEX ix_revlog_cid on revlog (cid); CREATE INDEX ix_notes_csum on notes (csum);`);
+
+  const media=[]; const mediaIdx={}; const missing=new Set();
+  const kd=root?await kindDirs(db.kind):null;
+  async function addMedia(name){ if(name in mediaIdx) return; mediaIdx[name]=null;
+    const f=(kd&&await readFile(kd.img,name))||imgMem.get(name); if(!f){missing.add(name);return;} mediaIdx[name]=media.length; media.push({name,file:f}); }
+  const usedId=new Set(); let pos=0, nNote=0;
+  const insN=sdb.prepare('INSERT INTO notes VALUES (?,?,?,?,?,?,?,?,?,?,?)');
+  const insC=sdb.prepare('INSERT INTO cards VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+  for(const r of rs){
+    const o=recFields(r);
+    (r.img||[]).forEach(m=>{}); 
+    const names=new Set(); FIELDS.forEach(k=>imgNames(o[k]).forEach(n=>names.add(n)));
+    for(const n of names) await addMedia(n);
+    const key=db.kind+'|'+(r.gid||r.id);   // 번호를 날짜로 바꿔도 안키에서 같은 노트로 인식
+    let id=1700000000000+fnv32('note|'+key); while(usedId.has(id)) id++; usedId.add(id);
+    const tags=' '+[db.kind.replace(/\s+/g,'_'), String(r.src.exam).replace(/\s+/g,'_')].filter(Boolean).join(' ')+' ';
+    const vals=FIELDS.map(k=>String(o[k]).replace(/\x1f/g,' '));
+    const did=addDeck(deckOf(r));
+    insN.run([id,guidOf(key),MODEL_ID,now,-1,tags,vals.join('\x1f'),0,0,0,'']);
+    sdb.run('UPDATE notes SET sfld=?, csum=? WHERE id=?',[stripHtml(vals[FIELDS.indexOf('회차')]),parseInt(sha1hex(stripHtml(vals[0])).slice(0,8),16),id]);
+    insC.run([id,id,did,0,now,-1,0,0,pos++,0,0,0,0,0,0,0,0,'']);
+    nNote++; if(onProg&&nNote%50===0) onProg(nNote,rs.length);
+  }
+  insN.free(); insC.free();
+  sdb.run('INSERT INTO col VALUES (1,?,?,?,11,0,0,0,?,?,?,?,?)',[Math.floor(new Date(new Date().getFullYear(),0,1).getTime()/1000)-3600*4+0,now*1000,now*1000,JSON.stringify(conf),JSON.stringify({[MODEL_ID]:model}),JSON.stringify(decks),JSON.stringify(dconf),'{}']);
+  const bytes=sdb.export(); sdb.close();
+  const zip=new JSZip(); zip.file('collection.anki2',bytes);
+  const mapObj={}; media.forEach((m,i)=>{mapObj[i]=m.name; zip.file(String(i),m.file);});
+  zip.file('media',JSON.stringify(mapObj));
+  const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE'});
+  return {blob,notes:nNote,media:media.length,missing:[...missing],decks:Object.values(decks).filter(d=>d.id!==1).map(d=>d.name)};
+}
+
+/* ---------- 내보내기 ---------- */
+const toHtml=s=>esc(s).replace(/\n/g,'<br>');
+const isH=(r,f)=>!!(r.html&&r.html[f]);
+const plain=(r,f)=>{const v=r[f]||'';if(!isH(r,f))return v;const d=document.createElement('div');d.innerHTML=v.replace(/<br\s*\/?>/gi,' ');return d.textContent||'';};
+function recFields(r){
+  const f={}; FIELDS.forEach(k=>f[k]=r[k]||'');
+  const im=(to)=>(r.img||[]).filter(m=>m.to===to).map(m=>`<br><img src="${esc(m.file)}">`).join('');
+  const o={}; FIELDS.forEach(k=>{o[k]=isH(r,k)?f[k]:toHtml(f[k]);}); if(!isH(r,'Front')) o.Front+=im('Front'); if(!isH(r,'해설')) o.해설+=im('해설');
+  if(settings.mathAnki!==false) FIELDS.forEach(k=>{ o[k]=mapMath(o[k],(raw,disp)=>disp?'\\['+raw+'\\]':'\\('+raw+'\\)','$'); });
+  return o;
+}
+function pickRecords(scope){const db=curDb();const ex=exSet();const only=$('#xSubj')&&$('#xSubj').checked;return db.records.filter(r=>(!only||subjActive(r,ex))&&(scope==='all'?true:scope==='confirmed'?(r.status==='ok'||r.status==='confirmed'):r.status==='confirmed'));}
+function subjLabel(){const ex=exSet();const names=[...new Set(curDb().records.map(subjOf))];const on=names.filter(n=>!ex.has(n));return on.length===names.length?'전체 과목':on.join(', ')||'없음';}
+function renderExport(){
+  const db=curDb(); const n=db.records.length,rv=db.records.filter(r=>r.status==='review').length;
+  $('#pane-export').innerHTML=`<h2>내보내기 — ${esc(db.kind)}</h2>
+   <div class="help">필드 순서는 <b>${FIELDS.join(' · ')}</b> (안키 “객관식++” 노트와 동일). </div>
+   <div class="row" style="margin:12px 0"><div style="width:260px"><label>대상</label><select id="xScope"><option value="confirmed">정상 + 확정 (확인 필요 제외) — 권장</option><option value="all">전체 (${n}개)</option><option value="only">확정만</option></select></div>
+   <label style="display:flex;gap:6px;align-items:center;color:var(--ink);margin:0"><input type="checkbox" id="xSubj" checked> 선택한 과목만 (${esc(subjLabel())})</label><div class="small">현재 확인 필요 ${rv}개 / 전체 ${n}개${root?'':' · 폴더 미연결이므로 아래 버튼은 파일을 내려받습니다'}</div></div>
+   <div class="row" style="margin-bottom:10px"><div style="width:260px"><label>덱 이름 (최상위)</label><input id="xDeck" value="${esc(db.kind)} 필기"></div>
+   <label style="display:flex;gap:6px;align-items:center;color:var(--ink);margin:0"><input type="checkbox" id="xSub" checked> 과목별 하위 덱 (덱::과목)</label>
+   <label style="display:flex;gap:6px;align-items:center;color:var(--ink);margin:0" title="안키는 $…$ 를 수식으로 인식하지 않습니다. 내보낼 때 안키 수식 표기로 바꿉니다(DB 원본은 그대로)."><input type="checkbox" id="xMath" ${settings.mathAnki!==false?'checked':''}> 수식 $…$ → 안키 수식 표기로 변환</label>
+   <button class="pri" id="xApkg">안키 apkg 만들기</button></div>
+   <div class="small" id="xApkgMsg" style="margin-bottom:10px">apkg: “객관식++” 노트 유형(카드 템플릿·CSS 포함)과 이미지가 한 파일에 들어갑니다. 안키에서 파일→가져오기로 열면 되고, 같은 문제는 다시 가져와도 중복되지 않고 갱신됩니다. 처음 한 번은 인터넷 연결이 필요합니다(sql.js·JSZip 로드).</div>
+   <div class="row"><button id="xTsv">안키 가져오기용 TSV</button><button id="xJson">DB JSON (전체, 검수 상태 포함)</button><button id="xCsv">CSV (엑셀 확인용)</button></div>
+   <div class="small" style="margin:8px 0">TSV: 첫 줄 지시어(#html:true, 태그 열 포함), 줄바꿈은 &lt;br&gt;로 변환. 첨부 이미지는 &lt;img src="파일명"&gt;으로 들어가며 이미지 파일은 [종류]/이미지 폴더에 있습니다.</div>`;
+  const out=async(name,data,mime)=>{const blob=new Blob([data],{type:mime});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+    if(root){try{const d=await kindDirs(db.kind);await writeFile(d.out,name,blob);toast('내보내기 폴더에도 저장했습니다.');}catch(e){}}};
+  const stamp=new Date().toISOString().slice(0,10).replace(/-/g,'');
+  $('#xMath').onchange=e=>{settings.mathAnki=e.target.checked;saveSettings();};
+  $('#xTsv').onclick=()=>{const rs=pickRecords($('#xScope').value);const tag=db.kind.replace(/\s+/g,'_');
+    const lines=['#separator:tab','#html:true','#tags column:'+(FIELDS.length+1)];
+    rs.forEach(r=>{const o=recFields(r);lines.push(FIELDS.map(k=>o[k].replace(/[\t\r\n]+/g,' ')).concat([tag]).join('\t'));});
+    out(`${sanitize(db.kind)}_${stamp}.tsv`,'﻿'+lines.join('\n'),'text/tab-separated-values');};
+  $('#xCsv').onclick=()=>{const rs=pickRecords($('#xScope').value);const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+    const lines=[FIELDS.concat(['상태','확인사유']).map(q).join(',')];
+    rs.forEach(r=>lines.push(FIELDS.map(k=>q(r[k]||'')).concat([q(r.status),q((r.flags||[]).join('; '))]).join(',')));
+    out(`${sanitize(db.kind)}_${stamp}.csv`,'﻿'+lines.join('\r\n'),'text/csv');};
+  $('#xApkg').onclick=async()=>{const rs=pickRecords($('#xScope').value);const m=$('#xApkgMsg');
+    if(!rs.length){toast('내보낼 문제가 없습니다.');return;}
+    m.textContent='apkg 만드는 중… (처음엔 라이브러리를 내려받습니다)';
+    try{const res=await buildApkg(db,rs,{root:$('#xDeck').value,sub:$('#xSub').checked},(a,b)=>{m.textContent=`apkg 만드는 중… ${a}/${b}`;});
+      const nm=`${sanitize(db.kind)}_${stamp}.apkg`; await out(nm,res.blob,'application/octet-stream');
+      m.innerHTML=`완료: 노트 <b>${res.notes}</b>개, 이미지 <b>${res.media}</b>개, 덱 ${res.decks.map(esc).join(' / ')}`+(res.missing.length?`<br><span style="color:var(--bad,#c62828)">이미지 파일을 찾지 못함 ${res.missing.length}개: ${res.missing.slice(0,5).map(esc).join(', ')}${res.missing.length>5?' …':''} (폴더 미연결이거나 이미지 폴더에 없음)</span>`:'');
+    }catch(e){m.textContent='apkg 생성 실패: '+e.message;console.error(e);}};
+  $('#xJson').onclick=()=>out(`${sanitize(db.kind)}.db_${stamp}.json`,JSON.stringify(db,null,1),'application/json');
+}
+
+/* ---------- 이벤트 ---------- */
+async function changeKind(){settings.last=$('#kind').value;saveSettings();await loadKind($('#kind').value);kindInfoUpdate();sel=null;$('#editor').innerHTML='<div class="small">왼쪽에서 문제를 선택하세요.</div>';renderAll();}
+$('#kind').onchange=changeKind;
+$('#btnAddKind').onclick=async()=>{const n=(prompt('추가할 기사 종류 이름 (예: 전기기사)')||'').trim();if(!n)return;if(!settings.kinds.includes(n))settings.kinds.push(n);saveSettings();renderKinds();$('#kind').value=n;await changeKind();};
+$('#btnFolder').onclick=()=>connectFolder();
+$('#btnPick').onclick=()=>$('#file').click(); $('#file').onchange=e=>{if(e.target.files.length) loadFiles(e.target.files); e.target.value='';};
+const dz=$('#drop'); ['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over');})); ['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over');}));
+dz.addEventListener('drop',e=>{loadFiles(e.dataTransfer.files);});
+window.addEventListener('dragover',e=>e.preventDefault()); window.addEventListener('drop',e=>e.preventDefault());
+$('#exDate').oninput=updIdPreview; $('#exTag').oninput=updIdPreview; $('#btnRun').onclick=runImport;
+$$('#tabs .tab').forEach(t=>t.onclick=()=>selectTab(t.dataset.t));
+
+function applyTheme(){const d=settings.theme==='dark';document.documentElement.setAttribute('data-theme',d?'dark':'light');$('#btnTheme').textContent=d?'라이트 모드':'다크 모드';}
+$('#btnTheme').onclick=()=>{settings.theme=settings.theme==='dark'?'light':'dark';saveSettings();applyTheme();};
+applyTheme();
+renderKinds(); setFolderUi(); loadKind($('#kind').value).then(()=>{renderAll();reconnectSaved();});
+window.__cbtdb={dbs,connectFolder};
+})();
+</script>
+</body>
+</html>
