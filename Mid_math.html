@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>중학 수학 수와 도형</title>
+<meta name="claude:search" content="중학교 1~3학년 수학 전 과정을 수의 축과 도형의 축으로 나누어 읽는 개념서. 고등학교에 올라가기 전 기본 개념을 다지는 용도다. 37개 단원마다 궁금증을 여는 질문, 이론, 움직이는 그림, 풀이 예제, 채점되는 확인 문제가 있고 틀린 문제만 다시 풀 수 있어요. 빨강과 파랑 두 색면의 단원 지도에서 시작해요. 중학 수학 개념 총정리, 수학 문제집, 인터랙티브 교과서.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121316);--ink:light-dark(#15161a,#f1f1ee);--soft:light-dark(#5b5d66,#b0b2ba);--rule:light-dark(#d9d9d6,#383a42);--box:light-dark(#f4f3ef,#1d1f25);--red:light-dark(#cf2f1b,#a92815);--blue:light-dark(#1b45c9,#1c3fae);--redt:light-dark(#c22a17,#ff8b76);--bluet:light-dark(#1b45c9,#94abff);--yel:light-dark(#ffcf1f,#ffcf1f);--ok:light-dark(#0b6b45,#6fdcab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+.in{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+h1,h2,.ax b{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h3,h4,p{margin:0}a{color:inherit}button,select,input{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.N{--c:var(--redt);--f:var(--red)}.G{--c:var(--bluet);--f:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{padding:clamp(20px,3vw,36px) 0 18px}header .in{display:flex;flex-wrap:wrap;gap:6px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,50px)}header p{max-width:36em;color:var(--soft)}
+#map{position:relative;display:grid;grid-template-columns:1fr clamp(26px,9vw,120px) 1fr}
+.ax{background:var(--f);color:#fff;padding:18px 0 26px}.ax.G{grid-column:3}
+.ax>div{max-width:560px;padding-inline:max(2.4vw,10px)}.ax.N>div{margin-left:auto}
+.ax b{display:block;font-size:clamp(44px,9vw,104px);line-height:.95}
+.ax h3{font-size:14px;font-weight:600;margin:14px 0 2px;border-top:2px solid #fff;padding-top:6px}
+.ax a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px;padding:3px 0;text-decoration:none;line-height:1.3;font-weight:600;font-size:clamp(14px,1.5vw,17px)}
+.ax a:hover span:first-child,.ax a.on span:first-child{background:var(--yel);color:#15161a;box-shadow:0 0 0 4px var(--yel)}
+.pd{flex:none;display:flex;gap:3px}.pd i{width:9px;height:9px;border:1.5px solid #fff;border-radius:50%}.pd i.y{background:#fff}.pd i.n{background:var(--yel);border-color:var(--yel)}
+#map small{margin-left:auto;flex:none;font-size:13.5px}#map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#map path{fill:none;stroke:light-dark(#15161a,var(--yel));stroke-width:2}#map path.on{stroke-width:5;stroke:light-dark(#15161a,#fff)}
+.dim path:not(.on){opacity:.2}
+@media(max-width:560px){#map small{display:none}.ax a{min-height:44px}.pd{flex-direction:column;gap:2px}.pd i{width:7px;height:7px}}
+</style>
+<header id="top"><div class="in"><h1>중학 수학, 수와 도형</h1><p>궁금한 질문 하나로 시작해서 이론, 움직이는 그림, 문제까지 한 번에 읽어요. 순서대로 볼 필요 없이 끌리는 단원부터 눌러 보세요. 가운데 선은 두 축이 서로 돕는 곳이에요.</p></div></header>
+<nav id="map" aria-label="단원 지도"></nav>
+
+<style>
+#br{background:var(--yel);color:#15161a;padding:clamp(28px,4vw,52px) 0}
+#br h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+#br ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:0 48px}
+#br li{border-top:2px solid #15161a;padding:12px 0 16px}#br a{font-weight:700;display:inline-block;padding:4px 0}
+#pt{padding:clamp(28px,4vw,52px) 0}#pt h2{font-size:clamp(28px,4vw,40px);margin-bottom:16px}
+#ptl{display:grid;grid-template-columns:3fr 2fr;gap:24px 48px}#ptl h3{font-size:20px}#ptl p{color:var(--soft)}#ptl ol{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+#ptl a{display:block;background:var(--f);color:#fff;text-decoration:none;font-weight:700;padding:11px 16px}#ptl li:not(:last-child)::after{content:"→";font-weight:700;margin-left:8px}#ptl li{display:flex;align-items:center}
+@media(max-width:760px){#ptl{grid-template-columns:1fr}}
+#cur{padding:22px 0;border-bottom:1px solid var(--rule);font-size:15px;color:var(--soft)}#cur b{color:var(--ink)}
+</style>
+<section id="pt"><div class="in"><h2>고등학교 가기 전, 이 열 단원부터</h2><div id="ptl"></div></div></section>
+<section id="br"><div class="in"><h2>두 축이 만나는 열 곳</h2><ol id="brl"></ol></div></section>
+<section id="cur"><div class="in"><b>이 책의 기준.</b> 쪽수는 동아출판(강옥기) 중1·중2, 미래엔(황선욱) 중3 교과서예요. 새 교육과정(2022 개정)은 중3에 2027년부터 적용돼서, 그 전에 중3을 마쳤다면 학교에서 배우지 않은 내용이 두 가지 있어요. 상자그림과 이차함수의 최대·최소예요. 둘 다 해당 단원에 넣어 두었어요. ‘심화’는 조금 앞서가는 내용이니 넘겨도 괜찮아요. 확인 문제는 교과서 문항을 옮기지 않고 새로 만들었어요.</div></section>
+
+<style>
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
+#bar .in{display:flex;gap:8px 14px;align-items:center;overflow-x:auto;padding-block:8px}
+#bar .in>*{flex:none}
+.seg{display:flex}.seg button{min-height:44px;padding:0 13px;border:1.5px solid var(--ink);background:none;margin-left:-1.5px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#bar select,#bar input{height:44px;border:1.5px solid var(--ink);border-radius:0;background:var(--bg);padding:0 10px;width:158px}#bar #q{width:120px}
+#bar a{font-weight:700;padding:9px 0}#pr{font-weight:600;color:var(--soft)}
+#rs{border:0;background:none;text-decoration:underline;min-height:44px;cursor:pointer;color:var(--soft)}
+</style>
+<div id="bar"><div class="in"><a href="#top">지도</a>
+<select id="go" aria-label="단원으로 이동"></select>
+<div class="seg" id="sg" role="group" aria-label="학년"></div>
+<div class="seg" id="sm" role="group" aria-label="보기"></div>
+<input id="q" type="search" placeholder="용어 찾기" aria-label="용어 찾기">
+<span id="pr" aria-live="polite"></span><button id="rs">기록 지우기</button></div></div>
+
+<style>
+.axh{background:var(--f);color:#fff;padding:clamp(30px,5vw,64px) 0}.axh h2{font-size:clamp(36px,6vw,64px)}.axh p{max-width:40em;margin-top:10px;font-size:18px}
+.u{padding:clamp(34px,5vw,68px) 0;border-bottom:1px solid var(--rule)}
+.uh{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center}
+.uh>i{font:400 clamp(44px,7vw,76px)/1 "Black Han Sans",sans-serif;color:var(--c)}
+.uh h2{font-size:clamp(28px,4vw,42px)}.uh small{font-size:14px;color:var(--soft)}
+.key{font-size:clamp(18px,2.2vw,22px);line-height:1.55;font-weight:600;max-width:34em;margin:16px 0 26px}
+.hk{background:var(--f);color:#fff;padding:18px clamp(16px,3vw,28px) 10px;margin-top:20px}.hk p{font-size:clamp(19px,2.4vw,25px);line-height:1.5;font-weight:700;max-width:34em;margin-top:2px}.hk summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:600;text-decoration:underline;width:fit-content}.hk details div{max-width:44em;padding-bottom:12px}
+.hs{border-left:0;background:var(--box);padding:14px 18px;margin-top:30px}.hs b{color:var(--c);margin-right:6px}.dn{font-weight:700;color:var(--ok);padding:12px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:start}
+.th h4{font-size:17.5px;color:var(--c);margin-bottom:3px}.th>div+div{margin-top:20px}
+.fig{background:var(--box);padding:14px 16px 16px;position:sticky;top:78px}.sv svg{display:block;width:100%;height:auto}
+.fig .rd{border-top:2px solid var(--c);padding-top:10px;min-height:3.6em;line-height:1.95}.fig .hp{font-size:14.5px;color:var(--soft);line-height:1.55;margin-top:8px}
+.fig label{display:grid;grid-template-columns:minmax(86px,auto) 1fr 3em;gap:12px;align-items:center;min-height:44px;font-size:15px;font-weight:600}
+.fig output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--f);width:100%;height:32px;margin:0}
+.fig .seg{margin:4px 0 6px;flex-wrap:wrap}.fig .seg button{background:var(--bg)}.fig .seg button[aria-pressed=true]{background:var(--f);border-color:var(--f);color:#fff}
+.trap{background:var(--yel);color:#15161a;padding:12px 16px;margin-top:26px}.trap b{display:block}
+.ex{margin-top:34px;padding-top:20px;border-top:3px solid var(--ink)}
+.ex h3,.qs h3{font-size:20px;margin-bottom:8px}.ex ol{margin:12px 0;padding-left:1.4em}.ex li{padding:3px 0}.ans{font-weight:700;color:var(--c)}
+.q{padding:16px 0;border-top:1px solid var(--rule)}.q>p:first-child{font-weight:600}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin-top:10px}
+.op button,.sh button,.ex button{min-height:44px;padding:6px 14px;border:1.5px solid var(--ink);background:var(--bg);text-align:left;cursor:pointer}
+.op button.y{background:var(--f);border-color:var(--f);color:#fff}.op button.n{text-decoration:line-through;color:var(--soft);border-style:dashed}
+.sh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.sh input{height:44px;width:130px;border:1.5px solid var(--ink);border-radius:0;background:var(--bg);padding:0 12px}
+.sh .go{background:var(--ink);color:var(--bg);font-weight:700}
+.fb{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;min-height:44px;margin-top:4px}.fb b.y{color:var(--ok)}.fb b.n{color:var(--c)}
+.fb button{border:0;background:none;text-decoration:underline;min-height:44px;padding:0;cursor:pointer;color:var(--soft)}
+.ep{background:var(--box);padding:10px 14px}
+.lk{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:22px;font-size:15px}.lk a{display:inline-block;padding:7px 0;font-weight:600}.lk span{color:var(--soft)}
+.katex{font-size:1.08em}.nw{white-space:nowrap}.fb b:empty{display:none}.katex-display{margin:.55em 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+#em{padding:80px 0;font-size:20px;font-weight:600}
+body.m1 .hk,body.m1 .hs,body.m1 .th,body.m1 .key,body.m1 .trap,body.m1 .ex,body.m1 .fig,body.m1 .lk,body.m1 .axh p{display:none}body.m1 .two:first-of-type{display:none}body.m1 .u{padding-block:26px}body.m1 .two{grid-template-columns:1fr}body.m1 .qs{margin-top:10px}
+.qs{margin-top:34px;padding-top:20px;border-top:3px solid var(--ink)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.fig{position:static}}
+/* 그림 */
+svg .a,svg .ab,svg .k,svg .kb,svg .d,svg .gr,svg .gr2,svg .yl{fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .a{stroke:var(--c);stroke-width:2.5}svg .ab{stroke:var(--c);stroke-width:4}svg .af{fill:color-mix(in srgb,var(--c) 20%,transparent);stroke:var(--c);stroke-width:2}svg .as,svg .as2{fill:var(--f)}svg .as2{stroke:var(--box)}
+svg .yf{fill:color-mix(in srgb,var(--yel) 72%,var(--box));stroke:var(--ink);stroke-width:1.5}svg .yo{fill:color-mix(in srgb,var(--yel) 45%,transparent);stroke:var(--ink);stroke-width:1.5}svg .ys{fill:var(--yel);stroke:var(--ink)}svg .yl{stroke:light-dark(#d79a00,#ffcf1f);stroke-width:4}
+svg .k{stroke:var(--ink);stroke-width:1.5}svg .kb{stroke:var(--ink);stroke-width:2.5}svg .ks{fill:var(--ink)}svg .d{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 5}svg .gr{stroke:var(--rule)}svg .gr2{stroke:var(--soft);opacity:.6}svg .sq{fill:none;stroke:var(--ink)}svg .cell{fill:var(--bg);stroke:var(--rule)}svg .gh{fill:none;stroke:var(--soft);stroke-dasharray:3 3}
+svg .dot{fill:var(--ink)}svg .hole{fill:var(--box);stroke:var(--c);stroke-width:3}
+svg text{font:600 13.5px "IBM Plex Sans KR",sans-serif;fill:var(--soft)}svg .ta{fill:var(--c);font-weight:700;font-size:15px}svg .tb{fill:var(--ink);font-weight:700;font-size:15px}svg .tw{fill:#fff;font-weight:700}svg .th{fill:var(--c);font-weight:700;font-size:24px}svg .ti{font-style:italic;fill:var(--ink)}
+.yf+text.tb{fill:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) svg .yf{fill:#6a5a1c}}:root[data-theme=dark] svg .yf{fill:#6a5a1c}
+</style>
+<main id="main"></main><p id="em" class="in" hidden></p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const R=String.raw;
+const U=[
+/* ───────── 수의 축 ───────── */
+{id:'n1',st:'수와 연산',g:1,t:'소인수분해',pg:'중1 11·15·21·25쪽',pre:[],
+key:R`모든 자연수는 소수라는 부품으로 조립되어 있어요. 부품표를 만드는 일이 소인수분해예요.`,
+c:[[`소수와 합성수`,R`1보다 큰 자연수 중 약수가 1과 자기 자신뿐이면 **소수**, 약수가 3개 이상이면 **합성수**예요. 1은 어느 쪽도 아니에요. 2는 짝수인 유일한 소수예요.`],
+[`소인수분해`,R`자연수를 소수만의 곱으로 나타내요. 어떤 순서로 나누어도 결과는 하나뿐이에요. $$360=2^3\times3^2\times5$$`],
+[`약수의 개수`,R`$a^m\times b^n$의 약수는 $a$를 0~$m$개, $b$를 0~$n$개 골라 만들어요. 그래서 개수는 $(m+1)(n+1)$이에요.`],
+[`최대공약수와 최소공배수`,R`공통인 소인수는 지수가 **작은 쪽**을 모으면 최대공약수 $G$, 모든 소인수를 지수가 **큰 쪽**으로 모으면 최소공배수 $L$이에요. 두 자연수 $A,B$에 대해 $A\times B=G\times L$이고, $G=1$이면 두 수는 **서로소**예요.`]],
+trap:R`서로소인 두 수가 꼭 소수일 필요는 없어요. 8과 9는 둘 다 합성수지만 서로소예요.`,
+ex:{q:R`가로 84 cm, 세로 60 cm인 벽에 같은 크기의 정사각형 타일을 빈틈없이 붙이려고 한다. 가장 큰 타일의 한 변과 필요한 장수를 구하여라.`,
+s:[R`타일의 한 변은 84와 60을 모두 나누어떨어지게 해야 하므로 공약수, 그중 가장 큰 최대공약수예요.`,R`$84=2^2\times3\times7,\quad 60=2^2\times3\times5$이므로 $G=2^2\times3=12$`,R`가로 $84\div12=7$장, 세로 $60\div12=5$장`],a:R`한 변 12 cm, 35장`},
+q:[{q:R`$2^3\times5^2$의 약수의 개수는?`,a:'12',e:R`$(3+1)(2+1)=12$. 지수에 1을 더하는 까닭은 하나도 고르지 않는 경우가 있기 때문이에요.`},
+{q:R`다음 중 옳은 것은?`,o:[R`가장 작은 소수는 1이다.`,R`소수는 모두 홀수이다.`,R`14와 15는 서로소이다.`,R`두 소수의 곱은 소수이다.`],a:2,e:R`$14=2\times7,\ 15=3\times5$로 공통인 소인수가 없어요. 1은 소수가 아니고, 2는 짝수인 소수이며, 두 소수의 곱은 약수가 3개 이상이므로 합성수예요.`},
+{q:R`두 버스가 각각 12분, 18분 간격으로 출발한다. 오전 7시에 동시에 출발했다면, 다음에 처음으로 동시에 출발하는 것은 몇 분 뒤인가?`,a:'36',u:'분',e:R`$12=2^2\times3,\ 18=2\times3^2$이므로 최소공배수는 $2^2\times3^2=36$.`}]},
+
+{id:'n2',st:'수와 연산',g:1,t:'정수와 유리수',pg:'중1 37·41·47·51·55·61쪽',pre:['n1'],
+key:R`음수는 ‘반대 방향’이에요. 방향은 부호가, 크기는 절댓값이 맡아요.`,
+c:[[`수의 범위`,R`정수는 양의 정수·0·음의 정수. 유리수는 $\dfrac{a}{b}$($a,b$는 정수, $b\neq0$)로 나타낼 수 있는 수예요. 정수도 $\dfrac{a}{1}$이므로 유리수예요.`],
+[`절댓값과 대소`,R`절댓값 $|a|$는 수직선에서 원점까지의 거리예요. 음수끼리는 절댓값이 클수록 작아요: $-5<-3$.`],
+[`덧셈과 뺄셈`,R`같은 방향이면 절댓값을 더하고, 반대 방향이면 큰 절댓값에서 작은 절댓값을 뺀 뒤 절댓값이 큰 쪽의 부호를 붙여요. 뺄셈은 부호를 바꾸어 더해요: $a-b=a+(-b)$.`],
+[`곱셈과 나눗셈`,R`음수가 **짝수 개**면 $+$, **홀수 개**면 $-$. 나눗셈은 역수를 곱해요. 순서는 거듭제곱 → 괄호 → 곱셈·나눗셈 → 덧셈·뺄셈.`]],
+trap:R`$(-3)^2=9$이지만 $-3^2=-9$이에요. 괄호가 없으면 3만 제곱해요.`,
+ex:{q:R`$(-2)^3+\left\{5-(-4)\right\}\times\dfrac{2}{3}$를 계산하여라.`,s:[R`거듭제곱: $(-2)^3=-8$`,R`중괄호 안: $5-(-4)=5+4=9$`,R`곱셈: $9\times\dfrac23=6$`,R`덧셈: $-8+6=-2$`],a:R`$-2$`},
+q:[{q:R`$(-7)-(-3)+(-5)$의 값은?`,a:'-9',e:R`$-7+3-5=-9$. 빼는 수의 부호를 바꾸어 더해요.`},
+{q:R`절댓값이 4보다 작은 정수는 모두 몇 개인가?`,a:'7',u:'개',e:R`$-3,-2,-1,0,1,2,3$으로 7개. 0을 빠뜨리기 쉬워요.`},
+{q:R`$\left(-\dfrac34\right)\div\dfrac98\times(-6)$의 값은?`,o:[R`$-4$`,R`$4$`,R`$\dfrac19$`,R`$-\dfrac19$`],a:1,e:R`$-\dfrac34\times\dfrac89\times(-6)$. 음수가 2개이므로 $+$, 크기는 $\dfrac23\times6=4$. 곱셈과 나눗셈은 왼쪽부터 차례로 해요.`}]},
+
+{id:'n3',st:'수와 연산',g:2,t:'유리수와 순환소수',pg:'중2 11·15·21쪽',pre:['n1','n2'],
+key:R`분수를 소수로 바꾸면 끝나거나 되풀이되거나 둘 중 하나예요. 어느 쪽인지는 분모의 소인수가 정해요.`,
+c:[[`유한소수가 되는 조건`,R`**기약분수**로 고쳤을 때 분모의 소인수가 2나 5뿐이면 유한소수예요. 2와 5를 채워 분모를 10의 거듭제곱으로 만들 수 있기 때문이에요.`],
+[`순환소수`,R`소수점 아래 어떤 자리부터 같은 숫자 배열이 한없이 되풀이되는 소수. 되풀이되는 가장 짧은 부분이 **순환마디**예요. $0.727272\cdots=0.\dot7\dot2$`],
+[`순환소수를 분수로`,R`소수 부분이 같아지도록 10의 거듭제곱을 곱해 빼면 꼬리가 사라져요. $$x=0.\dot7\dot2\ \Rightarrow\ 100x-x=72\ \Rightarrow\ x=\tfrac{72}{99}=\tfrac{8}{11}$$`],
+[`정리`,R`유한소수와 순환소수는 모두 유리수예요. 순환하지 않는 무한소수는 유리수가 아니에요.`]],
+trap:R`조건을 따지기 전에 반드시 약분해요. $\dfrac{21}{60}$은 분모에 3이 있어 보이지만 $\dfrac{7}{20}$이므로 유한소수예요.`,
+ex:{q:R`$0.1\dot6$을 기약분수로 나타내어라.`,s:[R`$x=0.1666\cdots$로 놓아요.`,R`$100x=16.666\cdots,\quad 10x=1.666\cdots$로 소수 부분을 맞춰요.`,R`빼면 $90x=15$`],a:R`$x=\dfrac{15}{90}=\dfrac16$`},
+q:[{q:R`유한소수로 나타낼 수 있는 분수는?`,o:[R`$\dfrac{5}{12}$`,R`$\dfrac{9}{24}$`,R`$\dfrac{4}{15}$`,R`$\dfrac{3}{14}$`],a:1,e:R`$\dfrac{9}{24}=\dfrac38$이고 $8=2^3$이에요. 나머지는 약분해도 분모에 3 또는 7이 남아요.`},
+{q:R`$0.\dot4\dot5$를 기약분수로 나타내면? (예: 3/7처럼 입력)`,a:'5/11',e:R`$\dfrac{45}{99}=\dfrac{5}{11}$`},
+{q:R`$\dfrac{x}{84}$가 유한소수가 되도록 하는 가장 작은 자연수 $x$는?`,a:'21',e:R`$84=2^2\times3\times7$에서 3과 7을 약분으로 없애야 하므로 $x$는 21의 배수.`}]},
+
+{id:'n4',st:'수와 연산',g:3,t:'제곱근과 실수',pg:'중3 13·17·19쪽',pre:['n3'],
+key:R`넓이가 2인 정사각형의 한 변은 분명히 있는데 분수로는 못 써요. 그 길이를 적는 기호가 √예요.`,
+c:[[`제곱근`,R`제곱해서 $a$가 되는 수가 $a$의 제곱근이에요. $a>0$이면 $\sqrt a$와 $-\sqrt a$ 두 개, 0은 0 하나, 음수는 (실수에서) 없어요.`],
+[`제곱근의 성질`,R`$a>0$일 때 $(\sqrt a)^2=(-\sqrt a)^2=a$. 그리고 부호와 관계없이 $$\sqrt{a^2}=|a|$$`],
+[`대소`,R`넓이가 큰 정사각형이 한 변도 길어요. 즉 $0<a<b$이면 $\sqrt a<\sqrt b$. 자연수와 비교할 때는 자연수를 $3=\sqrt9$처럼 바꿔요.`],
+[`무리수와 실수`,R`순환하지 않는 무한소수가 무리수($\sqrt2,\ \pi$ 등)이고, 유리수와 무리수를 합쳐 실수라 해요. 실수는 수직선을 빈틈없이 채워요.`]],
+trap:R`‘9의 제곱근’은 $\pm3$이고 ‘제곱근 9’는 $\sqrt9=3$이에요. 또 $\sqrt4$처럼 근호가 있어도 유리수일 수 있어요.`,
+ex:{q:R`$2<a<5$일 때 $\sqrt{(a-2)^2}+\sqrt{(a-5)^2}$을 간단히 하여라.`,s:[R`$a-2>0$이므로 $\sqrt{(a-2)^2}=a-2$`,R`$a-5<0$이므로 $\sqrt{(a-5)^2}=-(a-5)=5-a$`,R`더하면 $(a-2)+(5-a)$`],a:R`3`},
+q:[{q:R`$\sqrt{16}$의 제곱근은?`,o:[R`$4$`,R`$\pm4$`,R`$2$`,R`$\pm2$`],a:3,e:R`$\sqrt{16}=4$이고 4의 제곱근은 $\pm2$예요. 근호를 먼저 풀어요.`},
+{q:R`무리수인 것은?`,o:[R`$\sqrt{0.25}$`,R`$0.\dot3$`,R`$\sqrt{12}$`,R`$-\sqrt{\dfrac{9}{4}}$`],a:2,e:R`12는 제곱수가 아니므로 무리수. $\sqrt{0.25}=0.5$, $0.\dot3=\frac13$, $-\sqrt{\frac94}=-\frac32$은 유리수예요.`},
+{q:R`$3<\sqrt{x}<4$를 만족시키는 자연수 $x$는 모두 몇 개인가?`,a:'6',u:'개',e:R`각 변을 제곱하면 $9<x<16$이므로 10부터 15까지 6개.`}]},
+
+{id:'n5',st:'수와 연산',g:3,t:'근호를 포함한 식의 계산',pg:'중3 29·34쪽',pre:['n1','n4'],
+key:R`√는 문자처럼 다뤄요. 같은 √끼리만 더하고, 제곱수는 근호 밖으로 꺼내요.`,
+c:[[`곱셈과 나눗셈`,R`$a>0,\ b>0$일 때 $$\sqrt a\sqrt b=\sqrt{ab},\quad \frac{\sqrt a}{\sqrt b}=\sqrt{\frac ab},\quad \sqrt{a^2b}=a\sqrt b$$`],
+[`근호 안을 가장 작게`,R`소인수분해해서 짝이 지어지는 소인수를 하나씩 밖으로 보내요. $\sqrt{72}=\sqrt{2^3\times3^2}=6\sqrt2$`],
+[`덧셈과 뺄셈`,R`근호 안이 같은 것끼리만 모아요. $5\sqrt3-2\sqrt3=3\sqrt3$`],
+[`분모의 유리화`,R`분모와 분자에 같은 무리수를 곱해 분모를 유리수로 만들어요. $$\frac{b}{\sqrt a}=\frac{b\sqrt a}{a}$$`]],
+trap:R`$\sqrt9+\sqrt{16}=7$이지만 $\sqrt{9+16}=5$예요. 덧셈은 근호 안으로 들어가지 못해요.`,
+ex:{q:R`$\sqrt{48}-\dfrac{6}{\sqrt3}+\sqrt{27}$을 간단히 하여라.`,s:[R`$\sqrt{48}=4\sqrt3,\quad \sqrt{27}=3\sqrt3$`,R`$\dfrac{6}{\sqrt3}=\dfrac{6\sqrt3}{3}=2\sqrt3$`,R`$4\sqrt3-2\sqrt3+3\sqrt3$`],a:R`$5\sqrt3$`},
+q:[{q:R`$\sqrt{150}=k\sqrt6$일 때 자연수 $k$는?`,a:'5',e:R`$150=5^2\times6$`},
+{q:R`$\dfrac{10}{\sqrt5}$의 분모를 유리화하면?`,o:[R`$2\sqrt5$`,R`$5\sqrt2$`,R`$\sqrt2$`,R`$10\sqrt5$`],a:0,e:R`$\dfrac{10\sqrt5}{5}=2\sqrt5$`},
+{q:R`$\sqrt2(\sqrt8+\sqrt{18})$의 값은?`,a:'10',e:R`$\sqrt{16}+\sqrt{36}=4+6=10$`}]},
+
+{id:'n6',st:'문자와 식',g:1,t:'문자와 식, 일차식',pg:'중1 75·79·83·85·89쪽',pre:['n2'],
+key:R`문자는 ‘아직 정하지 않은 수’의 자리예요. 수에서 되던 계산은 문자에서도 돼요.`,
+c:[[`기호 생략 약속`,R`곱셈 기호는 생략하고 수를 앞에, 문자는 알파벳 순으로 써요. 나눗셈은 분수로: $a\div b=\dfrac ab$. 단, $1\times a=a$, $(-1)\times a=-a$.`],
+[`식의 값`,R`문자에 수를 넣어 계산한 값. 음수를 넣을 때는 괄호를 쳐요.`],
+[`식의 부품`,R`$3x-5$에서 항은 $3x$와 $-5$, 상수항은 $-5$, $x$의 계수는 3. 문자가 곱해진 개수가 차수이고, 차수가 1이면 **일차식**.`],
+[`일차식의 계산`,R`분배법칙으로 괄호를 풀고 **동류항**(문자와 차수가 같은 항)끼리 모아요. $$2(3x-1)-(x-4)=6x-2-x+4=5x+2$$`]],
+trap:R`괄호 앞이 $-$이면 괄호 안 모든 항의 부호가 바뀌어요. $-(x-4)=-x+4$`,
+ex:{q:R`$x=-2$일 때 $x^2-3x+1$의 값을 구하여라.`,s:[R`괄호를 치고 넣어요: $(-2)^2-3\times(-2)+1$`,R`$4+6+1$`],a:R`11`},
+q:[{q:R`$3(2x-1)-2(x-4)$를 간단히 하면?`,o:[R`$4x-11$`,R`$4x+5$`,R`$4x-5$`,R`$8x+5$`],a:1,e:R`$6x-3-2x+8=4x+5$`},
+{q:R`한 자루에 $a$원인 연필 5자루를 사고 5000원을 냈을 때의 거스름돈(원)은?`,o:[R`$5000-5a$`,R`$5a-5000$`,R`$5000-\dfrac a5$`,R`$5(1000+a)$`],a:0,e:R`낸 돈에서 물건값 $5a$를 빼요.`},
+{q:R`$a=-3,\ b=2$일 때 $2a^2-ab$의 값은?`,a:'24',e:R`$2\times9-(-3)\times2=18+6=24$`}]},
+
+{id:'n7',st:'문자와 식',g:2,t:'지수법칙과 다항식의 계산',pg:'중2 33·37·41·47·51·55쪽',pre:['n6'],
+key:R`지수는 곱한 횟수예요. 외우지 말고 몇 번 곱했는지 세면 네 법칙이 모두 나와요.`,
+c:[[`지수법칙`,R`$m,n$이 자연수일 때 $$a^m a^n=a^{m+n},\quad (a^m)^n=a^{mn}$$ $$(ab)^n=a^nb^n,\quad \left(\frac ab\right)^n=\frac{a^n}{b^n}\ (b\neq0)$$`],
+[`나눗셈`,R`$a\neq0$일 때 $a^m\div a^n$은 $m>n$이면 $a^{m-n}$, $m=n$이면 $1$, $m<n$이면 $\dfrac{1}{a^{n-m}}$이에요.`],
+[`단항식의 계산`,R`부호 → 계수 → 문자 순으로 정리해요. 나눗셈은 역수의 곱셈으로 바꿔요.`],
+[`다항식의 계산`,R`덧셈·뺄셈은 동류항끼리, (단항식)×(다항식)은 분배법칙으로 **전개**, (다항식)÷(단항식)은 각 항을 나눠요. $$(6x^2-9x)\div3x=2x-3$$`]],
+trap:R`$a^3+a^3=2a^3$이지 $a^6$이 아니에요. 지수를 더하는 것은 **곱할 때**뿐이에요.`,
+ex:{q:R`$(-2x^2y)^3\div4x^3y^2$을 간단히 하여라.`,s:[R`세제곱을 먼저: $(-2)^3x^6y^3=-8x^6y^3$`,R`분수로 놓기: $\dfrac{-8x^6y^3}{4x^3y^2}$`,R`계수끼리, 문자끼리 나눠요.`],a:R`$-2x^3y$`},
+q:[{q:R`$2^5\times2^5$을 2의 거듭제곱으로 나타낼 때 지수는?`,a:'10',e:R`$2^{5+5}=2^{10}$`},
+{q:R`옳은 것은?`,o:[R`$a^2\times a^3=a^6$`,R`$(a^3)^2=a^5$`,R`$a^8\div a^4=a^2$`,R`$(2a)^3=8a^3$`],a:3,e:R`괄호 안의 2도 세제곱해요. 나머지는 차례로 $a^5,\ a^6,\ a^4$이에요.`},
+{q:R`$(12a^2b-8ab^2)\div4ab$를 간단히 하면?`,o:[R`$3a-2b$`,R`$3a-8ab^2$`,R`$3a^2-2b^2$`,R`$8ab$`],a:0,e:R`각 항을 모두 $4ab$로 나눠요.`}]},
+
+{id:'n8',st:'문자와 식',g:3,t:'곱셈 공식',pg:'중3 51쪽',pre:['n7'],
+key:R`곱셈 공식은 넓이 그림이에요. 큰 직사각형을 네 조각으로 나누어 더하면 그대로 공식이 돼요.`,
+c:[[`기본 전개`,R`$(a+b)(c+d)=ac+ad+bc+bd$. 아래 공식은 모두 여기서 나와요.`],
+[`네 가지 공식`,R`$$(a\pm b)^2=a^2\pm2ab+b^2$$ $$(a+b)(a-b)=a^2-b^2$$ $$(x+a)(x+b)=x^2+(a+b)x+ab$$ $$(ax+b)(cx+d)=acx^2+(ad+bc)x+bd$$`],
+[`수 계산에 쓰기`,R`$98\times102=(100-2)(100+2)=10000-4=9996$`],
+[`분모의 유리화에 쓰기`,R`분모가 $\sqrt a+\sqrt b$ 꼴이면 부호만 바꾼 식을 곱해요. $$\frac{1}{\sqrt3+\sqrt2}=\frac{\sqrt3-\sqrt2}{3-2}=\sqrt3-\sqrt2$$`],
+[`변형`,R`$a^2+b^2=(a+b)^2-2ab,\quad (a-b)^2=(a+b)^2-4ab$`]],
+trap:R`$(a+b)^2\neq a^2+b^2$. 가운데 직사각형 두 개($2ab$)를 빠뜨린 것이에요.`,
+ex:{q:R`$x+y=5,\ xy=3$일 때 $x^2+y^2$과 $(x-y)^2$을 구하여라.`,s:[R`$x^2+y^2=(x+y)^2-2xy=25-6=19$`,R`$(x-y)^2=(x+y)^2-4xy=25-12=13$`],a:R`$x^2+y^2=19,\ (x-y)^2=13$`},
+q:[{q:R`$(x-6)(x+2)$를 전개하면?`,o:[R`$x^2-4x-12$`,R`$x^2+4x-12$`,R`$x^2-8x-12$`,R`$x^2-4x+12$`],a:0,e:R`합 $-6+2=-4$, 곱 $-12$.`},
+{q:R`곱셈 공식을 이용하여 $53\times47$을 계산하면?`,a:'2491',e:R`$(50+3)(50-3)=2500-9=2491$`},
+{q:R`$(\sqrt5+2)(\sqrt5-2)$의 값은?`,a:'1',e:R`$(\sqrt5)^2-2^2=5-4=1$`}]},
+
+{id:'n9',st:'문자와 식',g:3,t:'인수분해',pg:'중3 59쪽',pre:['n1','n8'],
+key:R`전개를 거꾸로 돌려요. 넓이를 보고 가로와 세로를 찾는 일이에요.`,
+c:[[`뜻`,R`하나의 다항식을 두 개 이상의 다항식의 **곱**으로 나타내는 것. 가장 먼저 **공통인수**를 묶어요: $ma+mb=m(a+b)$.`],
+[`공식`,R`$$a^2\pm2ab+b^2=(a\pm b)^2$$ $$a^2-b^2=(a+b)(a-b)$$`],
+[`$x^2+px+q$`,R`**곱이 $q$, 합이 $p$**인 두 수를 찾아요. 곱의 짝을 먼저 적고 합을 확인하면 빨라요.`],
+[`$ax^2+bx+c$`,R`$a$와 $c$를 각각 두 수의 곱으로 갈라 대각선으로 곱해 더한 값이 $b$가 되는 짝을 찾아요.`],
+[`완전제곱식이 될 조건`,R`$x^2+ax+b$가 완전제곱식이려면 $b=\left(\dfrac a2\right)^2$`]],
+trap:R`$2x^2-18=2(x^2-9)$에서 멈추면 덜 끝난 것이에요. $2(x+3)(x-3)$까지 가요.`,
+ex:{q:R`$6x^2-x-2$를 인수분해하여라.`,s:[R`$6=2\times3$, $-2=1\times(-2)$로 갈라 봐요.`,R`$(2x+1)(3x-2)$의 $x$항: $-4x+3x=-x$ ✓`],a:R`$(2x+1)(3x-2)$`},
+q:[{q:R`$x^2-5x-14$를 인수분해하면?`,o:[R`$(x-7)(x+2)$`,R`$(x+7)(x-2)$`,R`$(x-7)(x-2)$`,R`$(x-14)(x+1)$`],a:0,e:R`곱 $-14$, 합 $-5$인 두 수는 $-7$과 2.`},
+{q:R`$x^2+12x+k$가 완전제곱식일 때 $k$는?`,a:'36',e:R`$\left(\dfrac{12}{2}\right)^2=36$`},
+{q:R`$75^2-25^2$의 값은?`,a:'5000',e:R`$(75+25)(75-25)=100\times50=5000$`}]},
+
+{id:'n10',st:'방정식과 부등식',g:1,t:'일차방정식',pg:'중1 93·97·101쪽',pre:['n6'],
+key:R`등식은 균형 잡힌 저울이에요. 양쪽에 똑같이 하면 균형은 깨지지 않아요.`,
+c:[[`방정식과 항등식`,R`미지수의 값에 따라 참이 되기도 거짓이 되기도 하면 **방정식**, 어떤 값에도 참이면 **항등식**. 참이 되게 하는 값이 해(근)예요.`],
+[`등식의 성질`,R`양변에 같은 수를 더하거나 빼거나 곱하거나, 0이 아닌 같은 수로 나누어도 등식은 성립해요.`],
+[`이항`,R`항을 부호를 바꾸어 반대 변으로 옮기는 것. 실제로는 양변에서 같은 항을 빼는 것이에요.`],
+[`풀이 순서`,R`계수를 정수로 → 괄호 풀기 → $x$는 왼쪽, 수는 오른쪽 → $ax=b$ → $x=\dfrac ba$`],
+[`활용`,R`(거리)=(속력)×(시간), (소금의 양)=(소금물의 양)×$\dfrac{\text{농도}}{100}$. 무엇을 $x$로 둘지, 무엇이 같은지를 먼저 적어요.`]],
+trap:R`분모를 없앨 때는 상수항에도 곱해요. $\dfrac x2+1=3$의 양변에 2를 곱하면 $x+2=6$.`,
+ex:{q:R`집에서 학교까지 시속 4 km로 가면 시속 12 km로 갈 때보다 20분 더 걸린다. 거리를 구하여라.`,s:[R`거리를 $x$ km라 하면 시간 차가 $\dfrac{20}{60}=\dfrac13$시간이에요.`,R`$\dfrac x4-\dfrac x{12}=\dfrac13$`,R`양변에 12를 곱하면 $3x-x=4$`],a:R`$x=2$, 즉 2 km`},
+q:[{q:R`$5x-7=2x+8$의 해는 $x=$ ?`,a:'5',e:R`$3x=15$`},
+{q:R`$\dfrac{x-1}{3}=\dfrac{x+2}{4}$의 해는 $x=$ ?`,a:'10',e:R`양변에 12를 곱하면 $4x-4=3x+6$.`},
+{q:R`연속하는 세 짝수의 합이 78일 때 가장 큰 수는?`,a:'28',e:R`가운데를 $x$라 하면 $(x-2)+x+(x+2)=3x=78$, $x=26$. 가장 큰 수는 28.`}]},
+
+{id:'n11',st:'방정식과 부등식',g:2,t:'일차부등식',pg:'중2 67·71·77쪽',pre:['n10'],
+key:R`방정식과 똑같이 풀되, 음수를 곱하거나 나눌 때만 부등호를 뒤집어요.`,
+c:[[`왜 뒤집힐까`,R`$2<3$의 양변에 $-1$을 곱하면 수직선에서 원점 반대쪽으로 넘어가 순서가 바뀌어요: $-2>-3$.`],
+[`부등식의 성질`,R`$a<b$일 때 $a\pm c<b\pm c$. $c>0$이면 $ac<bc$, $c<0$이면 $ac>bc$.`],
+[`풀이`,R`이항해서 $ax>b$ 꼴로 만든 뒤 $x$의 계수로 나눠요. 해는 수직선에 나타내며, $\ge,\le$는 ●, $>,<$는 ○로 표시해요.`],
+[`활용`,R`‘이상·이하·초과·미만’을 부등호로 옮겨요. 사람 수나 개수는 자연수임을 마지막에 확인해요.`]],
+trap:R`문자 계수로 나눌 때는 부호부터 확인해요. $a<0$이면 $ax>a$의 해는 $x<1$이에요.`,
+ex:{q:R`한 개 800원인 음료를 1500원짜리 장바구니에 담아 전체 값이 10000원 이하가 되게 하려면 최대 몇 개까지 살 수 있는가?`,s:[R`개수를 $x$라 하면 $800x+1500\le10000$`,R`$800x\le8500$에서 $x\le10.625$`,R`$x$는 자연수이므로 최댓값은 10`],a:R`10개`},
+q:[{q:R`$-2x+5<11$의 해는?`,o:[R`$x<-3$`,R`$x>-3$`,R`$x<3$`,R`$x>8$`],a:1,e:R`$-2x<6$의 양변을 $-2$로 나누면 부등호가 뒤집혀 $x>-3$.`},
+{q:R`$a>b$일 때 항상 옳은 것은?`,o:[R`$-3a>-3b$`,R`$a-5<b-5$`,R`$1-2a<1-2b$`,R`$\dfrac a{-4}>\dfrac b{-4}$`],a:2,e:R`$-2a<-2b$이고 양변에 1을 더해요.`},
+{q:R`$3(x-2)\le x+5$를 만족시키는 자연수 $x$는 몇 개인가?`,a:'5',u:'개',e:R`$2x\le11$, $x\le5.5$이므로 1, 2, 3, 4, 5.`}]},
+
+{id:'n12',st:'방정식과 부등식',g:2,t:'연립일차방정식',pg:'중2 91·97·101쪽',pre:['n10'],
+key:R`모르는 것이 두 개면 식도 두 개 필요해요. 풀이의 핵심은 문자를 하나로 줄이는 것이에요.`,
+c:[[`해의 뜻`,R`두 일차방정식을 **동시에** 참이 되게 하는 $(x,y)$. 식 하나만 있으면 해가 한없이 많아요.`],
+[`대입법`,R`한 식을 $y=\cdots$ 꼴로 고쳐 다른 식에 넣어요. 계수가 1인 문자가 있을 때 편해요.`],
+[`가감법`,R`한 문자의 계수 절댓값을 맞춘 뒤 더하거나 빼서 없애요. 부호가 같으면 빼고, 다르면 더해요.`],
+[`$A=B=C$ 꼴`,R`$A=B,\ B=C$처럼 두 식을 골라 짝지어 풀어요.`],
+[`해가 특별한 경우`,R`계수 비와 상수 비가 모두 같으면 해가 무수히 많고, 계수 비만 같으면 해가 없어요.`]],
+trap:R`식에 수를 곱할 때 우변의 상수항도 함께 곱해요.`,
+ex:{q:R`$\begin{cases}3x+2y=4\\2x-3y=7\end{cases}$을 풀어라.`,s:[R`$y$를 없애려고 위 식에 3, 아래 식에 2를 곱해요: $9x+6y=12,\ 4x-6y=14$`,R`부호가 다르므로 더하면 $13x=26$, $x=2$`,R`$3\times2+2y=4$에서 $y=-1$`],a:R`$x=2,\ y=-1$`},
+q:[{q:R`$\begin{cases}y=2x-1\\3x+y=14\end{cases}$일 때 $x$의 값은?`,a:'3',e:R`$3x+2x-1=14$, $5x=15$. 이때 $y=5$.`},
+{q:R`닭과 토끼가 모두 20마리, 다리가 모두 56개일 때 토끼는 몇 마리인가?`,a:'8',u:'마리',e:R`$x+y=20,\ 2x+4y=56$. 둘째 식의 절반 $x+2y=28$에서 첫 식을 빼면 $y=8$.`},
+{q:R`$\begin{cases}x+2y=3\\2x+4y=k\end{cases}$의 해가 무수히 많을 때 $k$는?`,a:'6',e:R`위 식에 2를 곱하면 $2x+4y=6$. 두 식이 같아야 해요.`}]},
+
+{id:'n13',st:'방정식과 부등식',g:3,t:'이차방정식',pg:'중3 72·74·77쪽',pre:['n5','n9'],
+key:R`곱해서 0이면 둘 중 하나는 0이에요. 인수분해가 안 되면 완전제곱식, 그것을 정리한 것이 근의 공식이에요.`,
+c:[[`인수분해로 풀기`,R`$AB=0$이면 $A=0$ 또는 $B=0$. $(x-2)(x-3)=0$이면 $x=2$ 또는 $x=3$. 두 근이 겹치면 **중근**.`],
+[`완전제곱식으로 풀기`,R`$x^2+6x+2=0$을 $(x+3)^2=7$로 바꾸면 $x=-3\pm\sqrt7$.`],
+[`근의 공식`,R`$ax^2+bx+c=0\ (a\neq0)$의 근은 $$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$$ 일차항 계수가 짝수($b=2b'$)이면 $x=\dfrac{-b'\pm\sqrt{b'^2-ac}}{a}$.`],
+[`근의 개수`,R`$b^2-4ac$가 양수면 2개, 0이면 1개(중근), 음수면 (실수인) 근이 없어요.`],
+[`[심화] 근과 계수의 관계`,R`두 근의 합은 $-\dfrac ba$, 곱은 $\dfrac ca$. ‘평균±편차’로 푸는 방법은 두 근의 평균이 $-\dfrac{b}{2a}$라는 뜻으로, 근의 공식과 같은 이야기예요.`]],
+trap:R`$x^2=5x$의 양변을 $x$로 나누면 $x=0$을 잃어요. 이항해서 $x(x-5)=0$으로 풀어요.`,
+ex:{q:R`$2x^2-4x-3=0$을 풀어라.`,s:[R`$a=2,\ b'=-2,\ c=-3$`,R`$x=\dfrac{2\pm\sqrt{(-2)^2-2\times(-3)}}{2}$`,R`근호 안은 $4+6=10$`],a:R`$x=\dfrac{2\pm\sqrt{10}}{2}$`},
+q:[{q:R`$x^2-3x-10=0$의 두 근 중 큰 근은?`,a:'5',e:R`$(x-5)(x+2)=0$`},
+{q:R`$x^2-8x+k=0$이 중근을 가질 때 $k$는?`,a:'16',e:R`$(-8)^2-4k=0$ 또는 $\left(\dfrac{-8}2\right)^2=16$`},
+{q:R`어떤 자연수를 제곱했더니 그 수의 2배보다 35만큼 컸다. 이 자연수는?`,a:'7',e:R`$x^2=2x+35$, $(x-7)(x+5)=0$. 자연수이므로 7만 답이에요.`}]},
+
+{id:'n14',st:'함수',g:1,t:'좌표평면, 정비례와 반비례',pg:'중1 115·119·127·133쪽',pre:['n2','n6'],
+key:R`수의 짝을 점으로 찍으면 관계가 모양으로 보여요.`,
+c:[[`순서쌍과 사분면`,R`$(x\text{좌표},\ y\text{좌표})$로 점을 나타내요. 오른쪽 위부터 시계 반대 방향으로 제1~4사분면, 부호는 $(+,+),(-,+),(-,-),(+,-)$. 축 위의 점은 어느 사분면에도 속하지 않아요.`],
+[`대칭인 점`,R`$x$축 대칭은 $y$의 부호, $y$축 대칭은 $x$의 부호, 원점 대칭은 둘 다 바뀌어요.`],
+[`정비례 $y=ax$`,R`$x$가 2배면 $y$도 2배. $\dfrac yx=a$로 일정해요. 원점을 지나는 직선이고, $|a|$가 클수록 $y$축에 가까워요.`],
+[`반비례 $y=\dfrac ax$`,R`$x$가 2배면 $y$는 $\dfrac12$배. $xy=a$로 일정해요. 원점 대칭인 한 쌍의 곡선이고, $|a|$가 클수록 원점에서 멀어요.`]],
+trap:R`$x$가 늘 때 $y$가 준다고 모두 반비례는 아니에요. $y=10-x$는 줄지만 $xy$가 일정하지 않아요.`,
+ex:{q:R`반비례 관계 $y=\dfrac ax$의 그래프가 점 $(-2,6)$을 지난다. $x=4$일 때 $y$의 값을 구하여라.`,s:[R`$a=xy=(-2)\times6=-12$`,R`$y=-\dfrac{12}{4}$`],a:R`$-3$`},
+q:[{q:R`점 $(-3,\,5)$는 제 몇 사분면 위의 점인가?`,o:[`제1사분면`,`제2사분면`,`제3사분면`,`제4사분면`],a:1,e:R`$x$는 음수, $y$는 양수.`},
+{q:R`정비례 관계 $y=ax$의 그래프가 점 $(4,-6)$을 지날 때 $a$는?`,a:['-3/2','-1.5'],e:R`$a=\dfrac yx=\dfrac{-6}{4}=-\dfrac32$`},
+{q:R`톱니 24개인 톱니바퀴가 15번 돌 때 맞물린 톱니 $x$개인 바퀴는 $y$번 돈다. $x=40$일 때 $y$는?`,a:'9',e:R`맞물린 톱니 수가 같으므로 $xy=24\times15=360$, $y=9$. 반비례예요.`}]},
+
+{id:'n15',st:'함수',g:2,t:'일차함수와 그래프',pg:'중2 115·121·127·131·137·141쪽',pre:['n14'],
+key:R`기울기 하나, 지나는 점 하나면 직선은 정해져요.`,
+c:[[`함수`,R`$x$의 값 하나에 $y$의 값이 **오직 하나씩** 정해지면 $y$는 $x$의 함수. $y=f(x)$로 쓰고 $f(2)$는 $x=2$일 때의 함숫값이에요.`],
+[`일차함수`,R`$y=ax+b\ (a\neq0)$. $y=ax$의 그래프를 $y$축 방향으로 $b$만큼 **평행이동**한 직선이에요.`],
+[`기울기와 절편`,R`$$(\text{기울기})=\frac{(y\text{의 증가량})}{(x\text{의 증가량})}=a$$ $y$절편은 $b$, $x$절편은 $y=0$을 넣어 $-\dfrac ba$.`],
+[`그래프의 성질`,R`$a>0$이면 오른쪽 위로, $a<0$이면 오른쪽 아래로. 기울기가 같고 $y$절편이 다르면 평행, 둘 다 같으면 일치.`],
+[`식 구하기`,R`기울기 $a$를 먼저 정하고(두 점이면 증가량의 비), $y=ax+b$에 한 점을 넣어 $b$를 구해요.`]],
+trap:R`절편은 점이 아니라 **수**예요. $x$절편이 3이면 지나는 점은 $(3,0)$.`,
+ex:{q:R`두 점 $(1,2),\ (3,8)$을 지나는 직선을 그래프로 하는 일차함수의 식과 $x$절편을 구하여라.`,s:[R`기울기 $\dfrac{8-2}{3-1}=3$`,R`$y=3x+b$에 $(1,2)$를 넣으면 $2=3+b$, $b=-1$`,R`$0=3x-1$에서 $x$절편 $\dfrac13$`],a:R`$y=3x-1$, $x$절편 $\dfrac13$`},
+q:[{q:R`$y=-2x+6$의 $x$절편은?`,a:'3',e:R`$0=-2x+6$`},
+{q:R`$y=4x-1$의 그래프와 평행하고 점 $(1,7)$을 지나는 직선의 $y$절편은?`,a:'3',e:R`기울기 4, $7=4+b$, $b=3$.`},
+{q:R`길이 20 cm인 양초가 1시간에 3 cm씩 탄다. $x$시간 뒤 남은 길이 $y$ cm의 식은?`,o:[R`$y=3x+20$`,R`$y=20-3x$`,R`$y=\dfrac{20}{3x}$`,R`$y=20x-3$`],a:1,e:R`처음 값 20이 $y$절편, 시간마다 줄어드는 양이 기울기 $-3$.`}]},
+
+{id:'n16',st:'함수',g:2,t:'일차함수와 일차방정식',pg:'중2 147·151쪽',pre:['n12','n15'],
+key:R`방정식의 해를 모두 찍으면 직선이 되고, 연립방정식의 해는 두 직선이 만나는 점이에요.`,
+c:[[`같은 직선의 두 얼굴`,R`$ax+by+c=0\ (a\neq0,b\neq0)$을 $y$에 대해 풀면 $y=-\dfrac abx-\dfrac cb$. 식의 모양만 다를 뿐 그래프는 같아요.`],
+[`축에 평행한 직선`,R`$x=p$는 $y$축에 평행(함수 아님), $y=q$는 $x$축에 평행(함수이지만 일차함수는 아님).`],
+[`교점 = 연립방정식의 해`,R`한 점에서 만나면 해 1쌍, 평행하면 해가 없고, 일치하면 무수히 많아요.`]],
+trap:R`$x=3$의 그래프는 점이 아니라 $(3,0),(3,1),\dots$을 모두 지나는 **세로선**이에요.`,
+ex:{q:R`두 직선 $x+y=5$, $2x-y=1$과 $x$축으로 둘러싸인 삼각형의 넓이를 구하여라.`,s:[R`교점: 두 식을 더하면 $3x=6$, $(2,3)$`,R`$x$절편은 각각 $5,\ \dfrac12$이므로 밑변 $\dfrac92$`,R`$\dfrac12\times\dfrac92\times3$`],a:R`$\dfrac{27}{4}$`},
+q:[{q:R`$3x-2y+8=0$의 그래프의 기울기는? (분수 입력 가능)`,a:['3/2','1.5'],e:R`$2y=3x+8$, $y=\dfrac32x+4$`},
+{q:R`두 직선 $y=ax+1$과 $y=3x-2$의 교점이 없을 때 $a$는?`,a:'3',e:R`교점이 없으면 평행, 즉 기울기가 같아요.`},
+{q:R`점 $(2,-5)$를 지나고 $x$축에 평행한 직선은?`,o:[R`$x=2$`,R`$y=2$`,R`$y=-5$`,R`$x=-5$`],a:2,e:R`$x$축에 평행하면 $y$좌표가 늘 $-5$.`}]},
+
+{id:'n17',st:'함수',g:3,t:'이차함수와 그래프',pg:'중3 97·100·111·118쪽',pre:['n8','n13','n15'],
+key:R`모든 포물선은 $y=ax^2$을 옮긴 것이에요. 꼭짓점만 찾으면 그래프가 보여요.`,
+c:[[`$y=ax^2$`,R`꼭짓점은 원점, 축은 $y$축인 포물선. $a>0$이면 아래로 볼록(∪), $a<0$이면 위로 볼록(∩). $|a|$가 클수록 폭이 좁아요.`],
+[`$y=a(x-p)^2+q$`,R`$x$축 방향으로 $p$, $y$축 방향으로 $q$만큼 평행이동. 꼭짓점 $(p,q)$, 축 $x=p$.`],
+[`$y=ax^2+bx+c$`,R`완전제곱식으로 고쳐 꼭짓점을 찾아요. 꼭짓점의 $x$좌표는 $-\dfrac{b}{2a}$, $y$축과는 $(0,c)$에서 만나요.`],
+[`$a,b,c$의 부호`,R`$a$는 볼록한 방향, $c$는 $y$절편. 축이 $y$축의 왼쪽이면 $a,b$는 **같은 부호**, 오른쪽이면 **다른 부호**.`],
+[`최댓값과 최솟값`,R`$a>0$이면 꼭짓점에서 최솟값 $q$, $a<0$이면 최댓값 $q$. 2022 개정 교육과정에서 중3으로 내려온 내용이라 여기서 기준으로 삼은 교과서에는 없어요.`]],
+trap:R`$y=(x+3)^2$은 **왼쪽**으로 3만큼 옮긴 것이에요. 괄호 안이 0이 되는 $x$가 꼭짓점의 $x$좌표예요.`,
+ex:{q:R`$y=2x^2-8x+5$의 꼭짓점과 축의 방정식을 구하여라.`,s:[R`$x^2$의 계수로 묶기: $2(x^2-4x)+5$`,R`$2(x^2-4x+4-4)+5=2(x-2)^2-8+5$`],a:R`$y=2(x-2)^2-3$, 꼭짓점 $(2,-3)$, 축 $x=2$`},
+q:[{q:R`그래프의 폭이 가장 좁은 것은?`,o:[R`$y=\dfrac12x^2$`,R`$y=-3x^2$`,R`$y=2x^2$`,R`$y=-x^2$`],a:1,e:R`부호와 관계없이 $|a|$가 가장 큰 것. $|-3|=3$.`},
+{q:R`$y=x^2$의 그래프를 $x$축 방향으로 $-2$, $y$축 방향으로 5만큼 옮긴 식은?`,o:[R`$y=(x-2)^2+5$`,R`$y=(x+2)^2+5$`,R`$y=(x+2)^2-5$`,R`$y=(x+5)^2-2$`],a:1,e:R`$x$ 대신 $x-(-2)=x+2$를 넣고 5를 더해요.`},
+{q:R`$y=-x^2+6x-4$의 꼭짓점의 $y$좌표는?`,a:'5',e:R`$-(x-3)^2+9-4=-(x-3)^2+5$. 이 값이 최댓값이기도 해요.`}]},
+
+{id:'n18',st:'자료와 가능성',g:1,t:'대푯값, 도수분포와 상대도수',pg:'중1 251·257·261·269쪽, 중3 207쪽',pre:['n2'],
+key:R`흩어진 수들을 한 수로 요약하면 대푯값, 모양으로 보면 히스토그램, 비율로 견주면 상대도수예요.`,
+c:[[`대푯값`,R`**평균**은 총합÷개수, **중앙값**은 크기순으로 가운데 값(짝수 개면 가운데 두 값의 평균), **최빈값**은 가장 자주 나온 값(여러 개일 수 있어요). 2022 개정부터 중1에서 배워요.`],
+[`줄기와 잎 그림`,R`큰 자리는 줄기, 작은 자리는 잎. 원래 값이 그대로 남아요.`],
+[`도수분포표와 히스토그램`,R`변량을 **계급**으로 나누고 각 계급의 개수 **도수**를 적어요. 막대로 그리면 히스토그램, 윗변 중점을 이으면 도수분포다각형.`],
+[`상대도수`,R`$$(\text{상대도수})=\frac{(\text{그 계급의 도수})}{(\text{도수의 총합})}$$ 합은 언제나 1. 총 도수가 다른 두 집단을 비교할 때 써요.`]],
+trap:R`아주 크거나 작은 값이 끼면 평균은 끌려가요. 그럴 때는 중앙값이 더 알맞아요.`,
+ex:{q:R`학생 40명의 통학 시간 도수분포표에서 10분 이상 20분 미만인 계급의 상대도수가 0.35이다. 이 계급의 학생 수를 구하여라.`,s:[R`(도수)=(총합)×(상대도수)`,R`$40\times0.35$`],a:R`14명`},
+q:[{q:R`자료 3, 8, 5, 9, 5, 12의 중앙값은?`,a:['6.5','13/2'],e:R`크기순 3, 5, 5, 8, 9, 12에서 $\dfrac{5+8}2=6.5$`},
+{q:R`자료 7, 9, $x$, 6, 8의 평균이 8일 때 $x$는?`,a:'10',e:R`총합 $40-(7+9+6+8)=10$`},
+{q:R`A반 20명 중 6명, B반 25명 중 7명이 안경을 썼다. 옳은 것은?`,o:[`B반의 비율이 더 높다`,`A반의 비율이 더 높다`,`두 반의 비율이 같다`,`비교할 수 없다`],a:1,e:R`$\dfrac6{20}=0.3,\ \dfrac7{25}=0.28$. 도수는 B반이 많지만 비율은 A반이 높아요.`}]},
+
+{id:'n19',st:'자료와 가능성',g:2,t:'경우의 수와 확률',pg:'중2 249·255·261·265쪽',pre:['n2'],
+key:R`‘또는’은 더하고 ‘그리고’는 곱해요. 확률은 전체 중에서 차지하는 비율이에요.`,
+c:[[`합과 곱`,R`동시에 일어나지 않는 $A$ **또는** $B$는 $m+n$, $A$가 일어나고 **그 각각에 대해** $B$가 일어나면 $m\times n$.`],
+[`한 줄로 세우기와 대표 뽑기`,R`$n$명을 한 줄로 세우면 $n(n-1)\cdots1$가지. 자격이 다른 2명은 $n(n-1)$, 자격이 같은 2명은 순서가 없으므로 $\dfrac{n(n-1)}2$.`],
+[`확률`,R`모든 경우가 똑같이 일어날 수 있을 때 $$p=\frac{(\text{사건의 경우의 수})}{(\text{모든 경우의 수})},\quad 0\le p\le1$$`],
+[`여사건`,R`일어나지 않을 확률은 $1-p$. ‘적어도 하나’가 나오면 ‘하나도 아닌’ 경우를 빼요.`],
+[`연속해서 뽑기`,R`뽑은 것을 다시 넣으면 확률이 그대로, 넣지 않으면 전체와 해당 개수가 줄어들어요.`]],
+trap:R`동전 두 개를 던질 때 (앞, 뒤)와 (뒤, 앞)은 다른 경우예요. 모두 4가지이지 3가지가 아니에요.`,
+ex:{q:R`흰 공 3개, 검은 공 4개가 든 주머니에서 차례로 두 개를 꺼낸다(다시 넣지 않음). 적어도 하나가 흰 공일 확률을 구하여라.`,s:[R`반대 사건: 둘 다 검은 공`,R`$\dfrac47\times\dfrac36=\dfrac27$`,R`$1-\dfrac27$`],a:R`$\dfrac57$`},
+q:[{q:R`0, 1, 2, 3, 4가 적힌 카드 5장 중 2장으로 만들 수 있는 두 자리 자연수는 몇 개인가?`,a:'16',u:'개',e:R`십의 자리에 0이 올 수 없으므로 4가지, 일의 자리는 남은 4장: $4\times4=16$`},
+{q:R`서로 다른 주사위 두 개를 던질 때 눈의 수의 합이 5일 확률은? (분수)`,a:['1/9','4/36','2/18'],e:R`(1,4),(2,3),(3,2),(4,1)의 4가지, $\dfrac4{36}=\dfrac19$`},
+{q:R`6명 중 대표 2명을 뽑는 경우의 수는?`,a:'15',e:R`$\dfrac{6\times5}{2}=15$. 순서가 없으므로 2로 나눠요.`}]},
+
+{id:'n20',st:'자료와 가능성',g:3,t:'산포도, 상자그림, 상관관계',pg:'중3 212·223쪽',pre:['n5','n18'],
+key:R`평균이 같아도 흩어진 정도는 달라요. 그 차이를 수로 잰 것이 산포도예요.`,
+c:[[`편차`,R`(편차)=(변량)−(평균). 편차의 합은 항상 0이라 그대로 더하면 흩어진 정도를 알 수 없어요.`],
+[`분산과 표준편차`,R`그래서 제곱해서 평균을 내요. $$(\text{분산})=\frac{(\text{편차})^2\text{의 총합}}{(\text{변량의 개수})},\quad (\text{표준편차})=\sqrt{(\text{분산})}$$ 작을수록 평균 주위에 모여 있어요.`],
+[`사분위수와 상자그림`,R`크기순 자료를 4등분하는 값이 제1·2·3사분위수 $Q_1,Q_2,Q_3$($Q_2$는 중앙값). 최솟값·$Q_1$·$Q_2$·$Q_3$·최댓값을 상자와 수염으로 그려요. 2022 개정에서 새로 들어와 여기서 기준으로 삼은 교과서에는 없어요.`],
+[`산점도와 상관관계`,R`두 변량의 순서쌍을 찍은 그림이 산점도. 한쪽이 커질 때 다른 쪽도 대체로 커지면 **양의 상관관계**, 작아지면 **음의 상관관계**.`]],
+trap:R`상관관계가 있다고 원인과 결과라는 뜻은 아니에요. 또 표준편차의 단위는 변량과 같지만 분산은 그렇지 않아요.`,
+ex:{q:R`자료 4, 6, 7, 9, 9의 분산과 표준편차를 구하여라.`,s:[R`평균 $\dfrac{35}5=7$`,R`편차 $-3,-1,0,2,2$ (합 0 확인)`,R`분산 $\dfrac{9+1+0+4+4}5=\dfrac{18}5=3.6$`],a:R`분산 3.6, 표준편차 $\sqrt{3.6}$`},
+q:[{q:R`다섯 변량의 편차가 $-2,\ 3,\ x,\ 1,\ -4$일 때 $x$는?`,a:'2',e:R`편차의 합은 0이므로 $x-2=0$.`},
+{q:R`자료 1, 3, 5, 7, 9의 분산은?`,a:'8',e:R`평균 5, 편차의 제곱 16, 4, 0, 4, 16의 합 40을 5로 나눠요.`},
+{q:R`음의 상관관계가 있을 것으로 예상되는 것은?`,o:[`키와 신발 크기`,`공부 시간과 여가 시간`,`머리카락 길이와 시력`,`여름 기온과 냉방 전력량`],a:1,e:R`하루 시간은 정해져 있으므로 한쪽이 늘면 대체로 다른 쪽이 줘요.`}]},
+/* ───────── 도형의 축 ───────── */
+{id:'g1',st:'기본 도형과 작도',g:1,t:'점·선·면과 위치 관계',pg:'중1 145·149·153쪽',pre:[],
+key:R`도형의 말을 정하는 단원이에요. 뜻이 정확하면 뒤의 증명이 쉬워져요.`,
+c:[[`직선, 반직선, 선분`,R`직선 $\overleftrightarrow{AB}$는 양쪽으로 끝이 없고, 반직선 $\overrightarrow{AB}$는 $A$에서 출발하며, 선분 $\overline{AB}$는 양 끝이 있어요. 선분의 길이가 두 점 사이의 거리, 이등분하는 점이 중점이에요.`],
+[`각`,R`평각 180°, 직각 90°, 예각은 0°보다 크고 90°보다 작으며, 둔각은 90°보다 크고 180°보다 작아요.`],
+[`맞꼭지각`,R`두 직선이 만날 때 마주 보는 각은 같아요. 둘 다 같은 각과 합쳐 180°가 되기 때문이에요.`],
+[`점과 직선 사이의 거리`,R`점에서 직선에 내린 **수선의 발**까지의 길이. 직선 위의 점까지 가는 길 중 가장 짧아요.`],
+[`위치 관계`,R`공간의 두 직선은 한 점에서 만나거나, 평행하거나, 일치하거나, **꼬인 위치**(만나지도 평행하지도 않음)에 있어요. 직선과 평면은 포함·한 점에서 만남·평행의 세 가지예요.`]],
+trap:R`$\overrightarrow{AB}$와 $\overrightarrow{BA}$는 시작점과 방향이 달라 서로 다른 반직선이에요.`,
+ex:{q:R`직육면체 $ABCD\text{-}EFGH$(윗면 $ABCD$, 아랫면 $EFGH$)에서 모서리 $AB$와 꼬인 위치에 있는 모서리를 모두 구하여라.`,s:[R`$AB$와 만나는 모서리 지우기: $AD, AE, BC, BF$`,R`평행한 모서리 지우기: $DC, EF, HG$`,R`전체 12개에서 자기 자신과 위 7개를 빼면 4개`],a:R`$CG,\ DH,\ EH,\ FG$`},
+q:[{q:R`두 직선이 만나 생긴 맞꼭지각이 $(3x+10)^\circ$와 $(5x-30)^\circ$일 때 $x$는?`,a:'20',e:R`$3x+10=5x-30$`},
+{q:R`한 직선 위에 세 점 $A,B,C$가 이 순서로 있다. $\overrightarrow{AB}$와 같은 것은?`,o:[R`$\overrightarrow{BA}$`,R`$\overrightarrow{AC}$`,R`$\overrightarrow{BC}$`,R`$\overline{AB}$`],a:1,e:R`시작점 $A$와 방향이 모두 같아야 해요.`},
+{q:R`정육면체에서 한 모서리와 평행한 모서리는 몇 개인가?`,a:'3',u:'개',e:R`12개의 모서리는 서로 평행한 4개씩 세 묶음이에요.`}]},
+
+{id:'g2',st:'기본 도형과 작도',g:1,t:'평행선의 성질',pg:'중1 159쪽',pre:['g1'],
+key:R`평행하면 동위각과 엇각이 같아요. 거꾸로 각이 같으면 평행해요.`,
+c:[[`동위각과 엇각`,R`두 직선이 한 직선과 만날 때 **같은 자리**의 각이 동위각, 안쪽에서 **엇갈린 자리**의 각이 엇각이에요. 이름은 평행하지 않아도 붙어요.`],
+[`평행선의 성질`,R`$l\parallel m$이면 동위각끼리, 엇각끼리 크기가 같아요.`],
+[`평행할 조건`,R`동위각 또는 엇각의 크기가 같으면 두 직선은 평행해요.`],
+[`꺾인 선 문제`,R`꺾인 점을 지나는 평행선을 하나 더 그어요. 그러면 각이 엇각 두 개로 나뉘어요.`]],
+trap:R`동위각이 ‘항상’ 같은 것은 아니에요. 두 직선이 평행할 때만 같아요.`,
+ex:{q:R`$l\parallel m$이고 두 직선 사이의 점 $P$에서 선이 꺾인다. 꺾인 선이 $l$과 이루는 예각이 35°, $m$과 이루는 예각이 50°이고 $P$에서 ‘<’ 모양으로 꺾였을 때 꺾인 각의 크기를 구하여라.`,s:[R`$P$를 지나고 $l$에 평행한 직선을 그어요.`,R`꺾인 각이 엇각 35°와 50°로 나뉘어요.`],a:R`$35^\circ+50^\circ=85^\circ$`},
+q:[{q:R`평행한 두 직선이 한 직선과 만나 생긴 한 각이 $70^\circ$이다. 이 각의 엇각의 크기는?`,a:'70',u:'°',e:R`평행하므로 엇각의 크기가 같아요.`},
+{q:R`두 직선 $l,m$이 평행하다고 할 수 **없는** 것은?`,o:[`동위각의 크기가 같다`,`엇각의 크기가 같다`,`맞꼭지각의 크기가 같다`,`같은 쪽 안쪽 두 각의 합이 180°이다`],a:2,e:R`맞꼭지각은 어떤 두 직선이 만나도 늘 같으므로 평행의 근거가 못 돼요.`},
+{q:R`평행한 두 직선 사이의 같은 쪽 안쪽 두 각이 $2x^\circ,\ (x+30)^\circ$일 때 $x$는?`,a:'50',e:R`같은 쪽 안쪽 두 각의 합은 180°: $3x+30=180$`}]},
+
+{id:'g3',st:'기본 도형과 작도',g:1,t:'작도와 삼각형의 합동',pg:'중1 163·167·173쪽',pre:['g1'],
+key:R`삼각형은 알맞은 세 가지만 알면 모양과 크기가 정해져요. 그 ‘세 가지’가 합동 조건이에요.`,
+c:[[`작도`,R`눈금 없는 자(선 긋기)와 컴퍼스(원 그리기, 길이 옮기기)만 써요. 선분의 수직이등분선, 각의 이등분선, 크기가 같은 각을 그릴 수 있어요.`],
+[`삼각형이 되는 조건`,R`가장 긴 변의 길이가 나머지 두 변의 길이의 합보다 **작아야** 해요.`],
+[`합동 조건`,R`세 변이 같다(**SSS**), 두 변과 그 **끼인각**이 같다(**SAS**), 한 변과 그 **양 끝 각**이 같다(**ASA**). 합동은 $\triangle ABC\equiv\triangle DEF$로 쓰고 꼭짓점을 대응 순서로 적어요.`]],
+trap:R`두 변과 끼인각이 **아닌** 각이 같으면 합동이 아닐 수 있어요. 세 각만 같으면 모양만 같고 크기는 다를 수 있어요.`,
+ex:{q:R`세 변의 길이가 $4,\ 9,\ x$인 삼각형을 만들 수 있는 자연수 $x$의 개수를 구하여라.`,s:[R`$x$가 가장 긴 변이면 $x<4+9=13$`,R`9가 가장 긴 변이면 $9<4+x$, 즉 $x>5$`,R`$5<x<13$이므로 6부터 12까지`],a:R`7개`},
+q:[{q:R`삼각형의 세 변의 길이가 될 수 있는 것은?`,o:[`2, 3, 5`,`4, 4, 9`,`3, 6, 8`,`1, 5, 7`],a:2,e:R`$8<3+6$. 나머지는 가장 긴 변이 다른 두 변의 합 이상이에요.`},
+{q:R`$\overline{AB}=\overline{DE},\ \angle B=\angle E$일 때 $\triangle ABC\equiv\triangle DEF$ (SAS 합동)가 되려면 더 필요한 조건은?`,o:[R`$\overline{AC}=\overline{DF}$`,R`$\overline{BC}=\overline{EF}$`,R`$\angle A=\angle D$`,R`$\angle C=\angle F$`],a:1,e:R`$\angle B$를 끼고 있는 다른 변은 $\overline{BC}$. $\angle A=\angle D$이면 합동이긴 하지만 ASA예요.`},
+{q:R`$\triangle ABC\equiv\triangle PQR$이고 $\angle A=50^\circ,\ \angle Q=70^\circ$일 때 $\angle C$의 크기는?`,a:'60',u:'°',e:R`$\angle B=\angle Q=70^\circ$이므로 $180-50-70=60$`}]},
+
+{id:'g4',st:'평면도형',g:1,t:'다각형의 각과 대각선',pg:'중1 183·187·189·193쪽',pre:['g2'],
+key:R`다각형은 삼각형으로 쪼개면 모두 풀려요.`,
+c:[[`삼각형의 내각과 외각`,R`세 내각의 합은 180°. 한 외각은 **이웃하지 않는 두 내각의 합**과 같아요.`],
+[`대각선`,R`$n$각형의 한 꼭짓점에서는 자신과 양옆을 뺀 $(n-3)$개를 그어요. 양 끝에서 두 번씩 세므로 모두 $$\frac{n(n-3)}2\ \text{개}$$`],
+[`내각의 합`,R`한 꼭짓점의 대각선으로 삼각형 $(n-2)$개가 생기므로 $180^\circ\times(n-2)$.`],
+[`외각의 합`,R`한 바퀴 도는 각이므로 $n$과 관계없이 항상 360°. 정$n$각형의 한 외각은 $\dfrac{360^\circ}n$, 한 내각은 $180^\circ-\dfrac{360^\circ}n$.`]],
+trap:R`정다각형의 한 내각이 주어지면 외각(180°−내각)으로 바꾸어 360°를 나누는 편이 훨씬 빨라요.`,
+ex:{q:R`한 내각의 크기가 $150^\circ$인 정다각형의 대각선의 개수를 구하여라.`,s:[R`한 외각은 $30^\circ$이므로 $n=360\div30=12$`,R`$\dfrac{12\times9}2$`],a:R`54개`},
+q:[{q:R`칠각형의 내각의 크기의 합은?`,a:'900',u:'°',e:R`$180\times(7-2)=900$`},
+{q:R`삼각형의 두 내각이 $48^\circ,\ 67^\circ$일 때 나머지 한 각의 외각의 크기는?`,a:'115',u:'°',e:R`이웃하지 않는 두 내각의 합 $48+67$`},
+{q:R`대각선이 모두 20개인 다각형은 몇 각형인가? (수만 입력)`,a:'8',e:R`$n(n-3)=40=8\times5$`}]},
+
+{id:'g5',st:'평면도형',g:1,t:'원과 부채꼴',pg:'중1 197·201쪽',pre:['g1'],
+key:R`부채꼴은 원의 한 조각이에요. 중심각이 360° 중 얼마인지가 곧 비율이에요.`,
+c:[[`용어`,R`원 위 두 점 사이의 곡선이 **호**, 두 점을 이은 선분이 **현**. 두 반지름과 호로 둘러싸이면 **부채꼴**, 현과 호로 둘러싸이면 **활꼴**이에요.`],
+[`중심각과의 관계`,R`한 원에서 호의 길이와 부채꼴의 넓이는 중심각에 **정비례**해요. 현의 길이는 정비례하지 않아요.`],
+[`원`,R`둘레 $l=2\pi r$, 넓이 $S=\pi r^2$`],
+[`부채꼴`,R`중심각이 $x^\circ$이면 $$l=2\pi r\times\frac{x}{360},\quad S=\pi r^2\times\frac{x}{360}=\frac12rl$$`]],
+trap:R`중심각이 2배가 되어도 현의 길이는 2배보다 짧아요. 지름보다 긴 현은 없어요.`,
+ex:{q:R`반지름 6 cm, 중심각 $120^\circ$인 부채꼴의 둘레의 길이와 넓이를 구하여라.`,s:[R`호의 길이 $2\pi\times6\times\dfrac13=4\pi$`,R`둘레는 호와 반지름 두 개: $4\pi+12$`,R`넓이 $\dfrac12\times6\times4\pi$`],a:R`둘레 $(4\pi+12)$ cm, 넓이 $12\pi$ cm²`},
+q:[{q:R`반지름 9 cm, 호의 길이 $4\pi$ cm인 부채꼴의 넓이는 $\square\,\pi$ cm²이다. $\square$는?`,a:'18',e:R`$\dfrac12\times9\times4\pi=18\pi$`},
+{q:R`한 원에서 중심각 $30^\circ$에 대한 호가 5 cm일 때 중심각 $108^\circ$에 대한 호의 길이는?`,a:'18',u:'cm',e:R`$5\times\dfrac{108}{30}=18$`},
+{q:R`한 원에서 중심각의 크기에 정비례하지 **않는** 것은?`,o:[`호의 길이`,`부채꼴의 넓이`,`현의 길이`,`부채꼴이 원에서 차지하는 비율`],a:2,e:R`중심각 60°의 현은 반지름 $r$, 120°의 현은 $\sqrt3r$로 2배가 아니에요.`}]},
+
+{id:'g6',st:'입체도형',g:1,t:'다면체와 회전체',pg:'중1 213·219쪽',pre:['g4','g5'],
+key:R`평평한 면으로 둘러싸면 다면체, 평면도형을 한 바퀴 돌리면 회전체예요.`,
+c:[[`각기둥, 각뿔, 각뿔대`,R`옆면은 차례로 직사각형, 삼각형, 사다리꼴. $n$각기둥과 $n$각뿔대는 면 $n+2$, 모서리 $3n$, 꼭짓점 $2n$개. $n$각뿔은 면 $n+1$, 모서리 $2n$, 꼭짓점 $n+1$개.`],
+[`정다면체`,R`모든 면이 합동인 정다각형이고 각 꼭짓점에 모인 면의 수가 같아요. 정사·정육·정팔·정십이·정이십면체 다섯 가지뿐이에요.`],
+[`회전체`,R`직사각형 → 원기둥, 직각삼각형 → 원뿔, 두 각이 직각인 사다리꼴 → 원뿔대, 반원 → 구.`],
+[`회전체의 단면`,R`회전축에 수직으로 자르면 **원**, 회전축을 포함하게 자르면 모두 합동인 **선대칭도형**이에요.`]],
+trap:R`모든 면이 합동인 정다각형이라고 정다면체는 아니에요. 정사면체 두 개를 붙인 육면체는 꼭짓점마다 모인 면의 수가 달라요.`,
+ex:{q:R`꼭짓점이 14개인 각기둥의 면의 개수와 모서리의 개수를 구하여라.`,s:[R`$2n=14$이므로 $n=7$, 칠각기둥`,R`면 $7+2$, 모서리 $3\times7$`],a:R`면 9개, 모서리 21개`},
+q:[{q:R`모서리가 16개인 각뿔의 밑면은 몇 각형인가? (수만 입력)`,a:'8',e:R`각뿔의 모서리는 $2n$개.`},
+{q:R`정삼각형인 면으로만 이루어진 정다면체가 **아닌** 것은?`,o:[`정사면체`,`정팔면체`,`정십이면체`,`정이십면체`],a:2,e:R`정십이면체의 면은 정오각형이에요.`},
+{q:R`원뿔을 회전축을 포함하는 평면으로 자른 단면은?`,o:[`원`,`이등변삼각형`,`직사각형`,`사다리꼴`],a:1,e:R`모선 두 개와 밑면의 지름으로 이루어져요.`}]},
+
+{id:'g7',st:'입체도형',g:1,t:'겉넓이와 부피',pg:'중1 223·227·231·235·239쪽',pre:['g5','g6'],
+key:R`겉넓이는 전개도의 넓이, 부피는 밑넓이×높이가 기준이에요. 뿔은 그 기둥의 3분의 1.`,
+c:[[`기둥`,R`부피 $V=Sh$. 겉넓이는 (밑넓이)×2+(옆넓이). 원기둥은 $$V=\pi r^2h,\quad S=2\pi r^2+2\pi rh$$`],
+[`뿔`,R`부피는 밑면과 높이가 같은 기둥의 $\dfrac13$. 원뿔(모선 $l$)은 $$V=\frac13\pi r^2h,\quad S=\pi r^2+\pi rl$$`],
+[`원뿔의 전개도`,R`옆면은 반지름 $l$, 호의 길이 $2\pi r$인 부채꼴. 중심각은 $360^\circ\times\dfrac rl$.`],
+[`구`,R`$$S=4\pi r^2,\quad V=\frac43\pi r^3$$ 구가 꼭 맞게 들어가는 원기둥과 비교하면 (원뿔):(구):(원기둥)=1:2:3.`]],
+trap:R`원뿔에서 옆넓이에는 **모선** $l$, 부피에는 **높이** $h$를 써요.`,
+ex:{q:R`밑면의 반지름 3 cm, 높이 4 cm, 모선 5 cm인 원뿔의 겉넓이와 부피를 구하여라.`,s:[R`겉넓이 $\pi\times3^2+\pi\times3\times5=9\pi+15\pi$`,R`부피 $\dfrac13\times9\pi\times4$`],a:R`겉넓이 $24\pi$ cm², 부피 $12\pi$ cm³`},
+q:[{q:R`반지름 3 cm인 구의 부피는 $\square\,\pi$ cm³이다. $\square$는?`,a:'36',e:R`$\dfrac43\pi\times27=36\pi$`},
+{q:R`밑면의 반지름 2 cm, 높이 5 cm인 원기둥의 겉넓이는 $\square\,\pi$ cm²이다. $\square$는?`,a:'28',e:R`$2\times4\pi+2\pi\times2\times5=8\pi+20\pi$`},
+{q:R`밑면의 반지름 4 cm, 모선 12 cm인 원뿔의 옆면을 펼친 부채꼴의 중심각은?`,a:'120',u:'°',e:R`$360\times\dfrac{4}{12}=120$`}]},
+
+{id:'g8',st:'삼각형과 사각형',g:2,t:'이등변삼각형과 직각삼각형',pg:'중2 165·171쪽',pre:['g3'],
+key:R`이등변삼각형을 반으로 접으면 꼭 겹쳐요. 두 밑각이 같은 까닭이에요.`,
+c:[[`이등변삼각형의 성질`,R`두 **밑각**의 크기가 같아요. 꼭지각의 이등분선은 밑변을 **수직이등분**해요.`],
+[`이등변삼각형이 되는 조건`,R`두 내각의 크기가 같으면 이등변삼각형이에요.`],
+[`직각삼각형의 합동 조건`,R`빗변과 한 예각이 같으면 **RHA** 합동, 빗변과 다른 한 변이 같으면 **RHS** 합동. (R 직각, H 빗변, A 각, S 변)`],
+[`각의 이등분선`,R`각의 이등분선 위의 점에서 두 변까지의 거리는 같아요. 거꾸로, 두 변에서 같은 거리에 있으면 이등분선 위에 있어요.`]],
+trap:R`RHA와 RHS는 **빗변**이 같을 때만 써요. 빗변이 아닌 변과 각이 같으면 ASA로 확인해요.`,
+ex:{q:R`$\overline{AB}=\overline{AC}$인 $\triangle ABC$에서 $\angle A=40^\circ$이고 $\angle B$의 이등분선이 $\overline{AC}$와 만나는 점이 $D$이다. $\angle BDC$를 구하여라.`,s:[R`$\angle B=\angle C=\dfrac{180-40}2=70^\circ$`,R`$\angle DBC=35^\circ$`,R`$180-35-70$`],a:R`$75^\circ$`},
+q:[{q:R`이등변삼각형의 한 밑각이 $52^\circ$일 때 꼭지각의 크기는?`,a:'76',u:'°',e:R`$180-2\times52=76$`},
+{q:R`두 직각삼각형의 빗변의 길이와 다른 한 변의 길이가 각각 같다. 합동 조건은?`,o:[`RHA`,`RHS`,`SSS`,`합동이 아니다`],a:1,e:R`H(빗변)와 S(다른 한 변).`},
+{q:R`$\overline{AB}=\overline{AC}$이고 $\angle A$의 이등분선이 $\overline{BC}$와 만나는 점 $D$에 대해 $\overline{BD}=5$ cm이면 $\overline{BC}$의 길이는?`,a:'10',u:'cm',e:R`꼭지각의 이등분선은 밑변을 수직이등분해요.`}]},
+
+{id:'g9',st:'삼각형과 사각형',g:2,t:'삼각형의 외심과 내심',pg:'중2 175·179쪽',pre:['g8'],
+key:R`외심은 세 꼭짓점에서, 내심은 세 변에서 같은 거리에 있는 점이에요.`,
+c:[[`외심 $O$`,R`세 변의 **수직이등분선**의 교점, 외접원의 중심. $\overline{OA}=\overline{OB}=\overline{OC}$.`],
+[`외심의 위치`,R`예각삼각형은 안, 직각삼각형은 **빗변의 중점**, 둔각삼각형은 밖에 있어요.`],
+[`내심 $I$`,R`세 **내각의 이등분선**의 교점, 내접원의 중심. 세 변까지의 거리(내접원의 반지름 $r$)가 같아요.`],
+[`각 공식`,R`$\angle BOC=2\angle A$(예각삼각형일 때), $\quad \angle BIC=90^\circ+\dfrac12\angle A$`],
+[`넓이와 내접원`,R`$S=\dfrac12r(a+b+c)$. 내심에서 삼각형을 셋으로 나누면 바로 나와요.`]],
+trap:R`각의 이등분선은 내심, 변의 수직이등분선은 외심. 정삼각형에서는 두 점이 겹쳐요.`,
+ex:{q:R`세 변이 6, 8, 10 cm이고 빗변이 10 cm인 직각삼각형의 외접원과 내접원의 반지름을 구하여라.`,s:[R`외심은 빗변의 중점이므로 외접원의 반지름은 $10\div2=5$`,R`넓이 $\dfrac12\times6\times8=24$`,R`$24=\dfrac12r(6+8+10)=12r$`],a:R`외접원 5 cm, 내접원 2 cm`},
+q:[{q:R`점 $I$가 $\triangle ABC$의 내심이고 $\angle A=64^\circ$일 때 $\angle BIC$는?`,a:'122',u:'°',e:R`$90+32=122$`},
+{q:R`점 $O$가 예각삼각형 $ABC$의 외심이고 $\angle BOC=110^\circ$일 때 $\angle A$는?`,a:'55',u:'°',e:R`$110\div2=55$`},
+{q:R`옳은 것은?`,o:[`내심에서 세 꼭짓점까지의 거리는 같다`,`외심은 항상 삼각형 안에 있다`,`내심은 항상 삼각형 안에 있다`,`외심은 세 내각의 이등분선의 교점이다`],a:2,e:R`내접원은 언제나 삼각형 안에 있어요. 외심은 둔각삼각형에서 밖으로 나가요.`}]},
+
+{id:'g10',st:'삼각형과 사각형',g:2,t:'평행사변형과 여러 가지 사각형',pg:'중2 183·187·193쪽',pre:['g2','g3'],
+key:R`사각형은 대각선을 보면 이름을 알 수 있어요.`,
+c:[[`평행사변형의 성질`,R`두 쌍의 대변이 평행한 사각형. 대변의 길이가 같고, 대각의 크기가 같고, 두 대각선은 서로를 **이등분**해요.`],
+[`평행사변형이 되는 조건`,R`두 쌍의 대변이 평행 / 두 쌍의 대변이 같음 / 두 쌍의 대각이 같음 / 대각선이 서로 이등분 / **한 쌍**의 대변이 평행하고 길이가 같음. 하나만 성립하면 돼요.`],
+[`특별한 평행사변형`,R`대각선의 길이가 같으면(또는 한 각이 직각) **직사각형**, 대각선이 수직이면(또는 이웃한 변이 같으면) **마름모**, 둘 다이면 **정사각형**.`],
+[`평행선과 넓이`,R`$l\parallel m$이면 밑변이 같고 꼭짓점이 평행선 위에서 움직여도 삼각형의 넓이는 같아요. 높이가 같으면 넓이의 비는 밑변의 비예요.`]],
+trap:R`정사각형은 직사각형이면서 마름모예요. ‘직사각형이면 마름모이다’는 거짓.`,
+ex:{q:R`평행사변형 $ABCD$에서 $\angle A:\angle B=5:4$일 때 $\angle C$를 구하여라.`,s:[R`이웃한 두 각의 합은 180°이므로 $\angle A=180\times\dfrac59=100^\circ$`,R`대각의 크기는 같아요.`],a:R`$100^\circ$`},
+q:[{q:R`평행사변형의 두 대각선이 수직으로 만나고 길이가 다르면 어떤 사각형인가?`,o:[`직사각형`,`마름모`,`정사각형`,`등변사다리꼴`],a:1,e:R`수직이면 마름모. 길이까지 같아야 정사각형이에요.`},
+{q:R`평행사변형 $ABCD$가 되는 조건이 **아닌** 것은?`,o:[R`$\overline{AB}\parallel\overline{DC},\ \overline{AB}=\overline{DC}$`,R`$\overline{AB}=\overline{DC},\ \overline{AD}=\overline{BC}$`,R`$\overline{AD}\parallel\overline{BC},\ \overline{AB}=\overline{DC}$`,R`$\angle A=\angle C,\ \angle B=\angle D$`],a:2,e:R`평행한 쌍과 길이가 같은 쌍이 다르면 등변사다리꼴일 수 있어요.`},
+{q:R`$\triangle ABC$의 변 $BC$ 위의 점 $D$가 $\overline{BD}:\overline{DC}=2:3$이고 $\triangle ABC$의 넓이가 40 cm²일 때 $\triangle ABD$의 넓이는?`,a:'16',u:'cm²',e:R`높이가 같으므로 $40\times\dfrac25=16$`}]},
+
+{id:'g11',st:'닮음과 피타고라스',g:2,t:'도형의 닮음',pg:'중2 215·221쪽',pre:['g3'],
+key:R`모양은 그대로, 크기만 바뀌어요. 길이가 k배면 넓이는 k²배, 부피는 k³배.`,
+c:[[`닮음`,R`$\triangle ABC\backsim\triangle DEF$이면 대응변의 비(**닮음비**)가 일정하고 대응각의 크기가 같아요. 합동은 닮음비가 1:1인 닮음이에요.`],
+[`삼각형의 닮음 조건`,R`세 쌍의 변의 비가 같다(**SSS**), 두 쌍의 변의 비와 끼인각이 같다(**SAS**), 두 쌍의 각이 같다(**AA**).`],
+[`넓이와 부피의 비`,R`닮음비가 $m:n$이면 넓이의 비 $m^2:n^2$, 부피의 비 $m^3:n^3$.`],
+[`직각삼각형 속의 닮음`,R`$\angle A=90^\circ$, $\overline{AD}\perp\overline{BC}$이면 작은 두 삼각형이 전체와 닮아 $$\overline{AB}^2=\overline{BD}\cdot\overline{BC},\quad \overline{AD}^2=\overline{BD}\cdot\overline{DC}$$`]],
+trap:R`지름이 2배인 피자는 2배가 아니라 **4배** 넓어요.`,
+ex:{q:R`$\triangle ABC$에서 $\overline{AB}=12,\ \overline{AC}=9$이고, $\overline{AB}$ 위의 점 $D$, $\overline{AC}$ 위의 점 $E$가 $\overline{AD}=6,\ \overline{AE}=8$이다. $\overline{BC}=10.5$일 때 $\overline{DE}$를 구하여라.`,s:[R`$\angle A$는 공통. $\overline{AD}:\overline{AC}=6:9=2:3$, $\overline{AE}:\overline{AB}=8:12=2:3$`,R`SAS 닮음으로 $\triangle ADE\backsim\triangle ACB$`,R`$\overline{DE}:10.5=2:3$`],a:R`7`},
+q:[{q:R`닮음비가 $2:5$인 두 정사각뿔의 부피의 비는?`,o:[R`$2:5$`,R`$4:25$`,R`$6:15$`,R`$8:125$`],a:3,e:R`$2^3:5^3$`},
+{q:R`닮은 두 삼각형의 넓이의 비가 $9:16$이고 작은 쪽의 한 변이 12 cm일 때 대응하는 큰 쪽의 변은?`,a:'16',u:'cm',e:R`닮음비는 $3:4$이므로 $12\times\dfrac43=16$`},
+{q:R`$\angle A=90^\circ$인 $\triangle ABC$에서 $\overline{AD}\perp\overline{BC}$, $\overline{BD}=4,\ \overline{DC}=9$일 때 $\overline{AD}$는?`,a:'6',e:R`$\overline{AD}^2=4\times9=36$`}]},
+
+{id:'g12',st:'닮음과 피타고라스',g:2,t:'평행선과 선분의 비, 무게중심',pg:'중2 227·233·237쪽',pre:['g2','g11'],
+key:R`평행선이 보이면 닮음이 숨어 있어요.`,
+c:[[`삼각형과 평행선`,R`$\overline{DE}\parallel\overline{BC}$이면 $$\overline{AD}:\overline{AB}=\overline{AE}:\overline{AC}=\overline{DE}:\overline{BC},\quad \overline{AD}:\overline{DB}=\overline{AE}:\overline{EC}$$`],
+[`중점을 이은 선분`,R`삼각형 두 변의 중점을 이으면 나머지 변과 평행하고 길이는 절반이에요.`],
+[`평행선 사이의 선분`,R`세 개 이상의 평행선이 다른 두 직선과 만나 생기는 선분의 길이의 비는 같아요.`],
+[`무게중심`,R`세 **중선**의 교점 $G$는 각 중선을 꼭짓점 쪽부터 $2:1$로 나눠요. 세 중선은 삼각형을 넓이가 같은 6조각으로 나눠요.`],
+[`각의 이등분선`,R`$\angle A$의 이등분선이 $\overline{BC}$와 만나는 점 $D$에 대해 $\overline{AB}:\overline{AC}=\overline{BD}:\overline{CD}$.`]],
+trap:R`$\overline{DE}:\overline{BC}$는 $\overline{AD}:\overline{DB}$가 아니라 $\overline{AD}:\overline{AB}$와 같아요.`,
+ex:{q:R`$\triangle ABC$에서 $\overline{DE}\parallel\overline{BC}$이고 $\overline{AD}=6,\ \overline{DB}=3,\ \overline{BC}=12$일 때 $\overline{DE}$를 구하여라.`,s:[R`$\overline{AB}=6+3=9$`,R`$\overline{DE}:12=6:9$`],a:R`8`},
+q:[{q:R`$\triangle ABC$의 중선 $\overline{AD}$가 15 cm이고 $G$가 무게중심일 때 $\overline{AG}$는?`,a:'10',u:'cm',e:R`$15\times\dfrac23$`},
+{q:R`$\overline{AB},\overline{AC}$의 중점이 $M,N$이고 $\overline{MN}=7$ cm일 때 $\overline{BC}$는?`,a:'14',u:'cm',e:R`중점을 이은 선분은 절반.`},
+{q:R`넓이가 54 cm²인 $\triangle ABC$의 무게중심이 $G$일 때 $\triangle GBC$의 넓이는?`,a:'18',u:'cm²',e:R`여섯 조각 중 두 조각이므로 $\dfrac13$.`}]},
+
+{id:'g13',st:'닮음과 피타고라스',g:2,t:'피타고라스 정리',pg:'중2 201쪽',pre:['g11'],
+key:R`직각이 있으면 길이가 제곱으로 이어져요. 도형을 수로 바꾸는 가장 강력한 다리.`,
+c:[[`정리`,R`직각을 낀 두 변이 $a,b$, 빗변이 $c$이면 $$a^2+b^2=c^2$$`],
+[`왜 성립할까`,R`한 변이 $a+b$인 정사각형 안에 합동인 직각삼각형 4개를 놓으면 가운데 한 변이 $c$인 정사각형이 남아요. $(a+b)^2-4\times\dfrac12ab=a^2+b^2=c^2$`],
+[`거꾸로도 성립`,R`가장 긴 변이 $c$이고 $a^2+b^2=c^2$이면 $c$의 대각이 직각인 직각삼각형이에요. (3, 4, 5), (5, 12, 13), (8, 15, 17)이 대표적.`],
+[`활용`,R`직사각형의 대각선 $\sqrt{a^2+b^2}$, 정사각형의 대각선 $\sqrt2a$, 정삼각형의 높이 $\dfrac{\sqrt3}2a$와 넓이 $\dfrac{\sqrt3}4a^2$. (√ 표현은 중3에서 배워요.)`]],
+trap:R`$c$는 반드시 **빗변**이에요. 빗변을 알 때 다른 변은 더하지 말고 빼요: $a^2=c^2-b^2$.`,
+ex:{q:R`길이 13 m인 사다리를 벽에서 5 m 떨어진 곳에 세웠다. 사다리가 닿는 높이를 구하여라.`,s:[R`빗변 13, 한 변 5`,R`$h^2=13^2-5^2=169-25=144$`],a:R`12 m`},
+q:[{q:R`직각을 낀 두 변이 8 cm, 15 cm인 직각삼각형의 빗변은?`,a:'17',u:'cm',e:R`$64+225=289=17^2$`},
+{q:R`직각삼각형인 것은?`,o:[`4, 5, 6`,`5, 7, 9`,`7, 24, 25`,`6, 7, 8`],a:2,e:R`$49+576=625=25^2$`},
+{q:R`직각삼각형의 직각을 낀 두 변 위에 그린 정사각형의 넓이가 각각 20 cm², 16 cm²이다. 빗변의 길이는?`,a:'6',u:'cm',e:R`빗변 위의 정사각형 넓이 36, 한 변 6.`}]},
+
+{id:'g14',st:'삼각비',g:3,t:'삼각비',pg:'중3 135·139쪽',pre:['g11','g13'],
+key:R`예각 하나가 정해지면 직각삼각형은 크기와 관계없이 변의 비가 정해져요. 그 비에 붙인 이름이에요.`,
+c:[[`뜻`,R`$\angle C=90^\circ$일 때 $$\sin A=\frac{\text{높이}}{\text{빗변}},\quad \cos A=\frac{\text{밑변}}{\text{빗변}},\quad \tan A=\frac{\text{높이}}{\text{밑변}}$$ 닮은 직각삼각형은 비가 같으므로 각에만 달려 있어요.`],
+[`특수한 각`,R`$$\begin{array}{c|ccc}&30^\circ&45^\circ&60^\circ\\\hline\sin&\frac12&\frac{\sqrt2}2&\frac{\sqrt3}2\\\cos&\frac{\sqrt3}2&\frac{\sqrt2}2&\frac12\\\tan&\frac{\sqrt3}3&1&\sqrt3\end{array}$$ 정사각형과 정삼각형을 반으로 자르면 나와요.`],
+[`각이 커지면`,R`0°에서 90°로 갈 때 $\sin$은 0→1로 증가, $\cos$은 1→0으로 감소, $\tan$은 0에서 한없이 증가. $\tan90^\circ$는 정할 수 없어요.`],
+[`[심화] 서로의 관계`,R`$\sin A=\cos(90^\circ-A)$, $\ \tan A=\dfrac{\sin A}{\cos A}$, $\ \sin^2A+\cos^2A=1$`]],
+trap:R`‘높이’와 ‘밑변’은 기준각에 따라 바뀌어요. 기준각이 마주 보는 변이 높이에요.`,
+ex:{q:R`$\angle C=90^\circ$이고 $\sin A=\dfrac35$일 때 $\cos A$와 $\tan A$를 구하여라.`,s:[R`빗변 5, 높이 3인 삼각형을 그려요.`,R`밑변 $\sqrt{5^2-3^2}=4$`],a:R`$\cos A=\dfrac45,\ \tan A=\dfrac34$`},
+q:[{q:R`$\sin30^\circ+\tan45^\circ\times\cos60^\circ$의 값은?`,a:'1',e:R`$\dfrac12+1\times\dfrac12$`},
+{q:R`$0^\circ<A<90^\circ$이고 $\tan A=\sqrt3$일 때 $A$의 크기는?`,a:'60',u:'°',e:R`정삼각형의 반쪽에서 높이:밑변 $=\sqrt3:1$`},
+{q:R`값이 가장 큰 것은?`,o:[R`$\sin20^\circ$`,R`$\cos20^\circ$`,R`$\tan50^\circ$`,R`$\sin80^\circ$`],a:2,e:R`$\tan50^\circ>\tan45^\circ=1$이고 나머지는 모두 1보다 작아요.`}]},
+
+{id:'g15',st:'삼각비',g:3,t:'삼각비의 활용',pg:'중3 150쪽',pre:['g14'],
+key:R`각과 길이 하나만 재면 올라가 보지 않아도 높이를 알아요.`,
+c:[[`변의 길이`,R`빗변 $c$와 각 $A$를 알면 높이 $c\sin A$, 밑변 $c\cos A$. 밑변 $b$를 알면 높이 $b\tan A$.`],
+[`일반 삼각형`,R`수선을 그어 직각삼각형 두 개로 나눠요. 특수한 각이 잘리지 않게 그어요.`],
+[`삼각형의 넓이`,R`두 변 $a,b$와 끼인각 $C$(예각)를 알면 $$S=\frac12ab\sin C$$ 둔각이면 $\sin(180^\circ-C)$를 써요.`],
+[`사각형의 넓이`,R`평행사변형은 $ab\sin C$. 두 대각선이 $a,b$이고 이루는 각이 $x$인 사각형은 $\dfrac12ab\sin x$.`]],
+trap:R`건물의 높이를 잴 때 눈높이를 더하는 것을 잊지 않아요.`,
+ex:{q:R`나무에서 12 m 떨어진 곳에서 꼭대기를 올려다본 각이 $30^\circ$이고 눈높이는 1.6 m이다. 나무의 높이를 구하여라. ($\sqrt3\fallingdotseq1.73$)`,s:[R`눈높이 위로 $12\tan30^\circ=12\times\dfrac{\sqrt3}3=4\sqrt3$`,R`$4\times1.73=6.92$`,R`$6.92+1.6$`],a:R`약 8.52 m`},
+q:[{q:R`두 변이 8 cm, 5 cm이고 끼인각이 $30^\circ$인 삼각형의 넓이는?`,a:'10',u:'cm²',e:R`$\dfrac12\times8\times5\times\dfrac12=10$`},
+{q:R`이웃한 두 변이 6 cm, 10 cm이고 끼인각이 $45^\circ$인 평행사변형의 넓이는?`,o:[R`$15\sqrt2$ cm²`,R`$30\sqrt2$ cm²`,R`$30$ cm²`,R`$60\sqrt2$ cm²`],a:1,e:R`$6\times10\times\dfrac{\sqrt2}2=30\sqrt2$. 삼각형 넓이의 두 배예요.`},
+{q:R`경사각 $30^\circ$인 비탈길을 200 m 올라갔을 때 높아진 높이는?`,a:'100',u:'m',e:R`$200\sin30^\circ$. 걸은 거리가 빗변이에요.`}]},
+
+{id:'g16',st:'원의 성질',g:3,t:'원과 직선',pg:'중3 171·175쪽',pre:['g8','g13'],
+key:R`중심에서 현에 수선을 내리고, 접점에는 반지름을 그어요. 직각삼각형이 생기면 끝난 것이에요.`,
+c:[[`현의 수직이등분선`,R`원의 중심에서 현에 내린 수선은 현을 이등분해요. 거꾸로 현의 수직이등분선은 중심을 지나요.`],
+[`현의 길이`,R`중심에서 같은 거리에 있는 두 현은 길이가 같고, 길이가 같은 두 현은 중심에서 같은 거리에 있어요.`],
+[`접선`,R`접선은 접점을 지나는 반지름에 **수직**. 원 밖의 한 점에서 그은 두 접선의 길이는 같아요.`],
+[`원에 외접하는 사각형`,R`네 변이 모두 원에 접하면 $\overline{AB}+\overline{CD}=\overline{AD}+\overline{BC}$.`]],
+trap:R`중심에서 현까지의 거리를 쓸 때 직각삼각형의 한 변은 현의 **절반**이에요.`,
+ex:{q:R`반지름 10 cm인 원의 중심에서 6 cm 떨어진 현의 길이를 구하여라.`,s:[R`현의 절반을 $x$라 하면 $x^2=10^2-6^2=64$`,R`$x=8$, 현은 두 배`],a:R`16 cm`},
+q:[{q:R`원 밖의 점 $P$에서 원에 그은 접선의 길이가 12 cm, 원의 반지름이 5 cm일 때 $P$에서 중심까지의 거리는?`,a:'13',u:'cm',e:R`접점에서 직각: $12^2+5^2=169$`},
+{q:R`원에 외접하는 사각형 $ABCD$에서 $\overline{AB}=7,\ \overline{BC}=10,\ \overline{CD}=9$일 때 $\overline{AD}$는?`,a:'6',e:R`$7+9=10+\overline{AD}$`},
+{q:R`점 $P$에서 원 $O$에 그은 두 접선의 접점이 $A,B$이고 $\angle APB=50^\circ$일 때 $\angle AOB$는?`,a:'130',u:'°',e:R`사각형 $APBO$에서 두 각이 90°이므로 $180-50$`}]},
+
+{id:'g17',st:'원의 성질',g:3,t:'원주각',pg:'중3 183·190쪽',pre:['g5','g8','g16'],
+key:R`같은 호를 바라보면 원 위 어디에 서 있든 각은 같아요. 중심에서 본 각의 절반이에요.`,
+c:[[`원주각과 중심각`,R`한 호에 대한 원주각은 중심각의 $\dfrac12$. 따라서 같은 호에 대한 원주각은 모두 같아요.`],
+[`반원`,R`지름에 대한 원주각은 $90^\circ$. 지름이 보이면 직각을 떠올려요.`],
+[`호와 원주각`,R`한 원에서 호의 길이는 원주각의 크기에 정비례해요.`],
+[`원에 내접하는 사각형`,R`마주 보는 두 각의 합은 $180^\circ$. 한 외각은 그 안쪽 맞은편 각과 같아요.`],
+[`접선과 현이 이루는 각`,R`그 각 안에 있는 호에 대한 원주각과 같아요.`],
+[`[심화] 원과 비례`,R`두 현(또는 연장선)이 $P$에서 만나면 $\overline{PA}\cdot\overline{PB}=\overline{PC}\cdot\overline{PD}$. 중3 교과서에는 없지만 알아 두면 편해요.`]],
+trap:R`원주각이 어느 호를 바라보는지 먼저 표시해요. 반대쪽 호를 바라보면 합이 180°가 되는 다른 각이에요.`,
+ex:{q:R`원에 내접하는 사각형 $ABCD$에서 $\angle A=2x^\circ,\ \angle C=(3x-20)^\circ$일 때 $\angle A$를 구하여라.`,s:[R`$2x+3x-20=180$`,R`$5x=200$, $x=40$`],a:R`$80^\circ$`},
+q:[{q:R`한 호에 대한 중심각이 $140^\circ$일 때 원주각의 크기는?`,a:'70',u:'°',e:R`절반.`},
+{q:R`$\overline{AB}$가 원의 지름이고 원 위의 점 $C$에 대해 $\angle CAB=35^\circ$일 때 $\angle ABC$는?`,a:'55',u:'°',e:R`$\angle ACB=90^\circ$이므로 $90-35$`},
+{q:R`한 원에서 원주각 $20^\circ$에 대한 호의 길이가 4 cm일 때 원주각 $50^\circ$에 대한 호의 길이는?`,a:'10',u:'cm',e:R`$4\times\dfrac{50}{20}=10$`}]}
+];
+/* 두 축이 만나는 곳: [수, 도형, 이유] */
+const B=[
+['n6','g4',R`‘$n$각형’처럼 정하지 않은 수를 문자로 두면 대각선과 내각의 규칙이 식 하나가 돼요.`],
+['n11','g3',R`삼각형이 만들어지는 조건은 그대로 부등식이에요.`],
+['n7','g7',R`넓이의 $r^2$과 부피의 $r^3$은 지수의 뜻을 눈으로 보여 줘요.`],
+['n14','g5',R`호의 길이와 넓이는 중심각에 정비례해요. 비율로 푸는 까닭이에요.`],
+['n10','g11',R`닮은 도형에서 모르는 길이는 비례식, 곧 일차방정식으로 구해요.`],
+['n8','g13',R`피타고라스 정리의 증명은 $(a+b)^2$의 전개 그 자체예요.`],
+['n4','g13',R`한 변이 1인 정사각형의 대각선에서 $\sqrt2$가 태어나요.`],
+['n15','g14',R`직선의 기울기는 $x$축과 이루는 각의 $\tan$ 값이에요.`],
+['n5','g14',R`$\dfrac1{\sqrt3}=\dfrac{\sqrt3}3$처럼 특수한 각의 값에는 유리화가 필요해요.`],
+['n13','g16',R`직각삼각형의 길이를 $x$로 두면 이차방정식이 나와요.`]];
+/* 단원마다 [궁금한 질문, 답, 고등학교에서는] */
+const H={
+n1:[R`어떤 매미는 꼭 13년이나 17년마다 땅 위로 올라와요. 왜 하필 13과 17일까요?`,R`둘 다 소수예요. 주기가 소수면 2년, 3년, 4년 주기로 늘어나는 천적과 만나는 해가 드물어져요. 이것이 살아남는 데 유리했다는 가설이 있어요.`,R`공통수학1에서 식을 식으로 나누고 인수로 쪼갤 때 같은 생각을 다시 써요.`],
+n2:[R`지하 3층에서 엘리베이터로 5층만큼 올라가면 몇 층일까요?`,R`3층이에요. $-3+5=2$라서 2층일 것 같지만, 건물에는 0층이 없어요. 수직선에 0이 있다는 게 얼마나 편한지 보여 주는 예예요.`,R`공통수학1에서는 제곱하면 음수가 되는 새로운 수, 허수까지 만나요.`],
+n3:[R`$0.999\cdots$와 1 중 어느 쪽이 더 클까요?`,R`똑같아요. $x=0.999\cdots$라 하면 $10x-x=9$, 그래서 $x=1$이에요. 이 단원의 방법 그대로예요.`,R`‘한없이 가까워진다’는 생각은 나중에 미적분의 극한으로 이어져요.`],
+n4:[R`A4 용지는 반으로 잘라도 모양이 그대로예요. 긴 변은 짧은 변의 몇 배일까요?`,R`$\sqrt2$배예요. $297\div210\fallingdotseq1.414$. 반으로 잘라도 비율이 같으려면 이 수밖에 없어요.`,R`공통수학2의 무리함수 $y=\sqrt x$가 여기서 출발해요.`],
+n5:[R`복사기에서 A4를 A3로 키울 때 배율은 왜 200%가 아니라 141%일까요?`,R`넓이가 2배면 길이는 $\sqrt2\fallingdotseq1.41$배예요. 두 번 확대하면 $\sqrt2\times\sqrt2=2$배가 돼요.`,R`공통수학1의 복소수 계산도 근호 계산과 똑같은 방식으로 해요.`],
+n6:[R`좋아하는 수를 떠올려 봐요. 2배 하고, 6을 더하고, 반으로 나누고, 처음 수를 빼면? 답은 3이죠?`,R`어떤 수든 $\dfrac{2x+6}{2}-x=3$이에요. 문자는 ‘모든 수를 한 번에’ 다루는 도구예요.`,R`고등학교 수학의 거의 모든 문장이 문자로 쓰여 있어요. 여기가 읽기 연습이에요.`],
+n7:[R`두께 0.1 mm인 종이를 42번 접을 수 있다면 얼마나 두꺼워질까요?`,R`$0.1\times2^{42}$ mm는 약 44만 km로, 달까지의 거리(약 38만 km)를 넘어요.`,R`대수 과목에서는 지수가 자연수를 벗어나 분수와 음수까지 넓어져요.`],
+n8:[R`$99^2$을 3초 안에 암산할 수 있을까요?`,R`$(100-1)^2=10000-200+1=9801$. 공식은 외우는 것이 아니라 계산을 줄이려고 쓰는 거예요.`,R`공통수학1 첫 단원 ‘다항식’에서 세제곱 공식으로 넓어져요.`],
+n9:[R`9991은 소수일까요?`,R`아니에요. $100^2-3^2=(100+3)(100-3)=103\times97$이에요. 인수분해를 알면 나눠 보지 않아도 보여요.`,R`공통수학1에서 더 높은 차수의 식을 인수분해해요. 고1 1학기의 기본기예요.`],
+n10:[R`고대 수학자 디오판토스는 일생의 $\frac16$이 소년, $\frac1{12}$ 뒤에 수염이 나고, $\frac17$ 뒤에 결혼, 5년 뒤에 아들을 얻었대요. 아들은 아버지의 절반만큼 살았고, 그는 4년 뒤 세상을 떠났어요. 몇 살까지 살았을까요?`,R`84살이에요. $\frac x6+\frac x{12}+\frac x7+5+\frac x2+4=x$를 풀면 돼요. 오래 전해 오는 수수께끼예요.`,R`공통수학1의 여러 가지 방정식도 결국 마지막에는 일차방정식으로 끝나요.`],
+n11:[R`30명부터 20% 할인되는 단체표가 있어요. 25명이 가는데 30장을 사는 게 이득일까요?`,R`이득이에요. $30\times0.8=24$장 값이라 25장 값보다 싸요. ‘몇 명부터 이득인가’가 바로 부등식이에요.`,R`공통수학1에서 이차부등식과 연립부등식을 배워요.`],
+n12:[R`커피 2잔과 케이크 1개는 14000원, 커피 1잔과 케이크 1개는 10000원이에요. 커피는 얼마일까요?`,R`두 주문을 빼면 커피 1잔만 남으니 4000원, 케이크는 6000원. 방금 가감법을 썼어요.`,R`공통수학1에서 이차식이 섞인 연립방정식으로 이어져요.`],
+n13:[R`황금비 $1.618\cdots$은 어떤 방정식의 답일까요?`,R`$x^2=x+1$이에요. 근의 공식으로 풀면 $x=\dfrac{1+\sqrt5}2$가 나와요.`,R`공통수학1의 중심이에요. 근의 개수를 가르는 $b^2-4ac$와 근과 계수의 관계를 계속 써요.`],
+n14:[R`번개가 치고 3초 뒤에 천둥이 들렸어요. 번개는 얼마나 멀리서 쳤을까요?`,R`소리는 1초에 약 340 m를 가니 $340\times3=1020$, 약 1 km예요. 시간과 거리가 정비례해요.`,R`반비례 그래프는 공통수학2에서 유리함수로 이름을 바꿔 다시 나와요.`],
+n15:[R`미국 날씨 앱에 100도라고 떠 있어요. 섭씨로 몇 도일까요?`,R`약 38 ℃예요. 화씨 $y$와 섭씨 $x$는 $y=1.8x+32$라는 일차함수로 이어져 있어요.`,R`공통수학2 ‘도형의 방정식’에서 직선을 식으로 자유롭게 다뤄요.`],
+n16:[R`요금제 A는 기본 2만 원에 1 GB당 2천 원, B는 기본 3만 원에 1 GB당 1천 원이에요. 언제부터 B가 쌀까요?`,R`10 GB를 넘으면 B가 싸요. 두 직선이 만나는 점 $(10,\,4\text{만})$이 갈림길이에요.`,R`공통수학2에서 두 직선의 평행과 수직, 점과 직선 사이의 거리로 이어져요.`],
+n17:[R`위성 안테나는 왜 접시처럼 오목할까요?`,R`단면이 포물선이기 때문이에요. 축과 나란히 들어온 전파가 반사되어 한 점(초점)으로 모여요. 던진 공이 그리는 길도 포물선에 가까워요.`,R`공통수학1에서 이차방정식·이차부등식과 한 그림으로 묶여요. 가장 자주 쓰게 될 그래프예요.`],
+n18:[R`10명의 용돈 평균이 15만 원이래요. 그럼 대부분 15만 원쯤 받을까요?`,R`9명이 5만 원, 1명이 105만 원이어도 평균은 15만 원이에요. 중앙값은 5만 원이고요.`,R`확률과 통계 과목에서 평균은 ‘기댓값’으로 넓어져요.`],
+n19:[R`23명이 모이면 생일이 같은 두 사람이 있을 확률은 얼마나 될까요?`,R`약 51%예요. ‘모두 다를 확률’을 1에서 빼면 구할 수 있어요. 여사건의 힘이에요.`,R`공통수학1 ‘경우의 수’에서 줄 세우기와 뽑기가 순열과 조합이라는 이름을 얻어요.`],
+n20:[R`아이스크림이 많이 팔리는 날 물놀이 사고도 늘어요. 아이스크림이 원인일까요?`,R`아니에요. 더운 날씨가 둘 다 늘린 거예요. 함께 변한다고 원인인 것은 아니에요.`,R`확률과 통계 과목에서 표준편차로 자료 전체의 모습을 짐작해요.`],
+g1:[R`다리가 네 개인 의자는 흔들리는데, 세 개인 의자는 왜 안 흔들릴까요?`,R`한 직선 위에 있지 않은 세 점은 평면을 딱 하나 정하기 때문이에요. 네 번째 점은 그 평면을 벗어날 수 있어요.`,R`기하 과목에서 공간 속 직선과 평면을 본격적으로 다뤄요.`],
+g2:[R`2200여 년 전, 막대 그림자만으로 지구 둘레를 잰 사람이 있어요. 어떻게 했을까요?`,R`에라토스테네스예요. 햇빛이 평행하다고 보면 엇각이 같아서, 그림자의 각 약 $7.2^\circ$가 두 도시 사이의 중심각이 돼요. 전체는 그 거리의 50배예요.`,R`평행을 각이 아니라 기울기로 말하는 법을 공통수학2에서 배워요.`],
+g3:[R`철교나 송전탑에는 왜 삼각형이 많을까요?`,R`세 변의 길이가 정해지면 모양도 하나로 정해져서(SSS) 찌그러지지 않아요. 사각형은 변의 길이가 그대로여도 옆으로 기울어요.`,R`공통수학2 ‘명제’에서 조건과 증명을 쓰는 법을 정식으로 배워요. 합동 증명이 좋은 연습이에요.`],
+g4:[R`벌집은 왜 오각형이 아니라 육각형일까요?`,R`정육각형의 한 내각은 $120^\circ$라 세 개가 모이면 딱 $360^\circ$예요. 정오각형은 $108^\circ$라 틈이 생겨요. 한 종류로 빈틈없이 깔리는 정다각형은 삼각형, 사각형, 육각형뿐이에요.`,R`대각선의 개수는 공통수학1에서 조합으로 다시 세어 봐요.`],
+g5:[R`지름 30 cm 피자 한 판과 지름 20 cm 피자 두 판, 어느 쪽이 더 많을까요?`,R`한 판이에요. $225\pi$와 $200\pi$. 넓이는 반지름의 제곱으로 커져요.`,R`대수 과목에서 각을 호의 길이로 재는 새 단위 ‘라디안’을 만나요.`],
+g6:[R`축구공(깎은 정이십면체 모양)에는 오각형이 12개, 육각형이 20개 있어요. 꼭짓점은 몇 개일까요?`,R`60개예요. 한 꼭짓점에 면이 3개씩 모이니 $(12\times5+20\times6)\div3=60$. 모서리는 90개라 $60-90+32=2$도 맞아요.`,R`기하 과목에서 입체를 평면에 비춘 그림자를 계산해요.`],
+g7:[R`높이가 지름과 같은 콘에 아이스크림을 평평하게 채웠어요. 입구와 반지름이 같은 공 모양 한 스쿱과 비교하면?`,R`공 모양이 정확히 2배예요. (원뿔):(구):(원기둥)=1:2:3이거든요.`,R`이 부피 공식들이 왜 성립하는지는 나중에 적분으로 직접 확인할 수 있어요.`],
+g8:[R`종이를 반으로 접고, 접힌 쪽 귀퉁이를 비스듬히 한 번 잘라 내요. 잘라 낸 조각을 펼치면 어떤 모양일까요?`,R`언제나 이등변삼각형이에요. 접은 선이 꼭지각도 밑변도 반으로 나눠요.`,R`‘반으로 접으면 겹친다’는 생각은 공통수학2에서 대칭이동이 돼요.`],
+g9:[R`세 친구의 집에서 똑같이 먼 곳에서 만나고 싶어요. 그 점을 어떻게 찾을까요?`,R`세 집을 이은 삼각형의 외심이에요. 두 변의 수직이등분선만 그으면 찾을 수 있어요(세 집이 한 직선 위에 있지 않을 때).`,R`공통수학2에서는 좌표와 거리 공식으로 이 점을 계산해요.`],
+g10:[R`펼치면 계단처럼 올라오는 공구함, 칸은 왜 기울지 않을까요?`,R`연결 막대와 칸이 평행사변형을 이루기 때문이에요. 모양이 변해도 마주 보는 변은 늘 평행해요.`,R`기하 과목의 벡터 덧셈이 바로 평행사변형으로 그려져요.`],
+g11:[R`키가 2배인 거인이 우리와 똑같은 체형이라면 잘 걸을 수 있을까요?`,R`어려워요. 몸무게는 $2^3=8$배인데 뼈의 단면은 $2^2=4$배라 뼈가 받는 부담이 2배예요. 코끼리 다리가 굵은 까닭이기도 해요.`,R`공통수학2에서 선분을 나누는 점(내분점)을 닮음으로 구해요.`],
+g12:[R`자의 눈금을 쓰지 않고 줄 공책만으로 종이띠를 정확히 3등분할 수 있을까요?`,R`띠를 비스듬히 놓아 양 끝을 네 줄 중 첫 줄과 마지막 줄에 맞추면, 가운데 두 줄이 3등분점이에요. 평행선 사이의 비가 같으니까요.`,R`무게중심의 좌표를 공통수학2에서 공식 한 줄로 구해요.`],
+g13:[R`55인치 TV의 가로는 몇 cm쯤 될까요?`,R`약 122 cm예요. 인치는 대각선 길이(약 140 cm)이고, 화면은 16:9니까 피타고라스 정리로 가로와 세로를 알 수 있어요.`,R`공통수학2의 두 점 사이의 거리와 원의 방정식이 모두 이 정리예요.`],
+g14:[R`도로 표지판의 ‘경사 10%’는 몇 도일까요?`,R`약 $5.7^\circ$예요. 수평으로 100 m 갈 때 10 m 올라간다는 뜻이라 $\tan A=0.1$이거든요. 생각보다 완만하죠?`,R`대수 과목에서 90°를 넘는 각까지 넓어지면 삼각함수가 돼요. 물결 모양 그래프가 나와요.`],
+g15:[R`각도기와 발걸음만으로 탑의 높이를 잴 수 있을까요?`,R`꼭대기가 $45^\circ$로 올려다보이는 곳까지 걸어가요. $\tan45^\circ=1$이라 탑까지의 거리에 눈높이를 더하면 탑의 높이예요.`,R`대수 과목의 사인법칙과 코사인법칙이 이 단원의 확장판이에요.`],
+g16:[R`깨진 접시 조각 하나로 원래 접시의 크기를 알 수 있을까요?`,R`알 수 있어요. 가장자리에 현을 두 개 긋고 각각의 수직이등분선을 그리면 만나는 점이 접시의 중심이에요.`,R`공통수학2 ‘원의 방정식’에서 중심과 직선 사이의 거리로 접선을 구해요.`],
+g17:[R`공연장에서 무대가 똑같은 각도로 보이는 자리들을 이으면 어떤 모양일까요?`,R`원의 일부예요. 무대의 양 끝을 지나는 원 위에서는 어디에 앉아도 원주각이 같아요.`,R`대수 과목의 사인법칙은 ‘같은 호의 원주각은 같다’로 증명해요.`]};
+/* 고1 준비 길 */
+const P=[['공통수학1로 가는 길','다항식, 방정식과 부등식, 경우의 수',['n8','n9','n5','n13','n17','n19']],['공통수학2로 가는 길','도형의 방정식, 함수와 그래프',['n15','n16','g13','g16']]],PA=P.flatMap(p=>p[2]);
+/* ───────── 그림 도구: 좌표는 360×260 기준 ───────── */
+const rad=d=>d*Math.PI/180, r2=x=>+x.toFixed(2), r1=x=>+x.toFixed(1);
+const ln=(a,b,c,d,k='k')=>`<line x1="${r2(a)}" y1="${r2(b)}" x2="${r2(c)}" y2="${r2(d)}" class="${k}"/>`;
+const pg=(p,k='af')=>`<polygon points="${p.map(q=>q.map(r2).join()).join(' ')}" class="${k}"/>`;
+const ci=(x,y,r,k='k')=>`<circle cx="${r2(x)}" cy="${r2(y)}" r="${r2(r)}" class="${k}"/>`;
+const el=(x,y,a,b,k='k')=>`<ellipse cx="${r2(x)}" cy="${r2(y)}" rx="${r2(a)}" ry="${r2(b)}" class="${k}"/>`;
+const bx=(x,y,w,h,k='af')=>`<rect x="${r2(x)}" y="${r2(y)}" width="${r2(Math.max(0,w))}" height="${r2(Math.max(0,h))}" class="${k}"/>`;
+const tx=(x,y,s,k='t',an='middle')=>`<text x="${r2(x)}" y="${r2(y)}" class="${k}" text-anchor="${an}">${s}</text>`;
+const pt=(cx,cy,r,d)=>[cx+r*Math.cos(rad(d)),cy-r*Math.sin(rad(d))];
+/* 각 표시: d1에서 d2까지 반시계 방향 */
+const arc=(cx,cy,r,d1,d2,k='a')=>{const a=pt(cx,cy,r,d1),b=pt(cx,cy,r,d2);return `<path d="M${a.map(r2)} A${r} ${r} 0 ${d2-d1>180?1:0} 0 ${b.map(r2)}" class="${k}"/>`};
+const sect=(cx,cy,r,d1,d2,k='af')=>{const a=pt(cx,cy,r,d1),b=pt(cx,cy,r,d2);return `<path d="M${cx} ${cy} L${a.map(r2)} A${r} ${r} 0 ${d2-d1>180?1:0} 0 ${b.map(r2)} Z" class="${k}"/>`};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const fac=n=>{const f={};for(let p=2;n>1;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}return f};
+const facT=n=>Object.entries(fac(n)).map(([p,e])=>e>1?`${p}^{${e}}`:p).join('\\times ')||'1';
+const frac=(a,b)=>{if(b<0){a=-a;b=-b}const g=gcd(Math.abs(a),b)||1;a/=g;b/=g;return b===1?`${a}`:`${a<0?'-':''}\\dfrac{${Math.abs(a)}}{${b}}`};
+const sg=(n,first)=>n<0?`-${-n}`:first?`${n}`:`+${n}`;
+const co=(n,v)=>n===1?v:n===-1?'-'+v:n+v;
+/* 좌표평면: 한 칸 u px, 원점 (180,130) */
+const PX=180,PY=130;
+const plane=(u=20)=>{let s='';for(let i=-Math.floor(170/u);i<=170/u;i++)s+=ln(PX+i*u,8,PX+i*u,252,'gr');for(let j=-Math.floor(120/u);j<=120/u;j++)s+=ln(8,PY+j*u,352,PY+j*u,'gr');
+return s+ln(6,PY,354,PY)+ln(PX,6,PX,254)+tx(350,PY-6,'x','ti')+tx(PX+10,16,'y','ti')+tx(PX-8,PY+15,'O','ti')};
+const curve=(f,u=20,k='a')=>{let d='',on=0;for(let p=8;p<=352;p+=1){const y=PY-f((p-PX)/u)*u;if(y>4&&y<256&&isFinite(y)){d+=(on?'L':'M')+p+' '+r2(y);on=1}else on=0}return `<path d="${d||'M0 0'}" class="${k}"/>`};
+const dot=(x,y,u=20,k='dot')=>ci(PX+x*u,PY-y*u,5,k);
+const S=(k,l,min,max,v,step=1)=>({k,l,min,max,v,step}), O=(k,l,o,v=0)=>({k,l,o,v});
+
+const F={
+n1:{c:[S('a','A',2,120,84),S('b','B',2,120,60)],h:'두 수를 움직여 소인수를 어느 칸에 넣는지 봐요. 겹친 칸을 곱하면 최대공약수, 세 칸을 모두 곱하면 최소공배수.',d:v=>{const A=fac(v.a),B=fac(v.b),l=[],m=[],r=[];new Set([...Object.keys(A),...Object.keys(B)]).forEach(p=>{const x=A[p]||0,y=B[p]||0,c=Math.min(x,y);for(let i=0;i<c;i++)m.push(p);for(let i=c;i<x;i++)l.push(p);for(let i=c;i<y;i++)r.push(p)});
+const put=(a,cx)=>a.map((p,i)=>tx(cx+((i%2)*34-(a.length>1?17:0)),105+Math.floor(i/2)*28,p,'tb')).join('');const g=gcd(v.a,v.b);
+return{s:ci(135,130,100,'af')+ci(225,130,100,'yo')+put(l,80)+put(m,180)+put(r,280)+tx(62,34,'A='+v.a,'ta')+tx(300,34,'B='+v.b,'tb'),r:`$${v.a}=${facT(v.a)},\\ ${v.b}=${facT(v.b)}$ → 최대공약수 **${g}**, 최소공배수 **${v.a*v.b/g}**`}}},
+n2:{c:[S('a','a',-7,7,3),S('b','b',-7,7,-5)],h:'첫 화살표의 끝에서 둘째 화살표가 출발해요. 도착한 곳이 합이에요.',d:v=>{const u=11.5,X=n=>180+n*u,s=v.a+v.b;let t=ln(8,190,352,190);for(let i=-14;i<=14;i++)t+=ln(X(i),i%5?186:182,X(i),i%5?194:198)+(i%5?'':tx(X(i),216,i));
+const ar=(f,g,y,k,c)=>f===g?ci(X(f),y,4,'dot'):ln(X(f),y,X(g),y,k)+pg([[X(g),y],[X(g)-Math.sign(g-f)*9,y-6],[X(g)-Math.sign(g-f)*9,y+6]],c);
+return{s:t+ar(0,v.a,140,'a','as')+tx(X(v.a/2),128,sg(v.a),'ta')+ar(v.a,s,80,'yl','ys')+tx(X(v.a+v.b/2),68,sg(v.b),'tb')+ln(X(v.a),140,X(v.a),80,'d')+ln(X(s),80,X(s),190,'d')+ci(X(s),190,6,'dot')+tx(X(s),240,'합 '+s,'tb'),r:`$(${sg(v.a)})+(${sg(v.b)})=${s}$, 절댓값 $|${v.a}|=${Math.abs(v.a)},\\ |${v.b}|=${Math.abs(v.b)}$`}}},
+n3:{c:[S('p','분자',1,30,1),S('q','분모',2,40,7)],h:'나눗셈에서 같은 나머지가 다시 나오는 순간부터 숫자가 되풀이돼요. 분모의 소인수를 함께 봐요.',d:v=>{const g=gcd(v.p,v.q),p=v.p/g,q=v.q/g;let r=p%q,seen={},ds=[],at=-1;while(r&&!(r in seen)){seen[r]=ds.length;r*=10;ds.push(Math.floor(r/q));r%=q}if(r)at=seen[r];
+const n=ds.length;let s='';ds.forEach((d,i)=>{const w=26,x=26+(i%12)*w,y=70+Math.floor(i/12)*44;const rep=at>=0&&i>=at;s+=bx(x,y,w-3,34,rep?'as2':'yf')+tx(x+11.5,y+23,d,rep?'tw':'tb')});
+return{s:tx(26,46,(Math.floor(p/q))+'.'+(n?' 아래 자릿수':' (정수)'),'tb','start')+s+tx(26,246,at<0?(n?'끝나요: 유한소수':'나누어떨어져요'):`되풀이되는 숫자 ${n-at}개`,'ta','start'),r:`$\\dfrac{${v.p}}{${v.q}}${g>1?`=${q===1?p:`\\dfrac{${p}}{${q}}`}`:''}$, 약분한 분모 $${q}${q>1&&facT(q)!=q?'='+facT(q):''}$ → ${at<0?'2와 5뿐이므로 끝나요':'2, 5가 아닌 소인수가 있어 순환해요'}`}}},
+n4:{c:[S('n','넓이',1,16,2)],h:'넓이가 자연수인 정사각형의 한 변을 수직선으로 내려 봐요. 넓이가 제곱수일 때만 눈금에 딱 떨어져요.',d:v=>{const u=48,w=Math.sqrt(v.n)*u,y=214,x=60,q=Math.sqrt(v.n);let t=ln(20,y,350,y);for(let i=0;i<=6;i++)t+=ln(x+i*u,y-5,x+i*u,y+5)+tx(x+i*u,y+22,i);
+return{s:bx(x,y-w,w,w)+tx(x+w/2,y-w/2+5,'넓이 '+v.n,'ta')+t+ci(x+w,y,6,'dot')+tx(x+w+10,y-12,'√'+v.n,'tb','start'),r:Number.isInteger(q)?`$\\sqrt{${v.n}}=${q}$ (유리수)`:`$\\sqrt{${v.n}}=${q.toFixed(4)}\\cdots$, $${Math.floor(q)}$과 $${Math.ceil(q)}$ 사이의 무리수`}}},
+n5:{c:[S('n','n',2,200,72)],h:'n의 소인수를 두 개씩 짝지으면 한 쌍마다 하나가 근호 밖으로 나와요.',d:v=>{const f=fac(v.n);let o=1,i=1,s='',x=20,y=70;Object.entries(f).forEach(([p,e])=>{for(let k=0;k<e;k+=2){const two=k+1<e,w=two?70:34;if(x+w>345){x=20;y+=52}s+=bx(x,y,w,40,two?'af':'yf')+tx(x+17,y+26,p,'tb')+(two?tx(x+53,y+26,p,'tb'):'');x+=w+8;if(two)o*=+p;else i*=+p}});
+return{s:tx(20,44,`${v.n}의 소인수`,'t','start')+s+tx(180,216,`√${v.n} = ${i===1?o:(o>1?o:'')+'√'+i}`,'th'),r:`$${v.n}=${facT(v.n)}$ → $\\sqrt{${v.n}}=${i===1?o:(o>1?o:'')+`\\sqrt{${i}}`}$`}}},
+n6:{c:[S('a','x의 계수 a',1,5,2),S('b','상수항 b',0,6,3),S('x','x의 값',1,8,4)],h:'막대 x개가 늘고 줄 때 식의 값이 어떻게 달라지는지 봐요. 상수항은 x와 관계없이 그대로예요.',d:v=>{const t=v.a*v.x+v.b,u=Math.min(16,320/t);let s='';for(let i=0;i<v.a;i++)s+=bx(20+i*v.x*u,80,v.x*u-2,50)+tx(20+(i+.5)*v.x*u,111,'x','ta');for(let i=0;i<v.b;i++)s+=bx(20+(v.a*v.x+i)*u,80,u-1,50,'ys');
+return{s:s+ln(20,156,20+t*u,156)+ln(20,150,20,162)+ln(20+t*u,150,20+t*u,162)+tx(20+t*u/2,184,'전체 '+t,'tb')+tx(20,54,`${v.a>1?v.a:''}x${v.b?' + '+v.b:''}`,'th','start'),r:`$${co(v.a,'x')}${v.b?sg(v.b):''}$에 $x=${v.x}$를 넣으면 $${v.a}\\times${v.x}${v.b?sg(v.b):''}=${t}$`}}},
+n7:{c:[S('m','m',1,6,5),S('n','n',1,6,2),O('o','계산',['곱셈','나눗셈','거듭제곱'])],h:'a를 한 칸으로 그렸어요. 칸을 세면 지수가 나와요.',d:v=>{const w=26;let s='',r;const cell=(x,y,k='af',t='ta')=>bx(x,y,w-3,w-3,k)+tx(x+11.5,y+17,'a',t);
+if(v.o===0){for(let i=0;i<v.m;i++)s+=cell(22+i*w,70);for(let i=0;i<v.n;i++)s+=cell(22+i*w,130,'yf','tb');s+=tx(200,88,`${v.m}개`,'t','start')+tx(200,148,`${v.n}개`,'t','start')+tx(22,206,`모두 ${v.m+v.n}개를 곱해요`,'tb','start');r=`$a^{${v.m}}\\times a^{${v.n}}=a^{${v.m+v.n}}$`}
+else if(v.o===1){const c=Math.min(v.m,v.n);for(let i=0;i<v.m;i++)s+=cell(22+i*w,70,i<c?'gh':'af')+(i<c?ln(22+i*w,93,45+i*w,70):'');s+=ln(18,112,200,112);for(let i=0;i<v.n;i++)s+=cell(22+i*w,130,i<c?'gh':'yf','tb')+(i<c?ln(22+i*w,153,45+i*w,130):'');s+=tx(22,206,`위아래에서 ${c}개씩 지워요`,'tb','start');const d=v.m-v.n;r=`$a^{${v.m}}\\div a^{${v.n}}=${d===1?'a':d>0?`a^{${d}}`:d===0?1:d===-1?'\\dfrac1a':`\\dfrac{1}{a^{${-d}}}`}$`}
+else{for(let j=0;j<v.n;j++)for(let i=0;i<v.m;i++)s+=cell(22+i*w,44+j*w);s+=tx(196,60+v.n*13,`${v.m}개씩 ${v.n}줄`,'tb','start');r=`$(a^{${v.m}})^{${v.n}}=a^{${v.m*v.n}}$`}return{s,r}}},
+n8:{c:[S('a','a',1,8,5),S('b','b',1,8,2)],h:'한 변이 a+b인 정사각형. 네 조각의 넓이를 더하면 전체 넓이에요.',d:v=>{const u=200/(v.a+v.b),A=v.a*u,B=v.b*u,x=90,y=36;return{s:bx(x,y,A,A)+bx(x+A,y,B,A,'yf')+bx(x,y+A,A,B,'yf')+bx(x+A,y+A,B,B)+tx(x+A/2,y+A/2+5,'a²','ta')+(B>26&&A>16?tx(x+A+B/2,y+A/2+5,'ab','tb')+tx(x+A/2,y+A+B/2+5,'ab','tb')+tx(x+A+B/2,y+A+B/2+5,'b²','ta'):'')+tx(x+A/2,y-9,'a')+tx(x+A+B/2,y-9,'b')+tx(x-14,y+A/2+5,'a')+tx(x-14,y+A+B/2+5,'b'),r:`$(${v.a}+${v.b})^2=${v.a**2}+2\\times${v.a*v.b}+${v.b**2}=${(v.a+v.b)**2}$. $a^2+b^2=${v.a**2+v.b**2}$만으로는 $2ab=${2*v.a*v.b}$만큼 모자라요`}}},
+n9:{c:[S('p','한 수',1,6,2),S('q','다른 수',1,6,3)],h:'x²짜리 큰 조각, x짜리 막대, 1짜리 조각을 직사각형으로 맞추면 가로와 세로가 인수가 돼요.',d:v=>{const X=96,o=17,x=50,y=26;let s=bx(x,y,X,X)+tx(x+X/2,y+X/2+5,'x²','ta');for(let i=0;i<v.p;i++)s+=bx(x+X+i*o,y,o-1,X,'yf');for(let i=0;i<v.q;i++)s+=bx(x,y+X+i*o,X,o-1,'yf');for(let i=0;i<v.p;i++)for(let j=0;j<v.q;j++)s+=bx(x+X+i*o,y+X+j*o,o-1,o-1,'as2');
+return{s:s+tx(x+(X+v.p*o)/2,y-9,'x+'+v.p,'tb')+tx(x-8,y+(X+v.q*o)/2,'x+'+v.q,'tb','end')+tx(262,110,`막대 ${v.p+v.q}개`,'t','start')+tx(262,132,`조각 ${v.p*v.q}개`,'t','start'),r:`$x^2+${v.p+v.q}x+${v.p*v.q}=(x+${v.p})(x+${v.q})$. 합이 ${v.p+v.q}, 곱이 ${v.p*v.q}인 두 수를 찾은 것이에요`}}},
+n10:{c:[S('x','x에 넣어 볼 수',0,8,2)],h:'2x+3=11의 저울이에요. 수평이 되는 x를 찾아봐요.',d:v=>{const L=2*v.x+3,t=Math.max(-14,Math.min(14,(L-11)*2)),c=180,y=96,a=pt(c,y,120,180+t),b=pt(c,y,120,t);const pan=(p,s,k)=>ln(p[0],p[1],p[0]-34,p[1]+58,'gr2')+ln(p[0],p[1],p[0]+34,p[1]+58,'gr2')+bx(p[0]-40,p[1]+58,80,9,'ks')+bx(p[0]-32,p[1]+26,64,32,k)+tx(p[0],p[1]+48,s,'tb');
+return{s:ln(c,y,c,232,'kb')+bx(c-46,230,92,9,'ks')+ln(a[0],a[1],b[0],b[1],'kb')+ci(c,y,7,'dot')+pan(a,'2x+3','af')+pan(b,'11','yf')+tx(a[0],28,L,'ta')+tx(b[0],28,11,'tb'),r:L===11?`$2\\times4+3=11$. 수평이므로 **$x=4$가 해**예요. 양변에서 3을 빼고 2로 나누어도 $x=4$`:`$2\\times${v.x}+3=${L}${L>11?'>':'<'}11$. 왼쪽이 ${L>11?'무거워요':'가벼워요'}`}}},
+n11:{c:[S('a','x의 계수 a',-4,4,-2),S('b','우변 b',-8,8,6)],h:'ax < b를 풀어요. 계수가 음수로 넘어가는 순간 색칠된 방향이 뒤집혀요.',d:v=>{const u=20,X=n=>180+n*u,y=150;let t=ln(8,y,352,y);for(let i=-8;i<=8;i++)t+=ln(X(i),y-4,X(i),y+4)+(i%2?'':tx(X(i),y+24,i));if(v.a===0)return{s:t+tx(180,80,v.b>0?'모든 수가 해':'해가 없어요','th'),r:`$0\\times x<${v.b}$는 $x$와 관계없이 ${v.b>0?'항상 참':'항상 거짓'}이에요. 그래서 $a\\neq0$이어야 일차부등식이에요`};
+const k=v.b/v.a,l=v.a>0;return{s:t+bx(l?8:X(k),y-46,l?X(k)-8:352-X(k),46,'af')+ln(X(k),y,X(k),y-46,'a')+ln(X(k),y-46,l?8:352,y-46,'a')+ci(X(k),y,6,'hole')+tx(180,56,`x ${l?'<':'>'} ${Number.isInteger(k)?k:v.b+'/'+v.a}`.replace(/(-?\d+)\/(-\d+)/,(m,p,q)=>`${-p}/${-q}`),'th'),r:`$${co(v.a,'x')}<${v.b}$의 양변을 $${v.a}$로 나누면 $x${l?'<':'>'}${frac(v.b,v.a)}$. ${l?'양수로 나누었으므로 방향 그대로':'음수로 나누었으므로 **방향이 뒤집힌다**'}`}}},
+n12:{c:[S('x','x (닭)',0,20,10)],h:'닭 x마리, 토끼 20−x마리로 두고 다리 수 56개를 맞춰 봐요. 표로 찾던 답을 식은 한 번에 찾아요.',d:v=>{const y=20-v.x,L=2*v.x+4*y;let s='';for(let i=0;i<20;i++)s+=ci(42+(i%10)*30,60+Math.floor(i/10)*44,12,i<v.x?'ys':'as');return{s:s+tx(20,24,`닭 ${v.x}, 토끼 ${y}`,'tb','start')+bx(20,160,L*4,26,'af')+ln(20+224,150,20+224,196,'kb')+tx(244,216,'56')+tx(26,178,`다리 ${L}개`,'tb','start'),r:`$x+y=20,\\ 2x+4y=${L}$ ${L===56?'→ **$(12,\\,8)$이 두 식을 모두 만족하는 해**':`→ 56개보다 ${Math.abs(L-56)}개 ${L>56?'많아요':'적어요'}. 한 마리를 바꿀 때마다 2개씩 달라져요`}`}}},
+n13:{c:[S('b','b',-5,5,-2),S('c','c',-6,5,-3)],h:'x²+bx+c=0의 근은 그래프가 x축과 만나는 곳이에요. 근호 안의 수가 0을 지날 때 만나는 점의 개수가 바뀌어요.',d:v=>{const D=v.b**2-4*v.c,f=x=>x*x+v.b*x+v.c,q=Math.sqrt(Math.abs(D)),i=Number.isInteger(q);const pts=D>=0?[(-v.b-q)/2,(-v.b+q)/2]:[];
+return{s:plane()+curve(f)+pts.map(p=>dot(p,0)).join(''),r:`$x^2${v.b?(v.b>0?'+':'')+co(v.b,'x'):''}${v.c?sg(v.c):''}=0$, 근호 안 $b^2-4ac=${D}$ → ${D<0?'근이 없어요':D===0?`중근 $x=${frac(-v.b,2)}$`:i?`$x=${frac(-v.b-q,2)}$ 또는 $x=${frac(-v.b+q,2)}$`:`$x=\\dfrac{${-v.b}\\pm\\sqrt{${D}}}{2}$`}`}}},
+n14:{c:[S('a','a',-6,6,2),O('t','관계',['정비례','반비례'])],h:'a의 부호는 지나는 사분면을, 크기는 가파른 정도(또는 원점에서 먼 정도)를 정해요.',d:v=>{const t=v.t,f=x=>t?v.a/x:v.a*x,no=v.a===0;return{s:plane()+(no?ln(8,PY,352,PY,'a'):t?curve(x=>x<0?f(x):NaN)+curve(x=>x>0?f(x):NaN):curve(f))+(no?'':dot(t?2:1,f(t?2:1))),r:no?'$a=0$이면 정비례도 반비례도 아니에요':t?`$y=${v.a<0?'-':''}\\dfrac{${Math.abs(v.a)}}{x}$. 점 $(2,\\,${v.a/2})$에서 $xy=${v.a}$, 제${v.a>0?'1, 3':'2, 4'}사분면`:`$y=${co(v.a,'x')}$. 점 $(1,\\,${v.a})$, 제${v.a>0?'1, 3':'2, 4'}사분면`}}},
+n15:{c:[S('a','기울기 a',-4,4,2),S('b','y절편 b',-5,5,-1)],h:'기울기는 오른쪽으로 1칸 갈 때 위로 몇 칸 가는지예요. 색칠한 계단을 봐요.',d:v=>({s:plane()+pg([[PX,PY-v.b*20],[PX+20,PY-v.b*20],[PX+20,PY-(v.b+v.a)*20]],'yf')+curve(x=>v.a*x+v.b)+dot(0,v.b)+(v.a?dot(-v.b/v.a,0):''),r:v.a?`$y=${co(v.a,'x')}${v.b?sg(v.b):''}$. $x$절편 $${frac(-v.b,v.a)}$, $y$절편 $${v.b}$, 오른쪽 ${v.a>0?'위':'아래'}로 향해요`:`$y=${v.b}$. $a=0$이면 일차함수가 아니에요`})},
+n16:{c:[S('a','y=ax+b의 a',-3,3,2),S('b','y=ax+b의 b',-4,4,1)],h:'색을 입히지 않은 직선은 y=x−2로 고정했어요. 만나는 점이 곧 연립방정식의 해예요.',d:v=>{const p=v.a===1,x=(-2-v.b)/(v.a-1),y=x-2,Y=v.b===-2;return{s:plane()+curve(t=>t-2,20,'kb')+curve(t=>v.a*t+v.b)+(p?'':dot(x,y)),r:p?(Y?'두 직선이 **일치** → 해가 무수히 많아요':'기울기가 같고 절편이 달라요 → **평행**, 해가 없어요'):`교점 $\\left(${frac(-2-v.b,v.a-1)},\\ ${frac(-2-v.b-2*(v.a-1),v.a-1)}\\right)$이 해예요`}}},
+n17:{c:[S('a','a',-3,3,1,.5),S('p','p',-5,5,2),S('q','q',-5,5,-3)],h:'회색은 y=ax², 색 있는 것은 옮긴 그래프예요. 모양은 a만 정하고 위치는 p, q만 정해요.',d:v=>{if(!v.a)return{s:plane()+ln(8,PY-v.q*20,352,PY-v.q*20,'a'),r:'$a=0$이면 이차함수가 아니에요'};const a=v.a%1?frac(v.a*2,2):v.a===1?'':v.a===-1?'-':v.a,pp=v.p?`(x${sg(-v.p)})^2`:'x^2';return{s:plane()+curve(x=>v.a*x*x,20,'gr2')+ln(PX+v.p*20,8,PX+v.p*20,252,'d')+curve(x=>v.a*(x-v.p)**2+v.q)+dot(v.p,v.q),r:`$y=${a}${pp}${v.q?sg(v.q):''}$. 꼭짓점 $(${v.p},\\,${v.q})$, 축 $x=${v.p}$, ${v.a>0?'최솟값':'최댓값'} $${v.q}$`}}},
+n18:{c:[S('w','계급의 크기',2,10,5),S('z','맨 끝 값',38,60,40)],h:'20명의 통학 시간(분, 예시 자료)이에요. 계급의 크기를 바꾸면 모양이 달라지고, 맨 끝 값을 키우면 평균만 끌려가요.',d:v=>{const A=[5,8,10,12,12,14,15,16,17,18,18,18,20,21,23,24,26,29,33,v.z],w=v.w,n=Math.floor(60/w)+1,b=Array(n).fill(0);A.forEach(x=>b[Math.floor(x/w)]++);const u=5,m=A.reduce((s,x)=>s+x)/20,k=20;let s='';b.forEach((h,i)=>{if(h&&i*w<64)s+=bx(26+i*w*u,212-h*k,w*u-1,h*k)+(w>3?tx(26+(i+.5)*w*u,206-h*k,h,'ta'):'')});for(let i=0;i<=60;i+=10)s+=tx(26+i*u,230,i);
+return{s:`<svg viewBox="0 ${Math.min(0,212-Math.max(...b)*k-60)} 360 ${260-Math.min(0,212-Math.max(...b)*k-60)}" width="360" height="260">${s+ln(20,212,350,212)+ln(26+m*u,212,26+m*u,20,'kb')+tx(30+m*u,30,'평균','tb','start')+ln(26+18*u,212,26+18*u,40,'d')+tx(22+18*u,50,'중앙값','t','end')}</svg>`,r:`평균 $${r2(m)}$분, 중앙값 $18$분, 최빈값 $18$분. 가장 높은 계급의 상대도수 $${r2(Math.max(...b)/20)}$`}}},
+n19:{c:[S('k','눈의 수의 합',2,12,7)],h:'주사위 두 개를 던지는 36가지 경우를 모두 펼쳤어요. 해당하는 칸을 세면 확률이 돼요.',d:v=>{let s='',n=0;for(let i=1;i<=6;i++)for(let j=1;j<=6;j++){const h=i+j===v.k;n+=h;s+=bx(76+(j-1)*34,36+(i-1)*34,32,32,h?'as2':'cell')+tx(92+(j-1)*34,57+(i-1)*34,i+j,h?'tw':'t')}for(let i=1;i<=6;i++)s+=tx(92+(i-1)*34,26,i,'tb')+tx(58,57+(i-1)*34,i,'tb');return{s,r:`해당하는 경우 ${n}가지, 확률 $\\dfrac{${n}}{36}${gcd(n,36)>1?'='+frac(n,36):''}$, 여사건의 확률 $${frac(36-n,36)}$`}}},
+n20:{c:[S('d','흩어진 정도',0,4,2)],h:'평균은 늘 10이에요. 점들이 멀어질수록 분산과 표준편차가 커져요.',d:v=>{const A=[-2,-1,0,1,2].map(i=>10+i*v.d),X=n=>180+(n-10)*18,V=A.reduce((s,x)=>s+(x-10)**2,0)/5;let t=ln(10,200,350,200);for(let i=2;i<=18;i+=2)t+=tx(X(i),222,i);return{s:t+ln(X(10),200,X(10),24,'kb')+tx(X(10)+8,34,'평균 10','tb','start')+A.map((x,i)=>ln(X(10),60+i*28,X(x),60+i*28,'a')+ci(X(x),60+i*28,6,'dot')).join(''),r:`자료 $${A.join(',\\ ')}$. 편차의 합 0, 분산 $${V}$, 표준편차 $${Number.isInteger(Math.sqrt(V))?Math.sqrt(V):`\\sqrt{${V}}\\fallingdotseq${r2(Math.sqrt(V))}`}$`}}},
+
+g1:{c:[S('t','∠a',10,170,50)],h:'한 직선을 돌려 봐요. 마주 보는 각은 늘 함께 변해요.',d:v=>{const c=[180,130],L=d=>{const a=pt(...c,150,d),b=pt(...c,150,d+180);return ln(...a,...b,'kb')};const lab=(d,s,k)=>{const p=pt(...c,66,d);return tx(p[0],p[1]+5,s,k)};return{s:sect(...c,40,0,v.t)+sect(...c,40,180,180+v.t)+sect(...c,30,v.t,180,'yf')+sect(...c,30,180+v.t,360,'yf')+`<g>${ln(20,130,340,130,'kb')+(v.t>50&&v.t<130?ln(...pt(...c,122/Math.sin(rad(v.t)),v.t),...pt(...c,122/Math.sin(rad(v.t)),v.t+180),'kb'):L(v.t))}</g>`+lab(v.t/2,v.t+'°','ta')+lab(180+v.t/2,v.t+'°','ta')+lab(90+v.t/2,180-v.t+'°','tb')+lab(270+v.t/2,180-v.t+'°','tb'),r:`맞꼭지각끼리 $${v.t}^\\circ$, $${180-v.t}^\\circ$로 같아요. 이웃한 두 각의 합은 $180^\\circ$${v.t===90?'. 지금 두 직선은 **수직**이에요':''}`}}},
+g2:{c:[S('t','∠a',30,150,60),S('k','아래 직선의 기울기',-15,15,0)],h:'아래 직선을 기울이면 동위각이 달라져요. 0°로 돌려 평행하게 만들어 봐요.',d:v=>{const T=v.t,A=[180+70/Math.tan(rad(T)),66],B=[180-60/Math.tan(rad(T)),196],e=(p,d,l)=>{const q=pt(...p,l,d),w=pt(...p,l,d+180);return ln(...q,...w,'kb')};const ang=T-v.k;const m=(p,a,b,s,k)=>{const q=pt(...p,46,(a+b)/2);return sect(...p,26,a,b,k)+tx(q[0],q[1]+5,s,k==='yf'?'tb':'ta')};
+return{s:e(A,0,300)+e(B,v.k,400)+ln(...pt(...A,58/Math.sin(rad(T)),T),...pt(...B,58/Math.sin(rad(T)),T+180),'kb')+m(A,0,T,T+'°','af')+m(B,v.k,T,ang+'°','af')+m(A,180,180+T,T+'°','yf')+tx(20,58,'l','ti')+tx(20,(196+160*Math.tan(rad(v.k)))-8,'m','ti'),r:v.k===0?`$l\\parallel m$. 동위각과 엇각이 모두 $${T}^\\circ$로 같아요`:`동위각이 $${T}^\\circ$와 $${ang}^\\circ$로 달라요 → 평행하지 않아요`}}},
+g3:{c:[S('a','a',1,10,8),S('b','b',1,10,5),S('c','c',1,10,6)],h:'a를 밑변에 놓고 양 끝에서 b, c를 반지름으로 원을 그려요. 두 원이 만나야 삼각형이 돼요.',d:v=>{const u=15,x=180-v.a*u/2,y=165,xb=x+v.a*u,ok=v.a<v.b+v.c&&v.b<v.a+v.c&&v.c<v.a+v.b;const p=(v.c**2-v.b**2+v.a**2)/(2*v.a),h=ok?Math.sqrt(v.c**2-p*p):0,P=[x+p*u,y-h*u];const m=Math.max(v.a,v.b,v.c);return{s:ci(x,y,v.c*u,'d')+ci(xb,y,v.b*u,'d')+(ok?pg([[x,y],[xb,y],P]):ln(x,y,xb,y,'a'))+ci(x,y,4,'dot')+ci(xb,y,4,'dot')+tx((x+xb)/2,y+20,'a='+v.a,'tb')+(ok?tx((x+P[0])/2-10,(y+P[1])/2,'c','tb','end')+tx((xb+P[0])/2+10,(y+P[1])/2,'b','tb','start'):''),r:ok?`가장 긴 변 $${m}<${v.a+v.b+v.c-m}$ → 삼각형이 **하나로** 정해진다 (SSS)`:`가장 긴 변 $${m}\\ge${v.a+v.b+v.c-m}$ → 삼각형을 만들 수 없어요`}}},
+g4:{c:[S('n','n',3,12,6)],h:'한 꼭짓점에서 그은 대각선(진한 선)이 다각형을 삼각형으로 나눠요.',d:v=>{const n=v.n,P=[...Array(n)].map((_,i)=>pt(180,130,108,90+360*i/n));let s=pg(P);for(let i=0;i<n;i++)for(let j=i+2;j<n;j++)if(!(i===0&&j===n-1))s+=ln(...P[i],...P[j],i===0?'a':'gr2');P.forEach((p,i)=>s+=ci(...p,i?3.5:6,'dot'));return{s,r:`삼각형 ${n-2}개 → 내각의 합 $${180*(n-2)}^\\circ$. 대각선 $\\dfrac{${n}\\times${n-3}}2=${n*(n-3)/2}$개. 정${n}각형의 한 외각 $${r2(360/n)}^\\circ$, 한 내각 $${r2(180-360/n)}^\\circ$${360%n&&n===7||n===11?' (반올림)':''}`}}},
+g5:{c:[S('r','반지름 (cm)',2,8,6),S('x','중심각 (°)',30,330,120,30)],h:'중심각을 두 배로 늘려 봐요. 호의 길이와 넓이는 두 배가 되지만 현은 그렇지 않아요.',d:v=>{const R=v.r*14,c=[180,130],a=pt(...c,R,0),b=pt(...c,R,v.x);return{s:ci(...c,R,'gr2')+sect(...c,R,0,v.x)+ln(...a,...b,'d')+arc(...c,R,0,v.x,'ab')+tx(...(p=>[p[0],p[1]+5])(pt(...c,R*.55,v.x/2)),v.x+'°','ta')+ci(...c,4,'dot'),r:`원의 $${frac(v.x,360)}$. 호 $l=${frac(2*v.r*v.x,360)}\\pi$ cm, 넓이 $S=${frac(v.r*v.r*v.x,360)}\\pi$ cm², 현 약 $${r1(2*v.r*Math.sin(rad(v.x/2)))}$ cm`}}},
+g6:{c:[S('n','밑면의 각 n',3,10,6),O('t','종류',['각기둥','각뿔','각뿔대'])],h:'면·모서리·꼭짓점의 수를 세어 봐요. (꼭짓점)−(모서리)+(면)은 늘 2예요.',d:v=>{const n=v.n,t=v.t,rg=(y,R)=>[...Array(n)].map((_,i)=>{const d=rad(360*i/n+100);return[180+R*Math.cos(d),y+R*.32*Math.sin(d)]}),B=rg(206,92),T=t===1?null:rg(56,t?48:92),top=[180,30];let s=pg(B,'af');B.forEach((p,i)=>{s+=ln(...p,...(T?T[i]:top),p[1]<200?'d':'a')});if(T)s+=pg(T,'yf');(T?[...B,...T]:[...B,top]).forEach(p=>s+=ci(...p,3.5,'dot'));const V=t===1?n+1:2*n,E=t===1?2*n:3*n,A=t===1?n+1:n+2;return{s,r:`${n}${['각기둥','각뿔','각뿔대'][t]}: 면 **${A}**, 모서리 **${E}**, 꼭짓점 **${V}** → $${V}-${E}+${A}=2$`}}},
+g7:{c:[S('r','반지름 r (cm)',1,6,3),S('h','높이 h (cm)',1,12,4),O('t','입체',['원기둥','원뿔','구'])],h:'원기둥과 원뿔을 번갈아 눌러 부피가 3분의 1이 되는지 확인해 봐요. 구는 반지름만 써요.',d:v=>{const R=v.r*14,H=v.h*15,c=180,y=222,b=R*.28,t=v.t;const s=t===0?`<path d="M${c-R} ${y-H} V${y} A${R} ${b} 0 0 0 ${c+R} ${y} V${y-H}" class="af"/>`+el(c,y-H,R,b,'yf')+ln(c,y-H,c+R,y-H)+ln(c,y-H,c,y,'d'):t===1?`<path d="M${c} ${y-H} L${c-R} ${y} A${R} ${b} 0 0 0 ${c+R} ${y} Z" class="af"/>`+el(c,y,R,b,'d')+ln(c,y-H,c,y,'d')+ln(c,y,c+R,y,'d'):ci(c,130,R,'af')+el(c,130,R,R*.28,'d')+ln(c,130,c+R,130);
+const l2=v.r**2+v.h**2,l=Math.sqrt(l2),q=Number.isInteger(l);return{s:s+(t===2?tx(c+R/2,122,'r','tb'):tx(c+R/2,t?y+16:y-H-6,'r','tb')+(H>40?tx(c-8,y-H/2+5,'h','tb','end'):'')),r:t===0?`$V=\\pi\\times${v.r}^2\\times${v.h}=${v.r**2*v.h}\\pi$ cm³, $S=${2*v.r**2+2*v.r*v.h}\\pi$ cm²`:t===1?`$V=\\dfrac13\\times${v.r**2*v.h}\\pi=${frac(v.r**2*v.h,3)}\\pi$ cm³, 모선 ${q?`$${l}$`:`약 $${r2(l)}$`} cm, $S${q?'=':'\\fallingdotseq'}${r1(v.r**2+v.r*l)}\\pi$ cm²`:`$V=\\dfrac43\\pi\\times${v.r}^3=${frac(4*v.r**3,3)}\\pi$ cm³, $S=4\\pi\\times${v.r}^2=${4*v.r**2}\\pi$ cm²`}}},
+g8:{c:[S('a','꼭지각 A',20,140,40)],h:'꼭지각을 바꾸면 두 밑각이 똑같이 변해요. 접는 선(점선)은 밑변의 중점을 수직으로 지나요.',d:v=>{const h=rad(v.a/2),L=Math.min(190/Math.cos(h),150/Math.sin(h)),A=[180,30+(190-L*Math.cos(h))/2],y=A[1]+L*Math.cos(h),w=L*Math.sin(h),B=[180-w,y],C=[180+w,y],b=(180-v.a)/2;return{s:pg([A,B,C])+ln(...A,180,y,'d')+bx(180,y-10,10,10,'sq')+arc(...A,22,270-v.a/2,270+v.a/2,'ab')+arc(...B,26,0,b,'ab')+arc(...C,26,180-b,180,'ab')+tx(180,A[1]-10,`A ${v.a}°`,'tb')+tx(Math.max(20,B[0]),y+20,`B ${b}°`,'tb')+tx(Math.min(340,C[0]),y+20,`C ${b}°`,'tb'),r:`$\\angle B=\\angle C=\\dfrac{180-${v.a}}2=${b}^\\circ$${v.a===60?'. 세 각이 모두 $60^\\circ$이므로 **정삼각형**':v.a===90?'. **직각이등변삼각형**':''}`}}},
+g9:{c:[S('x','꼭짓점 A의 위치',-90,90,-30,5),O('t','무엇을 볼까',['외심','내심'])],h:'A를 좌우로 옮겨 봐요. 외심은 삼각형 밖으로 나가기도 하지만 내심은 항상 안에 있어요.',d:v=>{const B=[120,190],C=[240,190],A=[180+v.x,90],D=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),a=D(B,C),b=D(A,C),c=D(A,B);const ox=180,oy=(()=>{const dx=A[0]-180;return(A[1]**2-190**2+dx*dx-60*60)/(2*(A[1]-190))})(),R=D([ox,oy],A),p=a+b+c,I=[(a*A[0]+b*B[0]+c*C[0])/p,(a*A[1]+b*B[1]+c*C[1])/p],r=a*100/p,An=Math.acos((b*b+c*c-a*a)/(2*b*c))*180/Math.PI,mx=Math.max(a,b,c)**2*2-(a*a+b*b+c*c),kind=Math.abs(mx)<1?'직각':mx>0?'둔각':'예각';
+const X=v.t?I:[ox,oy];return{s:pg([A,B,C])+ci(...X,v.t?r:R,v.t?'yf':'kb')+[A,B,C].map(q=>ln(...X,...q,'d')).join('')+ci(...X,5,'dot')+tx(A[0],A[1]-9,'A','tb')+tx(B[0]-12,B[1]+14,'B','tb')+tx(C[0]+12,C[1]+14,'C','tb')+tx(X[0]+10,X[1]-6,v.t?'I':'O','ta','start'),r:v.t?`내접원의 반지름 $${r1(r/10)}$ cm. $\\angle A\\fallingdotseq${Math.round(An)}^\\circ$, $\\angle BIC\\fallingdotseq${Math.round(90+An/2)}^\\circ$`:`${kind}삼각형 → 외심은 ${{예각:'안',직각:'빗변의 중점',둔각:'밖'}[kind]}. $OA=OB=OC\\fallingdotseq${r1(R/10)}$ cm`}}},
+g10:{c:[S('p','대각선 AC',4,12,10),S('q','대각선 BD',4,12,7),S('t','두 대각선의 각',30,150,60,5)],h:'두 대각선이 서로를 이등분하게 묶어 두었어요. 길이와 각만 바꿔 이름이 어떻게 달라지는지 봐요.',d:v=>{const c=[180,130],u=10,A=pt(...c,v.p*u,180-0),C=pt(...c,v.p*u,0),B=pt(...c,v.q*u,180+v.t),D=pt(...c,v.q*u,v.t),e=v.p===v.q,m=v.t===90;return{s:pg([A,B,C,D])+ln(...A,...C,'a')+ln(...B,...D,'yl')+sect(...c,22,0,v.t,'yf')+tx(A[0]-12,A[1]+5,'A','tb')+tx(C[0]+12,C[1]+5,'C','tb')+tx(B[0],B[1]+18,'B','tb')+tx(D[0],D[1]-8,'D','tb'),r:`대각선 길이 ${e?'같음':'다름'}, ${m?'수직':'수직 아님'} → **${e&&m?'정사각형':e?'직사각형':m?'마름모':'평행사변형'}**`}}},
+g11:{c:[S('k','닮음비 1 : k',1,4,2)],h:'정육면체의 모서리를 k배로 늘렸어요. 길이, 넓이, 부피가 서로 다른 속도로 커져요.',d:v=>{const cu=(x,y,n,u)=>{let s='';const w=n*u,o=w*.35;s+=pg([[x,y-w],[x+o,y-w-o],[x+w+o,y-w-o],[x+w,y-w]],'yf')+pg([[x+w,y],[x+w+o,y-o],[x+w+o,y-w-o],[x+w,y-w]],'as2')+bx(x,y-w,w,w);for(let i=1;i<n;i++)s+=ln(x+i*u,y,x+i*u,y-w,'gr2')+ln(x,y-i*u,x+w,y-i*u,'gr2')+ln(x+i*u,y-w,x+i*u+o,y-w-o,'gr2')+ln(x+w+i*u*.35,y-i*u*.35,x+w+i*u*.35,y-w-i*u*.35,'gr2')+ln(x+w,y-i*u,x+w+o,y-i*u-o,'gr2')+ln(x+i*u*.35,y-w-i*u*.35,x+w+i*u*.35,y-w-i*u*.35,'gr2');return s};return{s:cu(36,214,1,42)+cu(130,214,v.k,34*42/34*.95)+tx(60,240,'1','tb')+tx(130+v.k*20,240,'k='+v.k,'tb'),r:`길이 $1:${v.k}$, 겉넓이 $1:${v.k**2}$, 부피 $1:${v.k**3}$ (작은 정육면체 ${v.k**3}개)`}}},
+g12:{c:[S('t','D의 위치 AD:AB',10,90,67)],h:'DE를 BC와 평행하게 위아래로 옮겨 봐요. 50%일 때가 중점을 이은 선분이에요.',d:v=>{const A=[150,24],B=[50,226],C=[320,226],k=v.t/100,L=(p,q)=>[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k],D=L(A,B),E=L(A,C);return{s:pg([A,B,C],'yf')+pg([A,D,E])+tx(150,16,'A','tb')+tx(38,240,'B','tb')+tx(334,240,'C','tb')+tx(D[0]-12,D[1]+4,'D','tb')+tx(E[0]+12,E[1]+4,'E','tb'),r:`$\\overline{BC}=12$이면 $\\overline{DE}=${r2(12*k)}$. $\\overline{AD}:\\overline{DB}=${v.t}:${100-v.t}$이지만 $\\overline{DE}:\\overline{BC}=${v.t}:100$`}}},
+g13:{c:[S('a','a',1,8,3),S('b','b',1,8,4)],h:'직각을 낀 두 변 위의 정사각형 넓이를 더하면 빗변 위의 정사각형 넓이와 같아요.',d:v=>{const a=v.a,b=v.b,m=2*a+2*b||1,u=Math.min(330/(a+b+a+b),236/(a+b+Math.max(a,b)));const minx=-a,maxx=a+b,miny=-(a+b),maxy=b,W=maxx-minx,H=maxy-miny,U=Math.min(340/W,244/H),ox=180-U*(minx+maxx)/2,oy=130-U*(miny+maxy)/2,q=(x,y)=>[ox+x*U,oy+y*U];
+/* 직각 꼭짓점 (0,0), a는 위로, b는 오른쪽으로 */const P=[q(0,0),q(b,0),q(0,-a)],s1=[q(0,0),q(0,-a),q(-a,-a),q(-a,0)],s2=[q(0,0),q(b,0),q(b,b),q(0,b)],s3=[q(0,-a),q(b,0),q(b+a,-b),q(a,-a-b)];const ce=(s,t,k)=>{const x=s.reduce((n,p)=>n+p[0],0)/4,y=s.reduce((n,p)=>n+p[1],0)/4;return tx(x,y+5,t,k)};const c2=a*a+b*b,c=Math.sqrt(c2);
+return{s:pg(s1)+pg(s2)+pg(s3,'yf')+pg(P,'as2')+ce(s1,a*a,'ta')+ce(s2,b*b,'ta')+ce(s3,c2,'tb'),r:`$${a}^2+${b}^2=${c2}$ → $c=${Number.isInteger(c)?c+'$ (**자연수로 떨어진다**)':`\\sqrt{${c2}}\\fallingdotseq${r2(c)}$`}`}}},
+g14:{c:[S('t','각 A (°)',5,85,30,5)],h:'빗변이 1인 삼각형이에요. 세로가 sin, 가로가 cos, 오른쪽 접선의 높이가 tan.',d:v=>{const R=170,o=[50,226],p=pt(...o,R,v.t),T=Math.tan(rad(v.t)),ty=o[1]-R*T;return{s:arc(...o,R,0,90,'gr2')+ln(o[0],o[1],350,o[1])+ln(o[0],o[1],o[0],30)+pg([o,[p[0],o[1]],p])+ln(p[0],o[1],p[0],p[1],'ab')+ln(o[0]+R,o[1],o[0]+R,Math.max(18,ty),'yl')+ln(...p,...(ty>18?[o[0]+R,ty]:[o[0]+208*Math.cos(rad(v.t))/Math.sin(rad(v.t)),18]),'d')+tx(p[0]-6,(p[1]+o[1])/2,'sin','ta','end')+tx((o[0]+p[0])/2,o[1]+18,'cos','tb')+tx(o[0]+R+8,Math.max(60,(ty+o[1])/2),'tan','tb','start')+arc(...o,28,0,v.t,'ab')+tx(o[0]+R,o[1]+18,'1'),r:`$\\sin${v.t}^\\circ\\fallingdotseq${Math.sin(rad(v.t)).toFixed(4)}$, $\\cos${v.t}^\\circ\\fallingdotseq${Math.cos(rad(v.t)).toFixed(4)}$, $\\tan${v.t}^\\circ\\fallingdotseq${T.toFixed(4)}$`}}},
+g15:{c:[S('d','떨어진 거리 (m)',5,30,20),S('t','올려본각 (°)',10,60,30,5)],h:'거리와 각만 재서 건물의 높이를 구해요. 눈높이는 1.6 m로 두었어요.',d:v=>{const H=v.d*Math.tan(rad(v.t)),T=H+1.6,u=Math.min(230/v.d,205/T),g=236,x0=60,xb=x0+v.d*u,e=g-1.6*u;return{s:bx(xb,g-T*u,46,T*u,'yf')+ln(10,g,350,g,'kb')+pg([[x0,e],[xb,e],[xb,g-T*u]])+ln(x0,e,x0,g,'ab')+ci(x0,e,4,'dot')+tx((x0+xb)/2,Math.min(e+18,g+18),v.d+' m','tb')+arc(x0,e,26,0,v.t,'ab')+tx(x0+34,e-8,v.t+'°','ta','start')+tx(xb+23,g-T*u/2,r1(T)+' m','tb'),r:`$${v.d}\\tan${v.t}^\\circ+1.6\\fallingdotseq${r2(H)}+1.6=${r2(T)}$ m`}}},
+g16:{c:[S('d','중심에서 직선까지 (cm)',0,12,6)],h:'반지름 10 cm인 원이에요. 거리가 반지름과 같아지는 순간 현이 사라지고 접선이 돼요.',d:v=>{const u=10,c=[180,124],y=c[1]+v.d*u,h2=100-v.d**2,h=Math.sqrt(Math.max(0,h2));return{s:ci(...c,100,'af')+ln(20,y,340,y,'kb')+ln(...c,180,y,'ab')+(h2>0&&v.d?pg([c,[180,y],[180+h*u,y]],'yf')+bx(180-10,y-10,10,10,'sq'):'')+(h2>0?ln(180-h*u,y,180+h*u,y,'yl')+ci(180-h*u,y,5,'dot')+ci(180+h*u,y,5,'dot'):'')+ci(...c,4,'dot')+tx(172,c[1]-6,'O','tb','end'),r:h2>0?`두 점에서 만나요. 현의 절반 $\\sqrt{100-${v.d**2}}=${Number.isInteger(h)?h:`\\sqrt{${h2}}`}$, 현 ${Number.isInteger(h)?`$${2*h}$`:`약 $${r2(2*h)}$`} cm`:h2===0?'거리 = 반지름 → 한 점에서 만나는 **접선**, 반지름과 수직':'거리 > 반지름 → 만나지 않아요'}}},
+g17:{c:[S('a','중심각 AOB',40,180,100,10),S('p','점 P의 위치',10,90,35)],h:'P를 원 위에서 움직여도 원주각은 변하지 않아요. 중심각을 180°로 만들면 직각이 돼요.',d:v=>{const c=[180,128],R=108,A=pt(...c,R,270-v.a/2),B=pt(...c,R,270+v.a/2),s0=270+v.a/2,P=pt(...c,R,s0+(360-v.a)*v.p/100),an=q=>Math.atan2(c[1]-0,0)&&(Math.atan2(P[1]-q[1],q[0]-P[0])*180/Math.PI+360)%360;let a1=an(A),a2=an(B);if(a2<a1)[a1,a2]=[a2,a1];if(a2-a1>180)[a1,a2]=[a2,a1+360];return{s:ci(...c,R,'k')+arc(...c,R,270-v.a/2,270+v.a/2,'ab')+sect(...c,30,270-v.a/2,270+v.a/2,'yf')+ln(...c,...A)+ln(...c,...B)+sect(...P.map(r2),34,a1,a2)+ln(...P,...A,'a')+ln(...P,...B,'a')+[A,B,P].map(q=>ci(...q,5,'dot')).join('')+ci(...c,4,'dot')+tx(A[0]-12,A[1]+12,'A','tb')+tx(B[0]+12,B[1]+12,'B','tb')+(q=>tx(q[0],q[1]+5,'P','tb'))(pt(...c,R+13,s0+(360-v.a)*v.p/100))+tx(188,c[1]+48,v.a+'°','tb'),r:`중심각 $${v.a}^\\circ$ → 원주각 $\\angle APB=${v.a/2}^\\circ$${v.a===180?'. **지름에 대한 원주각은 직각**':''}`}}}
+};
+/* ───────── 화면 ───────── */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const tex=(s,d)=>{try{return katex.renderToString(s,{displayMode:d,throwOnError:false})}catch(e){return `<code>${s}</code>`}};
+const md=s=>{const m=[];s=s.replace(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g,(_,a,b)=>{m.push(a?tex(a,true):`<span${b.length<26?' class="nw"':''}>${tex(b.replace(/</g,'\\lt ').replace(/>/g,'\\gt '),false)}</span>`);return `\u0001${m.length-1}\u0001`});
+return s.replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\u0001(\d+)\u0001/g,(_,i)=>m[i])};
+const plain=s=>s.replace(/\$[^$]*\$/g,' ');
+const by=Object.fromEntries(U.map(u=>[u.id,u])),cls=u=>u.id[0]==='n'?'N':'G';
+const KEY='ms-sudohyeong-1';let D={a:{},g:0,m:0};
+const load=o=>{if(o&&typeof o==='object')D={a:o.a||{},g:o.g|0,m:o.m|0}};
+try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const strands=ax=>{const o=[];U.filter(u=>u.id[0]===ax).forEach(u=>{let s=o.find(x=>x[0]===u.st);if(!s)o.push(s=[u.st,[]]);s[1].push(u)});return o};
+
+$('#map').innerHTML=[['n','N','수'],['g','G','도형']].map(([a,c,t])=>`<div class="ax ${c}"><div><b>${t}</b>${strands(a).map(([s,l])=>`<h3>${s}</h3>${l.map(u=>`<a href="#${u.id}" data-id="${u.id}"><span>${u.t}</span><small>중${u.g}</small><span class="pd"></span></a>`).join('')}`).join('')}</div></div>`).join('')+'<svg aria-hidden="true"></svg>';
+$('#brl').innerHTML=B.map(([n,g,w])=>`<li><a href="#${n}">${by[n].t}</a> ↔ <a href="#${g}">${by[g].t}</a><br>${md(w)}</li>`).join('');
+$('#go').innerHTML='<option value="">단원으로 이동</option>'+['n','g'].map(a=>strands(a).map(([s,l])=>`<optgroup label="${a==='n'?'수':'도형'} · ${s}">${l.map(u=>`<option value="${u.id}">${u.t} (중${u.g})</option>`).join('')}</optgroup>`).join('')).join('');
+
+$('#ptl').innerHTML=P.map(([t,s,l])=>`<div><h3>${t}</h3><p>${s}</p><ol>${l.map(i=>`<li><a class="${cls(by[i])}" href="#${i}">${by[i].t}</a></li>`).join('')}</ol></div>`).join('');
+const link=i=>`<a href="#${i}">${by[i].t}</a>`;
+const qH=(u,q,i)=>`<div class="q" data-k="${u.id}-${i}"><p>${i+1}. ${md(q.q)}</p>${q.o?`<div class="op">${q.o.map((o,j)=>`<button data-o="${j}">${md(o)}</button>`).join('')}</div>`:`<form class="sh"><input id="i-${u.id}-${i}" autocomplete="off" aria-label="${by[u.id].t} ${i+1}번 답" placeholder="답"><span>${q.u||''}</span><button class="go">확인</button></form>`}<div class="fb"><b aria-live="polite"></b><button data-e>해설 보기</button></div><div class="ep" hidden>${md(q.e)}</div></div>`;
+const uH=(u,n)=>{const br=B.filter(b=>b[0]===u.id||b[1]===u.id).map(b=>b[0]===u.id?b[1]:b[0]),nx=U.filter(x=>x.pre.includes(u.id)).map(x=>x.id);
+return `<section class="u ${cls(u)}" id="${u.id}" data-g="${u.g}"><div class="in"><div class="uh"><i>${n}</i><div><small>중${u.g} · ${u.st} · 교과서 ${u.pg}</small><h2>${u.t}</h2></div></div><div class="hk"><b>먼저 맞혀 볼까요?</b><p>${md(H[u.id][0])}</p><details><summary>답 열어 보기</summary><div>${md(H[u.id][1])}</div></details></div><p class="key">${md(u.key)}</p>
+<div class="two"><div class="th">${u.c.map(([h,b])=>`<div><h4>${md(h)}</h4><p>${md(b)}</p></div>`).join('')}<div class="trap"><b>자주 틀리는 곳</b>${md(u.trap)}</div></div>
+<div class="fig" data-f="${u.id}"><div class="sv"></div><div class="rd" aria-live="off"></div>${F[u.id].c.map(k=>k.o?`<div class="seg" role="group" aria-label="${k.l}">${k.o.map((o,j)=>`<button data-c="${k.k}" data-v="${j}">${o}</button>`).join('')}</div>`:`<label>${k.l}<input type="range" id="s-${u.id}-${k.k}" data-c="${k.k}" min="${k.min}" max="${k.max}" step="${k.step}" value="${k.v}"><output></output></label>`).join('')}<p class="hp">${F[u.id].h}</p></div></div>
+<div class="two"><div class="ex"><h3>예제</h3><p>${md(u.ex.q)}</p><ol>${u.ex.s.map(s=>`<li>${md(s)}</li>`).join('')}</ol><p class="ans">답 ${md(u.ex.a)}</p></div><div class="qs"><h3>확인 문제</h3>${u.q.map((q,i)=>qH(u,q,i)).join('')}<p class="dn" hidden></p></div></div>
+<div class="hs"><b>고등학교에서는</b> ${md(H[u.id][2])}</div>
+<div class="lk">${u.pre.length?`<div><span>먼저 볼 단원</span> ${u.pre.map(link).join(', ')}</div>`:''}${nx.length?`<div><span>여기서 이어지는 단원</span> ${nx.map(link).join(', ')}</div>`:''}${br.length?`<div><span>${cls(u)==='N'?'도형':'수'}의 축에서 만나는 단원</span> ${br.map(link).join(', ')}</div>`:''}</div></div></section>`};
+const intro={n:['수','수를 넓히고, 문자로 바꾸고, 식을 세워 풀고, 관계를 그려요. 자료와 확률은 수로 세고 재는 일이라 이 축의 끝에 두었어요.'],g:['도형','각과 합동에서 출발해 닮음으로 길이의 비를 얻고, 피타고라스 정리와 삼각비로 길이를 계산하고, 원에서 모두 만나요.']};
+$('#main').innerHTML=['n','g'].map(a=>`<div class="axw"><div class="axh ${a==='n'?'N':'G'}"><div class="in"><h2>${intro[a][0]}의 축</h2><p>${intro[a][1]}</p></div></div>${U.filter(u=>u.id[0]===a).map((u,i)=>uH(u,i+1)).join('')}</div>`).join('');
+
+/* 그림 */
+$$('.fig').forEach(el=>{const f=F[el.dataset.f],v={};f.c.forEach(k=>v[k.k]=k.v);
+const draw=()=>{const o=f.d(v);$('.sv',el).innerHTML=`<svg viewBox="0 0 360 260" role="img" aria-label="${by[el.dataset.f].t} 그림">${o.s}</svg>`;$('.rd',el).innerHTML=md(o.r);$$('input',el).forEach(i=>i.nextElementSibling.textContent=v[i.dataset.c]);$$('.seg button',el).forEach(b=>b.setAttribute('aria-pressed',v[b.dataset.c]==b.dataset.v))};
+el.addEventListener('input',e=>{if(e.target.dataset.c){v[e.target.dataset.c]=+e.target.value;draw()}});
+el.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){v[b.dataset.c]=+b.dataset.v;draw()}});draw()});
+
+/* 채점 */
+const num=s=>{const m=s.match(/^([+-]?[\d.]+)(?:\/(\d+))?$/);return m?+m[1]/(m[2]?+m[2]:1):NaN};
+const norm=s=>s.replace(/[０-９．／]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[−–－]/g,'-').replace(/\s|,|°|도$|개$|분$|마리$|cm.?$|각형$|π|m$/g,'').replace(/^x=/,'');
+const exact=q=>[].concat(q.a).some(a=>a.includes('/'));
+const right=(q,s)=>{const t=norm(s);return [].concat(q.a).some(a=>a===t||(!exact(q)&&Math.abs(num(a)-num(t))<1e-9))};
+const Q=k=>{const [u,i]=k.split('-');return by[u].q[i]};
+const paint=k=>{const el=$(`[data-k="${k}"]`),r=D.a[k]||{},q=Q(k),b=$('.fb b',el);b.className=r.ok?'y':r.ok===false?'n':'';b.textContent=r.ok?'정답이에요':r.ok===false?(r.h||'다시 생각해 봐요'):'';
+if(q.o)$$('.op button',el).forEach(o=>{const j=+o.dataset.o;o.className=r.ok&&j===q.a?'y':(r.x||[]).includes(j)?'n':''});else{const i=$('input',el);if(document.activeElement!==i)i.value=r.v||''}
+$('.ep',el).hidden=!r.e;$('[data-e]',el).textContent=r.e?'해설 접기':'해설 보기'};
+const tally=()=>{let ok=0,no=0;U.forEach(u=>{const st=u.q.map((_,i)=>(D.a[u.id+'-'+i]||{}).ok);$(`#map a[data-id="${u.id}"] .pd`).innerHTML=st.map(s=>`<i class="${s?'y':s===false?'n':''}"></i>`).join('');const dn=$('.dn',$('#'+u.id)),nx=U[U.indexOf(u)+1];dn.hidden=!st.every(s=>s);if(!dn.hidden)dn.innerHTML=`세 문제를 모두 맞혔어요! ${nx?'다음은 '+link(nx.id):'마지막 단원까지 왔어요.'}`;ok+=st.filter(s=>s).length;no+=st.filter(s=>s===false).length});$('#pr').textContent=`${U.length*3}문제 중 맞음 ${ok}, 다시 볼 것 ${no}`};
+const set=(k,o)=>{D.a[k]={...D.a[k],...o};save();paint(k);tally()};
+$('#main').addEventListener('click',e=>{const b=e.target.closest('button'),c=b&&b.closest('.q');if(!c)return;const k=c.dataset.k,r=D.a[k]||{},q=Q(k);
+if('e' in b.dataset)set(k,{e:!r.e});else if(b.dataset.o){const j=+b.dataset.o;if(r.ok)return;j===q.a?set(k,{ok:true,e:true}):set(k,{ok:false,h:'',x:[...new Set([...(r.x||[]),j])]})}});
+$('#main').addEventListener('submit',e=>{e.preventDefault();const c=e.target.closest('.q'),k=c.dataset.k,q=Q(k),s=$('input',c).value;if(!s.trim())return;const y=right(q,s);let h='';if(!y&&exact(q)&&[].concat(q.a).some(a=>Math.abs(num(a)-num(norm(s)))<1e-9))h='값은 같아요. 기약분수로 고쳐 봐요';set(k,y?{ok:true,e:true,v:s}:{ok:false,h,v:s})});
+$('#main').addEventListener('input',e=>{const c=e.target.closest('.sh')&&e.target.closest('.q');if(c){const k=c.dataset.k;D.a[k]={...D.a[k],v:e.target.value};save()}});
+
+/* 보기 조절 */
+const seg=(id,l,key)=>{$(id).innerHTML=l.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('');$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b){D[key]=+b.dataset.i;save();view()}})};
+seg('#sg',['전체','중1','중2','중3','고1 준비'],'g');seg('#sm',['이론+문제','문제만','오답만'],'m');
+const T=Object.fromEntries(U.map(u=>[u.id,(u.t+u.st+u.key+u.trap+u.c.flat().join(' ')+u.ex.q+H[u.id].join(' ')+u.q.map(q=>q.q).join(' ')).replace(/[\s*]/g,'').toLowerCase()]));
+const view=()=>{const w=$('#q').value.replace(/\s/g,'').toLowerCase();let n=0;document.body.classList.toggle('m1',D.m>0);
+['g','m'].forEach(k=>$$(k==='g'?'#sg button':'#sm button').forEach((b,i)=>b.setAttribute('aria-pressed',D[k]===i)));
+U.forEach(u=>{let any=false;u.q.forEach((_,i)=>{const k=u.id+'-'+i,h=D.m===2&&(D.a[k]||{}).ok!==false;$(`[data-k="${k}"]`).hidden=h;any=any||!h});const s=any&&(!D.g||(D.g===4?PA.includes(u.id):u.g===D.g))&&(!w||T[u.id].includes(w));$('#'+u.id).hidden=!s;n+=s});
+$$('.axw').forEach(a=>a.hidden=!$$('.u',a).some(x=>!x.hidden));$('#em').hidden=n>0;$('#em').textContent=w?'찾는 용어가 있는 단원이 없어요. 다른 낱말로 찾아 봐요.':'다시 볼 문제가 없어요. ‘이론+문제’로 돌아가 새 단원을 풀어 봐요.'};
+$('#q').addEventListener('input',view);
+const jump=id=>{if(!by[id])return;if($('#'+id).hidden){D.g=0;D.m=0;$('#q').value='';save();view()}requestAnimationFrame(()=>$('#'+id).scrollIntoView())};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&by[a.hash.slice(1)]){e.preventDefault();history.replaceState(null,'',a.hash);jump(a.hash.slice(1))}});
+$('#go').addEventListener('change',e=>{jump(e.target.value);e.target.value=''});
+let arm=0;$('#rs').addEventListener('click',e=>{if(!arm){arm=1;e.target.textContent='한 번 더 누르면 모두 지워져요';setTimeout(()=>{arm=0;e.target.textContent='기록 지우기'},4000);return}arm=0;e.target.textContent='기록 지우기';D.a={};save();all()});
+
+/* 두 축을 잇는 선 */
+const wires=()=>{const m=$('#map'),r=m.getBoundingClientRect(),N=$('.ax.N').getBoundingClientRect().right-r.left,G=$('.ax.G').getBoundingClientRect().left-r.left,y=i=>{const q=$(`#map a[data-id="${i}"]`).getBoundingClientRect();return q.top+q.height/2-r.top};
+$('#map svg').innerHTML=B.map(([n,g])=>`<path data-n="${n}" data-g="${g}" d="M${N} ${y(n)} C${(N+G)/2} ${y(n)} ${(N+G)/2} ${y(g)} ${G} ${y(g)}"/>`).join('')};
+const lit=i=>{$('#map svg').classList.toggle('dim',!!i&&B.some(b=>b.includes(i)));$$('#map path').forEach(p=>p.classList.toggle('on',p.dataset.n===i||p.dataset.g===i));$$('#map a').forEach(a=>a.classList.toggle('on',B.some(b=>b.includes(i)&&b.includes(a.dataset.id))))};
+['mouseover','focusin'].forEach(t=>$('#map').addEventListener(t,e=>{const a=e.target.closest('a');lit(a?a.dataset.id:'')}));$('#map').addEventListener('mouseleave',()=>lit(''));
+const ro=new ResizeObserver(wires);ro.observe($('#map'));
+
+const all=()=>{U.forEach(u=>u.q.forEach((_,i)=>paint(u.id+'-'+i)));tally();view()};
+const start=s=>{if(s&&s.a)load(s);all();if(location.hash)jump(location.hash.slice(1))};
+const hot=window.claude&&window.claude.hot;
+if(hot){hot.snapshot&&hot.snapshot(()=>D);hot.ready?hot.ready(start):start(hot.data)}else start();
+}
+</script></body></html>
